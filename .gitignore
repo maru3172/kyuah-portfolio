@@ -1,0 +1,8 @@
+# Local tooling and generated previews
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+preview-*.png
+node_modules/
