@@ -24,6 +24,7 @@ These are publisher-provided Steam store title images, official site logos/title
 ## Additional play experience
 
 - 붉은사막 — https://store.steampowered.com/app/3321460/
+- 메이플스토리 — https://store.steampowered.com/app/216150/
 - 디아블로 III — https://www.blizzard.com/en-us/legal/574308ba-d8db-44e9-bc64-76173f84a57e/blizzard-entertainment-logo-and-trademark-guidelines
 - Team Fortress 2 — https://store.steampowered.com/app/440/
 - 오버워치 — https://www.blizzard.com/en-us/legal/574308ba-d8db-44e9-bc64-76173f84a57e/blizzard-entertainment-logo-and-trademark-guidelines
