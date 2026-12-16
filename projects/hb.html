@@ -2,30 +2,32 @@
 <details class="page-toc" id="page-contents" open><summary aria-controls="contents-links"><span aria-hidden="true">☰</span> 목차</summary><nav id="contents-links" aria-label="이 페이지 목차"><a class="toc-home" href="../index.html#about">포트폴리오 자기소개 ↗</a><a href="#top">표지</a>
 <a href="#summary">핵심 의도</a>
 <a href="#gameplay">게임의 흐름</a>
-<a href="#decision">문제와 선택</a>
-<a href="#process">설계와 구현</a>
-<a href="#comparison">전후 비교</a>
-<a href="#validation">검증 결과</a></nav></details>
+<a href="#decision">문제와 원인</a>
+<a href="#process">선택한 해결책</a>
+<a href="#comparison">결과와 검증</a>
+<a href="#conclusion">결론</a></nav></details>
 <div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="../index.html#projects">전체 프로젝트</a></div><p class="eyebrow">1인 개발 · AI 활용 · Unity / C#</p><h1>Project HB</h1><p class="subtitle">라운드 사이에 상대의 직전 행동을 읽고, 당장 대응할지 장기 성장에 투자할지 고르게 했습니다.</p></div></div>
 <main class="wrap detail-body narrative-body" id="main">
 <section class="detail-block" id="summary">
 <h2>매 라운드에 대응과 성장의 선택을 둔다</h2><p class="section-subtitle">승패가 다음 판단의 재료가 되도록 특성과 전황을 연결했습니다.</p>
+<dl class="case-beats detail-beats"><div><dt>문제</dt><dd>다음 특성이 드러나고 후보 전체가 리롤됨</dd></div><div><dt>판단</dt><dd>확정 이력 공개 · 한 슬롯 리롤</dd></div><div><dt>결과</dt><dd>10라운드와 로컬 화면 확인</dd></div></dl>
 <dl class="case-facts"><div><dt>형태</dt><dd>1인 게임 개발 · 봇 대전 프로토타입</dd></div><div><dt>제가 결정한 범위</dt><dd>특성 루트, 리롤, 전황판 정보 범위</dd></div><div><dt>AI 협업</dt><dd>Codex로 규칙·UI 구현 및 고정 난수 검증 보조</dd></div></dl>
 </section>
 <section class="detail-block" id="gameplay">
 <h2>교전에서 얻은 정보로 다음 선택</h2><p class="section-subtitle">5대5 팀 교전과 라운드 사이 성장 선택을 총 10라운드 동안 반복합니다.</p>
-<ol class="story-steps">
-<li><strong>교전</strong><span>내 특성과 스킬로 상대와 교전합니다.</span></li>
-<li><strong>전황 읽기</strong><span>직전 교전과 상대가 이미 확정한 특성을 확인합니다.</span></li>
-<li><strong>다음 성장</strong><span>장기 루트에 투자하거나 상대에게 맞는 후보를 고릅니다.</span></li>
-</ol>
+<ol class="visual-flow " style="--columns:4" aria-label="Project HB 플레이 흐름">
+  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4l1 4a2 2 0 0 1-3 2l-3-2H8l-3 2a2 2 0 0 1-3-2l1-4a4 4 0 0 1 4-4Zm0 3v4m-2-2h4m7-1h.01m3 2h.01"/></svg><strong>5대5 교전</strong><span>기본 공격과 스킬로 교전</span></li>
+  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H5l1.4-3.1A8 8 0 1 1 21 11Z"/><path d="M8 11h8m-8 3h5"/></svg><strong>전황 읽기</strong><span>직전 교전·확정 특성 살피기</span></li>
+  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><strong>특성 선택</strong><span>성장 경로와 상대 대응 비교</span></li>
+  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v10a4 4 0 0 0 4 4h3a4 4 0 0 0 4-4v-3m-4 3 4-4 4 4"/><circle cx="6" cy="5" r="2"/></svg><strong>다음 라운드</strong><span>바뀐 빌드로 다시 교전</span></li>
+</ol><p class="flow-loop">↻  새 빌드로 반복 · 총 10라운드</p>
 </section>
 <section class="detail-block" id="decision">
-<h2>확정 이력까지만 공개하고 다음 선택은 추론</h2><p class="section-subtitle">상대의 다음 가지까지 보이던 방식은 읽고 대응하는 재미를 약하게 만들 수 있었습니다.</p>
-<ul class="case-points"><li>Tab 전황판은 확정된 이력과 직전 교전만 보여 줍니다.</li><li>전체 후보를 다시 뽑던 리롤은 등급을 유지하며 후보 한 칸을 다시 고르는 방식으로 좁혔습니다.</li></ul>
-<p class="decision-insight"><b>제가 지키고 싶었던 것</b> 공개 정보는 대응의 근거가 되고, 아직 선택하지 않은 정보는 추론의 여지가 됩니다. 직전 교전만 보여 주어 상대를 읽어 온 플레이어의 판단이 다음 선택에 남도록 했습니다.</p></section>
+<h2>문제 정의와 원인</h2><p class="section-subtitle">상대가 앞으로 고를 특성까지 보였고, 리롤하면 마음에 드는 후보도 함께 바뀌었습니다.</p><p class="case-reason"><strong>원인</strong> 전황판에서 확정된 이력과 다음 후보가 함께 공개됐고, 리롤 단위가 전체 후보였습니다.</p>
+</section>
 <section class="detail-block" id="process">
-<h2>특성 후보를 만든 뒤 공개 범위를 나눔</h2><p class="section-subtitle">라운드 종료 상태를 후보 생성과 전황판의 공통 입력으로 사용했습니다.</p>
+<h2>선택한 해결책 · 전황판 공개와 리롤 범위 축소</h2><p class="section-subtitle">라운드 종료 상태를 후보 생성과 전황판의 공통 입력으로 사용했습니다.</p>
+<p class="case-reason"><strong>왜 이 방법을 골랐나</strong> 직전 전황은 판단의 근거로 주고, 다음 선택은 읽어내야 할 정보로 남겼습니다. 리롤도 괜찮은 후보를 지키면서 한 자리만 다시 고를 수 있게 했습니다.</p>
 <ol class="story-steps">
 <li><strong>성장 루트</strong><span>선행 특성을 바탕으로 다음 가지와 즉시 대응 후보를 뽑습니다.</span></li>
 <li><strong>선택 보정</strong><span>승패 보정과 슬롯 리롤을 후보에 연결합니다.</span></li>
@@ -34,12 +36,13 @@
 </section>
 
 <section class="detail-block" id="comparison">
-<h2>다음 선택을 보여 주던 전황판의 변화</h2><p class="section-subtitle">상대 정보에 접근하는 범위와 리롤 선택의 단위를 비교했습니다.</p>
-<div class="design-flow"><article><b>기획 의도</b><span>매 라운드가 서로 다른 선택이 되게</span></article><span class="design-arrow" aria-hidden="true">→</span><article><b>문제 정의</b><span>과도한 공개 정보·후보 통제 부족</span></article><span class="design-arrow" aria-hidden="true">→</span><article><b>고안</b><span>확정 정보와 다음 선택 분리 · 슬롯 리롤</span></article><span class="design-arrow" aria-hidden="true">→</span><article><b>확인</b><span>10라운드 모델·UI·로컬 전투</span></article></div><div class="case-difference"><article class="old"><div class="diff-label">개선 전</div><h3>초기 상대 정보 공개</h3><p>첫 구현은 상대 특성 공개 방식, 초기 리롤은 전체 후보를 다시 뽑았습니다.</p><div class="info-chip-row"><span>상대 특성 공개</span><span>후보 전체 ↻</span></div></article><span class="diff-arrow">→</span><article class="new"><div class="diff-label">개선 후</div><h3>확정된 정보로 대응</h3><p>Tab은 확정 특성 이력·직전 전황만 보여주며 상대 다음 가지는 비공개. 리롤은 한 후보를 등급 유지한 채 교체.</p><div class="info-chip-row"><span>확정 전황</span><span>다음 선택 비공개</span><span>후보 한 개 ↻</span></div></article></div><p class="chart-note">전황판의 정보 범위와 후보 리롤 단위를 비교한 구조입니다.</p>
-</section>
-<section class="detail-block" id="validation">
-<h2>10라운드의 규칙과 화면 구성 통과</h2><p class="section-subtitle">고정 난수 모델과 로컬 1인+봇 Play Mode에서 전황판·조준·아이콘·이동을 확인했습니다.</p>
+<h2>결과 · 다음 선택을 보여 주던 전황판의 변화</h2><p class="section-subtitle">상대 정보에 접근하는 범위와 리롤 선택의 단위를 비교했습니다.</p>
+<p class="case-reason"><strong>실행에서 확인한 변화</strong> 고정 난수로 10라운드를 검사하고, 로컬 1인+봇에서 바뀐 전황판을 확인했습니다.</p>
+<div class="case-difference"><article class="old"><div class="diff-label">개선 전</div><h3>초기 상대 정보 공개</h3><p>첫 구현은 상대 특성 공개 방식, 초기 리롤은 전체 후보를 다시 뽑았습니다.</p><div class="info-chip-row"><span>상대 특성 공개</span><span>후보 전체 ↻</span></div></article><span class="diff-arrow">→</span><article class="new"><div class="diff-label">개선 후</div><h3>확정된 정보로 대응</h3><p>Tab은 확정 특성 이력·직전 전황만 보여주며 상대 다음 가지는 비공개. 리롤은 한 후보를 등급 유지한 채 교체.</p><div class="info-chip-row"><span>확정 전황</span><span>다음 선택 비공개</span><span>후보 한 개 ↻</span></div></article></div>
+<div class="result-proof" id="validation"><h3>확인 조건과 근거</h3>
 <div class="metrics result-metrics"><article class="metric"><strong>10라운드</strong><p>고정 난수 모델 검사</p></article><article class="metric"><strong>0건</strong><p>Windows x64 빌드 오류</p></article></div><p class="chart-note">근거: 2026.12.13 「특성 루트」 작업 기록.</p>
+</div>
 </section>
+<section class="detail-block case-conclusion" id="conclusion"><h2>결론</h2><p>플레이어가 상대를 읽고 추론할 여지를 남기면서, 자기 빌드에서 유지하고 싶은 후보는 직접 보존할 수 있게 했습니다.</p></section>
 <p class="case-return"><a href="../index.html#selected">대표 사례 ↗</a><a href="../index.html#projects">전체 프로젝트 ↗</a></p>
 </main><footer><a class="mark" href="../index.html"><img class="brand-icon" src="../assets/kyuah-mark.svg" alt=""> KYUAH LEE</a><span>의도 · 검증 · 동행</span><small>© 2026 Kyuah Lee</small></footer></body></html>

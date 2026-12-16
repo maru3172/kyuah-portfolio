@@ -2,31 +2,33 @@
 <details class="page-toc" id="page-contents" open><summary aria-controls="contents-links"><span aria-hidden="true">☰</span> 목차</summary><nav id="contents-links" aria-label="이 페이지 목차"><a class="toc-home" href="../index.html#about">포트폴리오 자기소개 ↗</a><a href="#top">표지</a>
 <a href="#summary">핵심 의도</a>
 <a href="#gameplay">게임의 흐름</a>
-<a href="#decision">문제와 선택</a>
-<a href="#process">설계와 구현</a>
+<a href="#decision">문제와 원인</a>
+<a href="#process">선택한 해결책</a>
 <a href="#opener-check">첫 타 판정 비교</a>
-<a href="#comparison">전후 비교</a>
-<a href="#validation">검증 결과</a></nav></details>
+<a href="#comparison">결과와 검증</a>
+<a href="#conclusion">결론</a></nav></details>
 <div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="../index.html#projects">전체 프로젝트</a></div><p class="eyebrow">1인 개발 · AI 활용 · Unity / C#</p><h1>Project DW</h1><p class="subtitle">화가를 고르는 자유와 공격의 손맛을 살리고, 프레임마다 반복되는 비용을 줄였습니다.</p></div></div>
 <main class="wrap detail-body narrative-body" id="main">
 <section class="detail-block" id="summary">
 <h2>색 조합이 전술의 중심이 되도록</h2><p class="section-subtitle">행동할 화가를 자유롭게 고르고, 쌓은 색과 타이밍의 차이를 즉시 느끼게 하고 싶었습니다.</p>
+<dl class="case-beats detail-beats"><div><dt>문제</dt><dd>행동 순서처럼 보이는 일렬 배치</dd></div><div><dt>판단</dt><dd>선택 표시와 입력 반응을 각각 개선</dd></div><div><dt>결과</dt><dd>마름모 배치 · Update 비용 감소</dd></div></dl>
 <dl class="case-facts"><div><dt>형태</dt><dd>1인 게임 개발</dd></div><div><dt>제가 결정한 범위</dt><dd>색 전투 규칙, 배치·입력 반응, 수용 기준</dd></div><div><dt>AI 협업</dt><dd>Codex로 비용 조사, 구현 시안 및 회귀 검사 보조</dd></div></dl><figure class="detail-figure case-lead-figure"><img src="../assets/project-dw.png" alt="네 화가가 배치된 Project DW 전투 화면" loading="lazy"><figcaption>네 화가가 배치된 Project DW 전투 화면</figcaption></figure>
 </section>
 <section class="detail-block" id="gameplay">
 <h2>화가 선택에서 색 반응까지</h2><p class="section-subtitle">네 명의 화가가 행동력을 공유하며 공격 순서를 자유롭게 정합니다.</p>
-<ol class="story-steps">
-<li><strong>화가 선택</strong><span>타수와 공격 모션을 보고 행동할 화가를 고릅니다.</span></li>
-<li><strong>박자 입력</strong><span>타격의 시점에 맞춰 공격하고 적에게 색을 쌓습니다.</span></li>
-<li><strong>색 반응</strong><span>농도 100%에서 단색 한 방이나 혼합 효과를 이용합니다.</span></li>
-</ol>
+<ol class="visual-flow " style="--columns:4" aria-label="Project DW 플레이 흐름">
+  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><strong>화가 선택</strong><span>색과 타수를 보고 순서를 결정</span></li>
+  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4l1 4a2 2 0 0 1-3 2l-3-2H8l-3 2a2 2 0 0 1-3-2l1-4a4 4 0 0 1 4-4Zm0 3v4m-2-2h4m7-1h.01m3 2h.01"/></svg><strong>타이밍 입력</strong><span>타격에 맞춰 적에게 색을 축적</span></li>
+  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10m-8 0v7l-5 7a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-7V3M7 15h10"/></svg><strong>색 반응</strong><span>농도 100%에서 단색·혼합 효과</span></li>
+  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v10a4 4 0 0 0 4 4h3a4 4 0 0 0 4-4v-3m-4 3 4-4 4 4"/><circle cx="6" cy="5" r="2"/></svg><strong>적 턴 대응</strong><span>막기·패링 후 다음 행동</span></li>
+</ol><p class="flow-loop">↻  적 턴이 끝나면 화가 선택으로</p>
 </section>
 <section class="detail-block" id="decision">
-<h2>느리게 느껴지는 지점을 두 갈래로 나눔</h2><p class="section-subtitle">입력 반응과 실행 비용을 분리하니 각각 다른 해결책을 고를 수 있었습니다.</p>
-<ul class="case-points"><li>일렬 배치가 행동 순서를 고정한 것처럼 보였습니다. 위치에 따른 성능 차이 없이 준비 상태만 읽히는 배치를 택했습니다.</li><li>입력 뒤 반응이 늦는 문제에는 붓의 움직임과 소리를 즉시 재생했습니다. 엔진 비용은 같은 장면을 Profiler로 다시 측정했습니다.</li></ul>
-<p class="decision-insight"><b>제가 지키고 싶었던 것</b> 판정 시간을 바꾸면 색 연계와 타이밍의 기준까지 흔들릴 수 있습니다. 먼저 표현의 지연만 줄이고, Update 비용은 별도 검사로 줄여 어떤 변경이 차이를 만들었는지 구분했습니다.</p></section>
+<h2>문제 정의와 원인</h2><p class="section-subtitle">일렬 배치가 고정된 행동 순서처럼 보였고, 입력의 반응도 늦게 느껴졌습니다.</p><p class="case-reason"><strong>원인</strong> 일렬 배치가 순서를 암시했고, 버튼을 누른 직후 입력을 받았다는 신호가 약했습니다.</p>
+</section>
 <section class="detail-block" id="process">
-<h2>배치와 입력 반응부터 바꾸고 성능을 별도로 검증</h2><p class="section-subtitle">화면 표현과 전투 판정의 책임을 나눠 각각의 변경을 확인했습니다.</p>
+<h2>선택한 해결책 · 마름모 배치, 즉시 입력 피드백</h2><p class="section-subtitle">화면 표현과 전투 판정의 책임을 나눠 각각의 변경을 확인했습니다.</p>
+<p class="case-reason"><strong>왜 이 방법을 골랐나</strong> 타격 시점을 앞당기면 타이밍과 색 연계 기준도 바뀝니다. 먼저 누른 직후의 붓 움직임과 소리를 고치고, 판정과 실행 비용은 별도 검사로 비교했습니다.</p>
 <ol class="story-steps">
 <li><strong>배치</strong><span>2열 시안에서 캐릭터가 겹쳐 간격과 순서를 다시 조정했습니다. 다섯 번째 시안의 마름모와 동시 준비 표시를 채택했습니다.</span></li>
 <li><strong>입력과 피드백</strong><span>입력 즉시 붓의 스냅과 소리를 내되 첫 단계에서는 전투 규칙을 보존했습니다. 후속 조정에서는 접촉 처리와 연격 타이밍을 다시 맞췄습니다.</span></li>
@@ -35,12 +37,13 @@
 </section>
 <details class="case-aside" id="opener-check"><summary>왜 캐릭터의 판정을 유지했나</summary><p>노아가 미루보다 어렵게 느껴져 첫 타와 후속 타의 Perfect 조건을 같은 편성에서 비교했습니다. 판정 창과 연격 조건이 같아 모션 개성을 유지했습니다.</p></details>
 <section class="detail-block" id="comparison">
-<h2>화면의 변화와 프레임 비용</h2><p class="section-subtitle">전후 화면과 같은 조건의 측정값을 나란히 확인합니다.</p>
-<div class="design-flow"><article><b>기획 의도</b><span>색·박자·선택을 직관적으로 전달</span></article><span class="design-arrow" aria-hidden="true">→</span><article><b>문제 정의</b><span>표현 오해와 체감 반응의 지연</span></article><span class="design-arrow" aria-hidden="true">→</span><article><b>고안</b><span>규칙 보존 + 즉시 피드백 + 마름모</span></article><span class="design-arrow" aria-hidden="true">→</span><article><b>확인</b><span>실행·시각 비교·동일성 회귀</span></article></div><div class="case-difference"><article class="old"><div class="diff-label">개선 전</div><h3>일렬 배치</h3><p>1~4번 순서대로 행동해야 할 것처럼 느껴지는 기존 배치.</p><figure class="compare-shot"><a href="../assets/dw-before.png" target="_blank" rel="noopener"><img src="../assets/dw-before.png" alt="Formation Before · 실제 전투 캡처" loading="lazy"></a><figcaption>Formation Before · 실제 전투 캡처</figcaption></figure></article><span class="diff-arrow">→</span><article class="new"><div class="diff-label">개선 후</div><h3>자유 선택 마름모 배치</h3><p>카드 순서와 규칙은 유지하되 자유롭게 행동 가능한 화가의 준비 상태를 드러냅니다.</p><figure class="compare-shot"><a href="../assets/dw-after.png" target="_blank" rel="noopener"><img src="../assets/dw-after.png" alt="Formation Diamond Try5 · 실제 전투 캡처" loading="lazy"></a><figcaption>Formation Diamond Try5 · 실제 전투 캡처</figcaption></figure></article></div><figure class="evidence-chart"><figcaption><b>별도 성능 개선: 변경 전후 실측</b><p>규칙과 표현 의도는 유지한 채 고정 조건으로 프로파일링했습니다. 각 지표 안에서 이전/이후의 상대 길이입니다.</p></figcaption><div class="metric-compare"><div class="metric-chart-title"><b>BattleStage.Update</b><span>약 53% 감소</span></div><div class="metric-row"><span>이전</span><div class="meter-track"><i class="meter-old" style="--pct:100%"></i></div><strong>0.493 ms</strong></div><div class="metric-row"><span>이후</span><div class="meter-track"><i class="meter-new" style="--pct:47.05882352941177%"></i></div><strong>0.232 ms</strong></div></div><div class="metric-compare"><div class="metric-chart-title"><b>동일 Update 경로 할당</b><span>100% 감소</span></div><div class="metric-row"><span>이전</span><div class="meter-track"><i class="meter-old" style="--pct:100%"></i></div><strong>1,120 B/프레임</strong></div><div class="metric-row"><span>이후</span><div class="meter-track"><i class="meter-new" style="--pct:0%"></i></div><strong>0 B/프레임</strong></div></div><div class="metric-compare"><div class="metric-chart-title"><b>전투 진입</b><span>약 15% 감소</span></div><div class="metric-row"><span>이전</span><div class="meter-track"><i class="meter-old" style="--pct:100%"></i></div><strong>261.6 ms</strong></div><div class="metric-row"><span>이후</span><div class="meter-track"><i class="meter-new" style="--pct:85.39755351681957%"></i></div><strong>223.4 ms</strong></div></div><p class="chart-note">Update는 Profiler 단일 캡처 전후이며 전투 진입은 에디터 각 3회 측정입니다. Player FPS·1% 저점의 개선은 확인되지 않았습니다. 다른 환경의 성능을 보장하지 않습니다.</p></figure><p class="chart-note">측정 조건: Update는 Profiler 각 1회 캡처, 전투 진입은 에디터 각 3회입니다.</p>
+<h2>결과 · 화면의 변화와 프레임 비용</h2><p class="section-subtitle">전후 화면과 같은 조건의 측정값을 나란히 확인합니다.</p>
+<p class="case-reason"><strong>실행에서 확인한 변화</strong> 화가 선택 상태를 화면에 드러냈습니다. 별도 성능 작업 뒤 Update 0.493 → 0.232 ms를 측정했습니다.</p>
+<div class="case-difference"><article class="old"><div class="diff-label">개선 전</div><h3>일렬 배치</h3><p>1~4번 순서대로 행동해야 할 것처럼 느껴지는 기존 배치.</p><figure class="compare-shot"><a href="../assets/dw-before.png" target="_blank" rel="noopener"><img src="../assets/dw-before.png" alt="Formation Before · 실제 전투 캡처" loading="lazy"></a><figcaption>Formation Before · 실제 전투 캡처</figcaption></figure></article><span class="diff-arrow">→</span><article class="new"><div class="diff-label">개선 후</div><h3>자유 선택 마름모 배치</h3><p>카드 순서와 규칙은 유지하되 자유롭게 행동 가능한 화가의 준비 상태를 드러냅니다.</p><figure class="compare-shot"><a href="../assets/dw-after.png" target="_blank" rel="noopener"><img src="../assets/dw-after.png" alt="Formation Diamond Try5 · 실제 전투 캡처" loading="lazy"></a><figcaption>Formation Diamond Try5 · 실제 전투 캡처</figcaption></figure></article></div><figure class="evidence-chart"><figcaption><b>별도 성능 개선: 변경 전후 실측</b><p>규칙과 표현 의도는 유지한 채 고정 조건으로 프로파일링했습니다. 각 지표 안에서 이전/이후의 상대 길이입니다.</p></figcaption><div class="metric-compare"><div class="metric-chart-title"><b>BattleStage.Update</b><span>약 53% 감소</span></div><div class="metric-row"><span>이전</span><div class="meter-track"><i class="meter-old" style="--pct:100%"></i></div><strong>0.493 ms</strong></div><div class="metric-row"><span>이후</span><div class="meter-track"><i class="meter-new" style="--pct:47.05882352941177%"></i></div><strong>0.232 ms</strong></div></div><div class="metric-compare"><div class="metric-chart-title"><b>동일 Update 경로 할당</b><span>100% 감소</span></div><div class="metric-row"><span>이전</span><div class="meter-track"><i class="meter-old" style="--pct:100%"></i></div><strong>1,120 B/프레임</strong></div><div class="metric-row"><span>이후</span><div class="meter-track"><i class="meter-new" style="--pct:0%"></i></div><strong>0 B/프레임</strong></div></div><div class="metric-compare"><div class="metric-chart-title"><b>전투 진입</b><span>약 15% 감소</span></div><div class="metric-row"><span>이전</span><div class="meter-track"><i class="meter-old" style="--pct:100%"></i></div><strong>261.6 ms</strong></div><div class="metric-row"><span>이후</span><div class="meter-track"><i class="meter-new" style="--pct:85.39755351681957%"></i></div><strong>223.4 ms</strong></div></div><p class="chart-note">Update는 Profiler 각 1회, 전투 진입은 에디터 각 3회 측정했습니다.</p></figure>
+<div class="result-proof" id="validation"><h3>확인 조건과 근거</h3>
+<p>적 수와 시드를 고정한 35회 실행에서 전투 상태가 일치했습니다. 82,143건의 규칙 회귀는 실행 비용 개선 후에도 같은 규칙을 적용하는지 확인하는 데 사용했습니다.</p><p class="chart-note">근거: 2026.12.12 「전체 성능 개선」, 「액션감과 가독성 강화」. 평균 FPS와 1% 저점은 비교에서 유의미한 차이가 확인되지 않았습니다.</p>
+</div>
 </section>
-<section class="detail-block" id="validation">
-<h2>규칙과 실행 비용을 각각 확인</h2><p class="section-subtitle">규칙 회귀와 실제 실행 비교가 같은 결과를 냈고, 해당 Update 캡처의 비용이 줄었습니다.</p>
-<div class="metrics result-metrics"><article class="metric"><strong>82,143건</strong><p>변경 전후 규칙 일치</p></article><article class="metric"><strong>35회</strong><p>측정 판 상태 일치</p></article><article class="metric"><strong>3지역</strong><p>자동 실행으로 9라운드 완주</p></article></div><p class="chart-note">근거: 2026.12.12 「전체 성능 개선」, 「액션감과 가독성 강화」. 평균 FPS와 1% 저점은 비교에서 유의미한 차이가 확인되지 않았습니다.</p>
-</section>
+<section class="detail-block case-conclusion" id="conclusion"><h2>결론</h2><p>조작이 느리다는 반응에는 선택이 읽히는지, 입력에 응답하는지, 프레임 비용이 큰지를 나눠 답해야 했습니다.</p></section>
 <p class="case-return"><a href="../index.html#selected">대표 사례 ↗</a><a href="../index.html#projects">전체 프로젝트 ↗</a></p>
 </main><footer><a class="mark" href="../index.html"><img class="brand-icon" src="../assets/kyuah-mark.svg" alt=""> KYUAH LEE</a><span>의도 · 검증 · 동행</span><small>© 2026 Kyuah Lee</small></footer></body></html>

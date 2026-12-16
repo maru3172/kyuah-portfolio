@@ -2,31 +2,33 @@
 <details class="page-toc" id="page-contents" open><summary aria-controls="contents-links"><span aria-hidden="true">☰</span> 목차</summary><nav id="contents-links" aria-label="이 페이지 목차"><a class="toc-home" href="../index.html#about">포트폴리오 자기소개 ↗</a><a href="#top">표지</a>
 <a href="#summary">핵심 의도</a>
 <a href="#gameplay">게임의 흐름</a>
-<a href="#decision">문제와 선택</a>
-<a href="#process">설계와 구현</a>
+<a href="#decision">문제와 원인</a>
+<a href="#process">선택한 해결책</a>
 <a href="#reserved-reward">예약 카드 보상</a>
-<a href="#comparison">전후 비교</a>
-<a href="#validation">검증 결과</a></nav></details>
+<a href="#comparison">결과와 검증</a>
+<a href="#conclusion">결론</a></nav></details>
 <div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="../index.html#projects">전체 프로젝트</a></div><p class="eyebrow">1인 개발 · AI 활용 · Unity / C#</p><h1>연계의 패 · Project LC</h1><p class="subtitle">카드가 이어지는 순서를 실제 보상과 연출에 연결해 연계의 이유를 읽을 수 있게 했습니다.</p></div></div>
 <main class="wrap detail-body narrative-body" id="main">
 <section class="detail-block" id="summary">
 <h2>한 장씩 연결하는 선택에 보상을 준다</h2><p class="section-subtitle">어떤 카드를 어디에 놓았느냐가 전술 효과와 타격의 무게에 드러나도록 구성했습니다.</p>
+<dl class="case-beats detail-beats"><div><dt>문제</dt><dd>표시만 올라가는 연계 단계</dd></div><div><dt>판단</dt><dd>예약 순서를 전투 효과 계산에 적용</dd></div><div><dt>결과</dt><dd>동일한 카드 순서의 피해 20 → 37</dd></div></dl>
 <dl class="case-facts"><div><dt>형태</dt><dd>1인 게임 개발</dd></div><div><dt>제가 결정한 범위</dt><dd>카드 역할, 연계의 진행 기준, 전투 템포</dd></div><div><dt>AI 협업</dt><dd>Codex로 규칙 시안과 자동 검증 도구 구현 보조</dd></div></dl><figure class="detail-figure case-lead-figure"><img src="../assets/project-lc.png" alt="Project LC 카드 전투 화면" loading="lazy"><figcaption>Project LC 카드 전투 화면</figcaption></figure>
 </section>
 <section class="detail-block" id="gameplay">
 <h2>덱 편성에서 카드 큐 실행까지</h2><p class="section-subtitle">세 캐릭터가 행동력을 함께 쓰며 최대 다섯 장을 예약합니다.</p>
-<ol class="story-steps">
-<li><strong>카드 고르기</strong><span>준비·공격·지원 등 캐릭터와 카드의 역할을 확인합니다.</span></li>
-<li><strong>큐 구성</strong><span>한 턴의 행동력을 배분하고, 효과를 이어 줄 카드 순서를 정합니다.</span></li>
-<li><strong>큐 실행</strong><span>순서대로 연계 단계가 높아지고 단계에 따른 효과를 확인합니다.</span></li>
-</ol>
+<ol class="visual-flow " style="--columns:4" aria-label="Project LC 플레이 흐름">
+  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="5" width="12" height="15" rx="2"/><path d="M5 17H4V4a1 1 0 0 1 1-1h10M11 10h6m-6 4h4"/></svg><strong>덱 편성</strong><span>탱커·버퍼·딜러 역할 구성</span></li>
+  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><strong>카드 예약</strong><span>행동력을 나눠 최대 5장 배치</span></li>
+  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4l1 4a2 2 0 0 1-3 2l-3-2H8l-3 2a2 2 0 0 1-3-2l1-4a4 4 0 0 1 4-4Zm0 3v4m-2-2h4m7-1h.01m3 2h.01"/></svg><strong>순서대로 실행</strong><span>단계가 오를수록 효과 강화</span></li>
+  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v10a4 4 0 0 0 4 4h3a4 4 0 0 0 4-4v-3m-4 3 4-4 4 4"/><circle cx="6" cy="5" r="2"/></svg><strong>적 행동 대응</strong><span>다음 턴의 카드 순서 결정</span></li>
+</ol><p class="flow-loop">↻  적 행동에 대응한 뒤 다음 손패로</p>
 </section>
 <section class="detail-block" id="decision">
-<h2>카드 역할과 연계의 진행 조건을 분리</h2><p class="section-subtitle">시작 카드와 일반 카드는 역할이 다르고, 큐 순서는 두 종류 모두에서 이어집니다.</p>
-<ul class="case-points"><li>초기 AI 시안은 시작 카드가 없으면 연계를 열 수 없고, 큐 중간의 시작 카드에서 단계가 리셋됐습니다.</li><li>카드 역할의 차이를 유지하면서도 큐의 1~5 순서가 보상을 결정하도록 기준을 바로잡았습니다.</li></ul>
-<p class="decision-insight"><b>제가 지키고 싶었던 것</b> 역할별 차이가 연계의 진입 조건이 되면, 카드를 배치하는 순서보다 시작 카드 유무가 더 중요해집니다. 카드의 개성은 효과로, 연계를 이어 가는 가치는 큐 순서의 보상으로 나눴습니다.</p></section>
+<h2>문제 정의와 원인</h2><p class="section-subtitle">연계 단계가 올라가도 실제 효과량은 그대로여서 카드 순서의 보상이 약했습니다.</p><p class="case-reason"><strong>원인</strong> 예약 순서는 화면에 표시됐지만 단계값이 전투 효과 계산과 연결되어 있지 않았습니다.</p>
+</section>
 <section class="detail-block" id="process">
-<h2>규칙을 먼저 연결한 뒤 타격의 무게를 나눔</h2><p class="section-subtitle">카드 큐의 같은 단계 값을 전투 계산과 화면 연출이 사용하도록 맞췄습니다.</p>
+<h2>선택한 해결책 · 큐 순서로 실제 효과 강화</h2><p class="section-subtitle">카드 큐의 같은 단계 값을 전투 계산과 화면 연출이 사용하도록 맞췄습니다.</p>
+<p class="case-reason"><strong>왜 이 방법을 골랐나</strong> 카드 유형을 연계의 진입 조건으로 두면 순서보다 시작 카드의 유무가 중요해집니다. 유형의 차이는 준비·공격 효과로, 연계의 보상은 성공한 카드의 순서로 나눴습니다.</p>
 <ol class="story-steps">
 <li><strong>연계 단계</strong><span>큐의 위치로 연계 단계를 정하고 전투 계산과 화면에 연결합니다.</span></li>
 <li><strong>예측과 실행</strong><span>예측 효과와 실제 피해를 비교하고 시작·일반 역할, 화면 표기를 맞춥니다.</span></li>
@@ -35,12 +37,13 @@
 </section>
 <details class="case-aside" id="reserved-reward"><summary>예약한 카드가 전투 종료로 실행되지 않으면</summary><p>종료 시점까지 실행하지 못한 예약 카드의 비용을 모아 다음 전투의 시작 행동력에 한 번 더합니다. 예약을 취소한 카드나 손패에만 있던 카드는 제외합니다.</p></details>
 <section class="detail-block" id="comparison">
-<h2>같은 카드 순서에서 달라진 보상</h2><p class="section-subtitle">동일한 큐의 결과와 연계 표시를 비교한 화면입니다.</p>
-<div class="design-flow"><article><b>기획 질문</b><span>연계가 왜 재미있어야 하나?</span></article><span class="design-arrow" aria-hidden="true">→</span><article><b>문제 정의</b><span>단계는 보이지만 실제 강화량 없음</span></article><span class="design-arrow" aria-hidden="true">→</span><article><b>설계</b><span>큐 순서에 따라 효과를 강화</span></article><span class="design-arrow" aria-hidden="true">→</span><article><b>검증</b><span>동일 카드 큐 예측·실제 결과 비교</span></article></div><div class="case-difference"><article class="old"><div class="diff-label">개선 전</div><h3>연계 표시만 증가</h3><p>큐 번호와 작은 표시가 있지만 단계 자체의 전투 수치 보너스가 없었습니다.</p><figure class="compare-shot"><a href="../assets/lc-queue-before.png" target="_blank" rel="noopener"><img src="../assets/lc-queue-before.png" alt="2026-12-01 변경 전 · 동일 카드 큐" loading="lazy"></a><figcaption>2026-12-01 변경 전 · 동일 카드 큐</figcaption></figure></article><span class="diff-arrow">→</span><article class="new"><div class="diff-label">개선 후</div><h3>실제 수치와 표현 연결</h3><p>큐의 각 단계에 강화율·효과 전후 값을 표시하고 실제 효과가 증가하도록 적용했습니다.</p><figure class="compare-shot"><a href="../assets/lc-queue-after.png" target="_blank" rel="noopener"><img src="../assets/lc-queue-after.png" alt="2026-12-01 구현 후 · 동일 카드 큐" loading="lazy"></a><figcaption>2026-12-01 구현 후 · 동일 카드 큐</figcaption></figure></article></div><figure class="evidence-chart"><figcaption><b>동일 큐의 실제 피해 비교</b><p>동일한 recover → guard → thrust → spark → shot 큐, 당시 연계 강화 작업 기록.</p></figcaption><div class="metric-compare"><div class="metric-chart-title"><b>전체 피해</b><span>+17 (+85%)</span></div><div class="metric-row"><span>이전</span><div class="meter-track"><i class="meter-old" style="--pct:54.054054054054056%"></i></div><strong>20 피해</strong></div><div class="metric-row"><span>이후</span><div class="meter-track"><i class="meter-new" style="--pct:100%"></i></div><strong>37 피해</strong></div></div><div class="metric-compare"><div class="metric-chart-title"><b>마지막 공격</b><span>+14 (+100%)</span></div><div class="metric-row"><span>이전</span><div class="meter-track"><i class="meter-old" style="--pct:50%"></i></div><strong>14 피해</strong></div><div class="metric-row"><span>이후</span><div class="meter-track"><i class="meter-new" style="--pct:100%"></i></div><strong>28 피해</strong></div></div><p class="chart-note">2026-12-01 기록의 특정 동일 큐 실측입니다. 최신 카드 역할 규칙은 12-02 후속 설계로 보완되었으므로 모든 전투의 일반적 평균 피해 향상을 의미하지 않습니다.</p></figure><div class="case-difference"><article class="old"><div class="diff-label">개선 전</div><h3>5연계 기존 타격</h3><p>피해 −14, 단계의 강화 의미는 뚜렷하지 않았습니다.</p><figure class="compare-shot"><a href="../assets/lc-impact-before.png" target="_blank" rel="noopener"><img src="../assets/lc-impact-before.png" alt="변경 전 5연계 타격" loading="lazy"></a><figcaption>변경 전 5연계 타격</figcaption></figure></article><span class="diff-arrow">→</span><article class="new"><div class="diff-label">개선 후</div><h3>5연계 강화 타격</h3><p>피해 −28, 5연계 · 전투 효과 +100% 표시.</p><figure class="compare-shot"><a href="../assets/lc-impact-after.png" target="_blank" rel="noopener"><img src="../assets/lc-impact-after.png" alt="동일 큐의 5연계 타격 변경 후" loading="lazy"></a><figcaption>동일 큐의 5연계 타격 변경 후</figcaption></figure></article></div><p class="chart-note">동일 카드 큐의 2026.12.01 측정입니다. 카드 역할과 연계 규칙은 12월 2일 후속 작업에서 구체화했습니다.</p>
-</section>
-<section class="detail-block" id="validation">
-<h2>규칙과 화면, 실제 재생까지 확인</h2><p class="section-subtitle">연계 규칙을 고친 뒤 모델과 화면을 검사했고, 후속 작업에서 연출과 복귀 동작을 따로 확인했습니다.</p>
+<h2>결과 · 같은 카드 순서에서 달라진 보상</h2><p class="section-subtitle">동일한 큐의 결과와 연계 표시를 비교한 화면입니다.</p>
+<p class="case-reason"><strong>실행에서 확인한 변화</strong> 12월 1일 동일한 카드 순서로 비교했을 때 총 피해가 20 → 37로 늘었습니다.</p>
+<div class="case-difference"><article class="old"><div class="diff-label">개선 전</div><h3>연계 표시만 증가</h3><p>큐 번호와 작은 표시가 있지만 단계 자체의 전투 수치 보너스가 없었습니다.</p><figure class="compare-shot"><a href="../assets/lc-queue-before.png" target="_blank" rel="noopener"><img src="../assets/lc-queue-before.png" alt="2026-12-01 변경 전 · 동일 카드 큐" loading="lazy"></a><figcaption>2026-12-01 변경 전 · 동일 카드 큐</figcaption></figure></article><span class="diff-arrow">→</span><article class="new"><div class="diff-label">개선 후</div><h3>실제 수치와 표현 연결</h3><p>큐의 각 단계에 강화율·효과 전후 값을 표시하고 실제 효과가 증가하도록 적용했습니다.</p><figure class="compare-shot"><a href="../assets/lc-queue-after.png" target="_blank" rel="noopener"><img src="../assets/lc-queue-after.png" alt="2026-12-01 구현 후 · 동일 카드 큐" loading="lazy"></a><figcaption>2026-12-01 구현 후 · 동일 카드 큐</figcaption></figure></article></div><figure class="evidence-chart"><figcaption><b>동일 큐의 실제 피해 비교</b><p>동일한 recover → guard → thrust → spark → shot 큐, 당시 연계 강화 작업 기록.</p></figcaption><div class="metric-compare"><div class="metric-chart-title"><b>전체 피해</b><span>+17 (+85%)</span></div><div class="metric-row"><span>이전</span><div class="meter-track"><i class="meter-old" style="--pct:54.054054054054056%"></i></div><strong>20 피해</strong></div><div class="metric-row"><span>이후</span><div class="meter-track"><i class="meter-new" style="--pct:100%"></i></div><strong>37 피해</strong></div></div><div class="metric-compare"><div class="metric-chart-title"><b>마지막 공격</b><span>+14 (+100%)</span></div><div class="metric-row"><span>이전</span><div class="meter-track"><i class="meter-old" style="--pct:50%"></i></div><strong>14 피해</strong></div><div class="metric-row"><span>이후</span><div class="meter-track"><i class="meter-new" style="--pct:100%"></i></div><strong>28 피해</strong></div></div><p class="chart-note">2026.12.01의 동일한 카드 순서 한 가지를 비교한 실측입니다. 12월 2일에 카드 역할과 연계 규칙을 구체화했습니다.</p></figure><div class="case-difference"><article class="old"><div class="diff-label">개선 전</div><h3>5연계 기존 타격</h3><p>피해 −14, 단계의 강화 의미는 뚜렷하지 않았습니다.</p><figure class="compare-shot"><a href="../assets/lc-impact-before.png" target="_blank" rel="noopener"><img src="../assets/lc-impact-before.png" alt="변경 전 5연계 타격" loading="lazy"></a><figcaption>변경 전 5연계 타격</figcaption></figure></article><span class="diff-arrow">→</span><article class="new"><div class="diff-label">개선 후</div><h3>5연계 강화 타격</h3><p>피해 −28, 5연계 · 전투 효과 +100% 표시.</p><figure class="compare-shot"><a href="../assets/lc-impact-after.png" target="_blank" rel="noopener"><img src="../assets/lc-impact-after.png" alt="동일 큐의 5연계 타격 변경 후" loading="lazy"></a><figcaption>동일 큐의 5연계 타격 변경 후</figcaption></figure></article></div>
+<div class="result-proof" id="validation"><h3>확인 조건과 근거</h3>
 <div class="metrics result-metrics"><article class="metric"><strong>51항목</strong><p>12월 2일 규칙 모델</p></article><article class="metric"><strong>94항목</strong><p>12월 5일 연출 검사</p></article><article class="metric"><strong>90항목</strong><p>생존·처치 동작 비교</p></article></div><p class="chart-note">근거: 「연계 시작·일반 카드 역할과 큐 순서 강화」, 「전투 손맛과 연계 단계별 충격 연출」.</p>
+</div>
 </section>
+<section class="detail-block case-conclusion" id="conclusion"><h2>결론</h2><p>선택이 재미로 이어지려면 카드 순서의 차이가 실제 효과와 화면 양쪽에서 읽혀야 합니다.</p></section>
 <p class="case-return"><a href="../index.html#selected">대표 사례 ↗</a><a href="../index.html#projects">전체 프로젝트 ↗</a></p>
 </main><footer><a class="mark" href="../index.html"><img class="brand-icon" src="../assets/kyuah-mark.svg" alt=""> KYUAH LEE</a><span>의도 · 검증 · 동행</span><small>© 2026 Kyuah Lee</small></footer></body></html>

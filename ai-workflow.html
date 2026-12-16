@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#203449"><title>AI 협업과 프로토타입 검증 | Kyuah Lee Portfolio</title><link rel="icon" href="assets/kyuah-mark.svg"><link rel="stylesheet" href="style.css"><script defer src="contents.js"></script></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><a class="mark" href="index.html"><img class="brand-icon" src="assets/kyuah-mark.svg" alt=""> KYUAH LEE <small>PORTFOLIO</small></a><nav aria-label="바로가기"><a href="index.html#about">자기소개</a><a href="index.html#selected">대표 사례</a><a href="index.html#ai-workflow">AI 활용</a></nav><a class="nav-button" href="index.html#ai-workflow">포트폴리오 ↗</a></header>
 <details class="page-toc" id="page-contents" open><summary aria-controls="contents-links"><span aria-hidden="true">☰</span> 목차</summary><nav id="contents-links" aria-label="이 페이지 목차"><a class="toc-home" href="index.html#about">포트폴리오 자기소개 ↗</a><a href="#top">표지</a>
+<a href="#examples">카드 다섯 장 검사</a>
 <a href="#routine">AI 협업 순서</a>
-<a href="#examples">실제 판단 사례</a>
 <a href="#prototype">자동 검사와 Git</a>
 <a href="#productivity">시간과 결과</a></nav></details>
 
@@ -9,6 +9,8 @@
 <div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="index.html#ai-workflow">포트폴리오</a></div>
 <h1>AI 활용과 검증</h1><p class="subtitle">작업 단위를 작게 잡고, 결과가 기획 의도와 맞는지 검사해 결정합니다.</p></div></div>
 <main class="wrap detail-body narrative-body" id="main">
+<section class="detail-block" id="examples">
+<h2>4번째 카드에서 연계가 끊기는지 확인</h2><p class="section-subtitle">한 판을 다 돌리기 전에, 시작 카드가 하나 섞인 대기열로 리셋 조건부터 검사했습니다.</p><ol class="micro-queue" aria-label="실제 테스트 카드 순서"><li><b>1</b><span>시작</span><small>호흡 가다듬기</small></li><li><b>2</b><span>일반</span><small>수호의 맹세</small></li><li><b>3</b><span>일반</span><small>찌르기</small></li><li><b>4</b><span>시작</span><small>별의 축복</small></li><li><b>5</b><span>공격</span><small>관통 사격</small></li></ol><table class="micro-results"><thead><tr><th scope="col">비교</th><th scope="col">4번째 시작 카드</th><th scope="col">5번째 카드</th></tr></thead><tbody><tr><th scope="row">초기 규칙안</th><td>1단계로 초기화</td><td>2단계</td></tr><tr><th scope="row">기대와 실제</th><td>4단계</td><td>5단계</td></tr></tbody></table><dl class="case-beats micro-roles"><div><dt>제 판단</dt><dd>시작 카드의 준비·지원 효과는 유지하고, 연계 단계는 성공한 카드의 순서로 결정했습니다.</dd></div><div><dt>AI로 구현</dt><dd>Codex와 함께 연계 단계 계산을 공통 함수로 맞추고, 예상 화면과 실제 실행을 검사했습니다.</dd></div><div><dt>실행 확인</dt><dd>4번째 자리의 시작 카드에 4단계·+37.5%가 표시됐고, 다음 카드는 5단계로 이어졌습니다.</dd></div></dl><figure class="micro-proof"><a href="assets/lc-fourth-preview.png" target="_blank" rel="noopener"><img src="assets/lc-fourth-preview.png" width="1920" height="1080" alt="앞의 세 카드를 예약한 상태에서 시작 카드 별의 축복에 4연계 +37.5%가 표시된 Unity 화면" loading="lazy"></a><figcaption>실제 Unity 미리보기. 앞의 세 장을 예약하자 4번째 후보인 ‘별의 축복’에 4연계가 표시됩니다. 실제 재생에서 다음 카드의 5단계도 확인했습니다.</figcaption></figure><p><a href="projects/lc.html#process">LC 구현 과정 ↗</a></p></section>
 <section class="detail-block" id="routine">
 <h2>AI와 함께 작업하는 순서</h2><p class="section-subtitle">저는 의도·변경 범위·수용 기준을 정하고, Codex는 코드 조사와 구현·검사 도구를 지원했습니다.</p>
 <ol class="story-steps"><li><strong>먼저 기준 합의</strong><span>플레이어 행동, 유지할 규칙, 통과·실패 조건을 적습니다.</span></li>
@@ -16,12 +18,7 @@
 <li><strong>함께 재검사</strong><span>AI가 놓친 가정이나 검사 도구의 조건을 확인하고 같은 입력으로 다시 실행합니다.</span></li>
 <li><strong>근거를 남겨 반영</strong><span>통과 조건과 결과를 작업 로그와 Git 커밋에 연결합니다.</span></li></ol>
 </section>
-<section class="detail-block" id="examples">
-<h2>첫 구현을 검토하고 방향을 다시 맞춘 사례</h2><p class="section-subtitle">카드의 역할을 구분하되, 연계 단계는 큐 순서를 따라 이어지게 정정했습니다.</p>
-<ol class="story-steps"><li><strong>초기 시안의 문제</strong><span>LC의 시작 카드가 있어야 연계가 열리고, 큐 중간의 시작 카드에서는 단계가 초기화됐습니다.</span></li>
-<li><strong>의도를 명시</strong><span>카드 유형은 역할의 차이로 정의하고, 강화 단계는 큐 위치로 정하도록 AI와 기준을 다시 맞췄습니다.</span></li>
-<li><strong>규칙과 화면을 확인</strong><span>동일 큐의 예측과 실제 결과, 카드 역할 표시, 실제 전투 재생을 각각 검사했습니다.</span></li></ol><p><a href="projects/lc.html#process">LC 규칙과 구현 과정 ↗</a></p>
-</section>
+
 <section class="detail-block" id="prototype">
 <h2>검사 도구와 Git 기록을 묶어 반복 작업을 줄임</h2><p class="section-subtitle">같은 화면과 규칙을 매번 손으로 비교하기 어려워 조건이 고정된 검사를 두었습니다.</p>
 <div class="tool-uses">

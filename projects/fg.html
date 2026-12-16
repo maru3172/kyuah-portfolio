@@ -2,30 +2,32 @@
 <details class="page-toc" id="page-contents" open><summary aria-controls="contents-links"><span aria-hidden="true">☰</span> 목차</summary><nav id="contents-links" aria-label="이 페이지 목차"><a class="toc-home" href="../index.html#about">포트폴리오 자기소개 ↗</a><a href="#top">표지</a>
 <a href="#summary">핵심 의도</a>
 <a href="#gameplay">게임의 흐름</a>
-<a href="#decision">문제와 선택</a>
-<a href="#process">설계와 구현</a>
-<a href="#comparison">전후 비교</a>
-<a href="#validation">검증 결과</a></nav></details>
+<a href="#decision">문제와 원인</a>
+<a href="#process">선택한 해결책</a>
+<a href="#comparison">결과와 검증</a>
+<a href="#conclusion">결론</a></nav></details>
 <div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="../index.html#projects">전체 프로젝트</a></div><p class="eyebrow">1인 개발 · AI 활용 · Unreal Engine / C++</p><h1>Project FG</h1><p class="subtitle">지역 서버가 바뀌어도 캐릭터와 장비 상태가 이어지도록 이동 구조를 바꿨습니다.</p></div></div>
 <main class="wrap detail-body narrative-body" id="main">
 <section class="detail-block" id="summary">
 <h2>지역 이동이 탐험을 끊지 않도록</h2><p class="section-subtitle">다른 서버가 새 지역을 맡아도 플레이어가 앞선 전투와 선택의 결과를 이어가게 했습니다.</p>
+<dl class="case-beats detail-beats"><div><dt>문제</dt><dd>첫 지역만 플레이 호스트에 종속</dd></div><div><dt>판단</dt><dd>독립 서버로 분리하고 상태 이관</dd></div><div><dt>결과</dt><dd>서버 3개에서 이동·상태 복원 확인</dd></div></dl>
 <dl class="case-facts"><div><dt>형태</dt><dd>1인 게임 개발</dd></div><div><dt>제가 결정한 범위</dt><dd>지역 이동 경험, 보존할 상태, 검사 기준</dd></div><div><dt>AI 협업</dt><dd>Codex로 서버 구성, 이전 상태 복원 및 반복 테스트 보조</dd></div></dl><figure class="detail-figure case-lead-figure"><img src="../assets/project-fg.png" alt="Project FG 지역 탐험 화면" loading="lazy"><figcaption>Project FG 지역 탐험 화면</figcaption></figure>
 </section>
 <section class="detail-block" id="gameplay">
 <h2>한 지역의 선택이 다음 지역까지 이어집니다</h2><p class="section-subtitle">탐험과 사격, 지역별 장비 성장을 하나의 플레이 흐름으로 연결했습니다.</p>
-<ol class="story-steps">
-<li><strong>지역 탐험</strong><span>평원·설원·정글을 탐험하고 전투와 필드 콘텐츠를 경험합니다.</span></li>
-<li><strong>장비 선택</strong><span>무기와 선택한 슬롯, 탄창 상태가 플레이에 영향을 줍니다.</span></li>
-<li><strong>다음 지역</strong><span>새 지역에 접속했을 때 기존 체력과 장비 상태로 탐험을 이어갑니다.</span></li>
-</ol>
+<ol class="visual-flow " style="--columns:4" aria-label="Project FG 플레이 흐름">
+  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6 6-2Z"/></svg><strong>지역 탐험</strong><span>지도와 목표를 확인해 이동</span></li>
+  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><strong>필드 전투</strong><span>적과 싸우고 장비 활용</span></li>
+  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/><path d="M19 12v7H5V5h9"/></svg><strong>상태 저장</strong><span>체력·선택 슬롯·탄창 기록</span></li>
+  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v10a4 4 0 0 0 4 4h3a4 4 0 0 0 4-4v-3m-4 3 4-4 4 4"/><circle cx="6" cy="5" r="2"/></svg><strong>다음 지역</strong><span>상태를 복원하고 탐험 계속</span></li>
+</ol><p class="flow-loop">↻  도착한 지역에서 다음 탐험으로</p>
 </section>
 <section class="detail-block" id="decision">
-<h2>검사에서 기대하는 정보부터 다시 정의</h2><p class="section-subtitle">다른 클라이언트에서 탄약이 보이지 않는 현상을 소유자 전용 정보로 구분했습니다.</p>
-<ul class="case-points"><li>체력 등 공개 상태와 소유자만 볼 수 있는 탄창을 나누어 확인했습니다.</li><li>검사 조건을 바꿔 실제 지역 이동의 경계와 상태 보존을 확인했습니다.</li></ul>
-<p class="decision-insight"><b>제가 지키고 싶었던 것</b> 이동 전후의 플레이 연속성을 확인하려면 이동하는 사람의 상태를 검사해야 합니다. 관찰 클라이언트에서 정보가 안 보인다는 이유만으로 공개 범위를 넓히면, 이동과 관련 없는 규칙까지 바뀝니다.</p></section>
+<h2>문제 정의와 원인</h2><p class="section-subtitle">첫 지역만 플레이 호스트에 묶여 있어 세 지역을 같은 방식으로 운영·검사할 수 없었습니다.</p><p class="case-reason"><strong>원인</strong> 출발 지역은 Listen PIE를 사용했고 나머지 두 지역만 별도 서버였습니다.</p>
+</section>
 <section class="detail-block" id="process">
-<h2>출발지에서 상태를 남기고 목적지에서 복원</h2><p class="section-subtitle">세 지역 서버를 독립 프로세스로 실행하고, 지역을 떠날 때 저장한 상태를 목적지에서 적용했습니다.</p>
+<h2>선택한 해결책 · 독립 서버 사이에 상태 이관</h2><p class="section-subtitle">세 지역 서버를 독립 프로세스로 실행하고, 지역을 떠날 때 저장한 상태를 목적지에서 적용했습니다.</p>
+<p class="case-reason"><strong>왜 이 방법을 골랐나</strong> 탄창이 관찰자에게 안 보인다는 이유로 공개 범위를 넓히면 기존 표시 규칙이 바뀝니다. 이동한 플레이어의 화면에서 탄창이 이어지는지 확인하는 쪽을 택했습니다.</p>
 <ol class="story-steps">
 <li><strong>서버 구조</strong><span>지역별 PID와 UDP 포트를 분리하고 별도 클라이언트를 연결합니다.</span></li>
 <li><strong>이동 시 저장</strong><span>출발지에서 권한이 있는 체력·장비 정보를 스냅샷으로 남깁니다.</span></li>
@@ -34,12 +36,13 @@
 </section>
 
 <section class="detail-block" id="comparison">
-<h2>지역을 세 번 옮겨도 체력과 장비 유지</h2><p class="section-subtitle">독립 서버 3개와 클라이언트 2개를 로컬에서 실행한 결과입니다.</p>
-<div class="design-flow"><article><b>기획 질문</b><span>지역 전환이 또 다른 모험처럼 이어지려면?</span></article><span class="design-arrow" aria-hidden="true">→</span><article><b>정의</b><span>독립 지역을 이동해도 기존 상태를 유지</span></article><span class="design-arrow" aria-hidden="true">→</span><article><b>구조 설계</b><span>지역별 독립 서버 + 상태 이관</span></article><span class="design-arrow" aria-hidden="true">→</span><article><b>실행 확인</b><span>실제 client 이동·동일 값 비교</span></article></div><div class="case-difference"><article class="old"><div class="diff-label">개선 전</div><h3>기존 실행 구조</h3><p>출발 지역은 listen PIE, 나머지 2지역은 별도 서버였습니다.</p><div class="net-structure"><span class="hosted">Region 01<br><small>Listen PIE / 호스트</small></span><span>Region 02<br><small>별도 서버</small></span><span>Region 03<br><small>별도 서버</small></span></div></article><span class="diff-arrow">→</span><article class="new"><div class="diff-label">개선 후</div><h3>독립 지역 구조</h3><p>3개 지역 모두 서버가 분리되고 플레이어는 별도 클라이언트로 접속합니다.</p><div class="net-structure"><span>Region 01<br><small>독립 서버</small></span><span>Region 02<br><small>독립 서버</small></span><span>Region 03<br><small>독립 서버</small></span></div><div class="net-clients"><span>Client A</span><span>Client B</span></div></article></div><figure class="evidence-chart"><figcaption><b>지역 이동 전후 플레이어 상태 보존</b><p>로컬 독립 서버·클라이언트 검증에서 HP 363이 세 지역 간 도착마다 보존됐습니다.</p></figcaption><svg viewBox="0 0 600 175" class="state-chart" role="img" aria-label="이동 전과 세 도착 지점 모두 HP 363으로 동일"><line x1="54" y1="130" x2="570" y2="130" stroke="#b6c5c6"/><line x1="54" y1="25" x2="54" y2="130" stroke="#b6c5c6"/><line x1="54" y1="53" x2="570" y2="53" stroke="#d4dddd" stroke-dasharray="4 5"/><text x="47" y="57" text-anchor="end" fill="#597082" font-size="12">HP 363</text><path d="M110 53H252 394 536" fill="none" stroke="#357d81" stroke-width="3"/><g fill="#357d81"><circle cx="110" cy="53" r="5"/><text x="110" y="39" text-anchor="middle" fill="#2b5264" font-size="12">363</text><circle cx="252" cy="53" r="5"/><text x="252" y="39" text-anchor="middle" fill="#2b5264" font-size="12">363</text><circle cx="394" cy="53" r="5"/><text x="394" y="39" text-anchor="middle" fill="#2b5264" font-size="12">363</text><circle cx="536" cy="53" r="5"/><text x="536" y="39" text-anchor="middle" fill="#2b5264" font-size="12">363</text></g><text x="110" y="153" text-anchor="middle" fill="#597082" font-size="12">출발</text><text x="252" y="153" text-anchor="middle" fill="#597082" font-size="12">도착 1</text><text x="394" y="153" text-anchor="middle" fill="#597082" font-size="12">도착 2</text><text x="536" y="153" text-anchor="middle" fill="#597082" font-size="12">도착 3</text></svg><p class="chart-note">독립 서버와 클라이언트의 로컬 실행에서 체력, 탄창, 선택 슬롯과 세션 식별자가 유지됐습니다.</p></figure>
-</section>
-<section class="detail-block" id="validation">
-<h2>세 도착에서 같은 체력과 장비 확인</h2><p class="section-subtitle">서버 바인딩과 소유 PID를 확인한 뒤, 지역 이동 후 체력·탄창·선택 슬롯 및 세션 식별자를 비교했습니다.</p>
+<h2>결과 · 지역을 세 번 옮겨도 체력과 장비 유지</h2><p class="section-subtitle">독립 서버 3개와 클라이언트 2개를 로컬에서 실행한 결과입니다.</p>
+<p class="case-reason"><strong>실행에서 확인한 변화</strong> 서버 3개와 클라이언트 2개를 실행하고, 세 도착 모두에서 체력 363과 장비 상태 유지를 확인했습니다.</p>
+<div class="case-difference"><article class="old"><div class="diff-label">개선 전</div><h3>기존 실행 구조</h3><p>출발 지역은 listen PIE, 나머지 2지역은 별도 서버였습니다.</p><div class="net-structure"><span class="hosted">Region 01<br><small>Listen PIE / 호스트</small></span><span>Region 02<br><small>별도 서버</small></span><span>Region 03<br><small>별도 서버</small></span></div></article><span class="diff-arrow">→</span><article class="new"><div class="diff-label">개선 후</div><h3>독립 지역 구조</h3><p>3개 지역 모두 서버가 분리되고 플레이어는 별도 클라이언트로 접속합니다.</p><div class="net-structure"><span>Region 01<br><small>독립 서버</small></span><span>Region 02<br><small>독립 서버</small></span><span>Region 03<br><small>독립 서버</small></span></div><div class="net-clients"><span>Client A</span><span>Client B</span></div></article></div>
+<div class="result-proof" id="validation"><h3>확인 조건과 근거</h3><figure class="evidence-chart"><figcaption><b>지역 이동 전후 플레이어 상태 보존</b><p>로컬 독립 서버·클라이언트 검증에서 HP 363이 세 지역 간 도착마다 보존됐습니다.</p></figcaption><svg viewBox="0 0 600 175" class="state-chart" role="img" aria-label="이동 전과 세 도착 지점 모두 HP 363으로 동일"><line x1="54" y1="130" x2="570" y2="130" stroke="#b6c5c6"/><line x1="54" y1="25" x2="54" y2="130" stroke="#b6c5c6"/><line x1="54" y1="53" x2="570" y2="53" stroke="#d4dddd" stroke-dasharray="4 5"/><text x="47" y="57" text-anchor="end" fill="#597082" font-size="12">HP 363</text><path d="M110 53H252 394 536" fill="none" stroke="#357d81" stroke-width="3"/><g fill="#357d81"><circle cx="110" cy="53" r="5"/><text x="110" y="39" text-anchor="middle" fill="#2b5264" font-size="12">363</text><circle cx="252" cy="53" r="5"/><text x="252" y="39" text-anchor="middle" fill="#2b5264" font-size="12">363</text><circle cx="394" cy="53" r="5"/><text x="394" y="39" text-anchor="middle" fill="#2b5264" font-size="12">363</text><circle cx="536" cy="53" r="5"/><text x="536" y="39" text-anchor="middle" fill="#2b5264" font-size="12">363</text></g><text x="110" y="153" text-anchor="middle" fill="#597082" font-size="12">출발</text><text x="252" y="153" text-anchor="middle" fill="#597082" font-size="12">도착 1</text><text x="394" y="153" text-anchor="middle" fill="#597082" font-size="12">도착 2</text><text x="536" y="153" text-anchor="middle" fill="#597082" font-size="12">도착 3</text></svg></figure>
 <div class="metrics result-metrics"><article class="metric"><strong>3개</strong><p>독립 지역 서버</p></article><article class="metric"><strong>2개</strong><p>별도 클라이언트</p></article><article class="metric"><strong>363</strong><p>세 도착 모두 같은 체력</p></article></div><p class="chart-note">근거: 2026.12.05 「독립 데디서버 전환」과 로컬 실행 기록.</p>
+</div>
 </section>
+<section class="detail-block case-conclusion" id="conclusion"><h2>결론</h2><p>상태 이관은 플레이어가 경험하는 연속성으로 검사하고, 탄약처럼 개인에게만 보여야 하는 정보는 소유자 기준으로 확인했습니다.</p></section>
 <p class="case-return"><a href="../index.html#selected">대표 사례 ↗</a><a href="../index.html#projects">전체 프로젝트 ↗</a></p>
 </main><footer><a class="mark" href="../index.html"><img class="brand-icon" src="../assets/kyuah-mark.svg" alt=""> KYUAH LEE</a><span>의도 · 검증 · 동행</span><small>© 2026 Kyuah Lee</small></footer></body></html>
