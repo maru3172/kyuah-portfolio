@@ -9,12 +9,13 @@
 <div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="../index.html#projects">전체 프로젝트</a></div><p class="eyebrow">졸업 팀 프로젝트 · Unreal Engine / C++</p><h1>백화점 화재사건 · DSFD</h1><p class="subtitle">단축키 목록을 기억해야 했던 마네킹 명령을, 대상을 보고 고르는 8종 명령 휠로 바꿨습니다.</p></div></div>
 <main class="wrap detail-body narrative-body" id="main">
 <section class="detail-block" id="summary">
-<h2>판단을 갈라놓는 공포를, 조작은 읽히게</h2><p class="section-subtitle">생존자와 마네킹이 시선과 위치를 두고 서로 판단하는 상황에 집중할 수 있게 했습니다.</p>
+<h2>가장 큰 문제는 마네킹을 조작하기 어렵다는 점이었습니다</h2><p class="section-subtitle">여러 마네킹을 다룰 때 개체 선택과 명령 단축키를 각각 기억해야 했습니다. 조준한 마네킹에게 내릴 명령을 한 화면에서 고르도록 바꿨습니다.</p>
 <dl class="case-beats detail-beats"><div><dt>문제</dt><dd>누구에게 어떤 명령인지 파악하기 어려움</dd></div><div><dt>판단</dt><dd>조준한 마네킹에 명령 휠 연결</dd></div><div><dt>결과</dt><dd>8종 명령의 표시·선택·취소 확인</dd></div></dl>
-<dl class="case-facts"><div><dt>형태</dt><dd>졸업 팀 프로젝트</dd></div><div><dt>제가 참여한 범위</dt><dd>마네킹 AI·협동 플레이 검토, 피드백에 따른 조작 개선 논의</dd></div><div><dt>기술</dt><dd>Unreal Engine · C++ · 멀티플레이</dd></div></dl><figure class="detail-figure case-lead-figure"><img src="../assets/dsfd-finale.png" alt="백화점 화재사건 게임 화면" loading="lazy"><figcaption>백화점 화재사건 게임 화면</figcaption></figure>
+<dl class="case-facts"><div><dt>형태</dt><dd>졸업 팀 프로젝트</dd></div><div><dt>제가 참여한 범위</dt><dd>마네킹 AI·협동 플레이 검토, 피드백에 따른 조작 개선 논의</dd></div><div><dt>기술</dt><dd>Unreal Engine · C++ · 멀티플레이</dd></div></dl>
 </section>
 <section class="detail-block" id="gameplay">
-<h2>시야가 생존자와 마네킹의 행동을 바꿉니다</h2><p class="section-subtitle">생존자는 서로 엄호하며 탈출하고, 마네킹은 추적과 분산 명령으로 탈출을 막습니다.</p>
+<h2>시야가 생존자와 마네킹의 행동을 바꿉니다</h2><p class="section-subtitle">불이 난 백화점에서 탈출하는 공포 게임입니다. 싱글에서는 파트너와 통로를 탐색하고, 마네킹을 바라봐 움직임을 막으면서 출구를 찾습니다. 멀티플레이의 생존자는 서로의 사각을 봐 주고, 마네킹 플레이어는 여러 개체에 명령을 내려 탈출을 막습니다.</p>
+<div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/dsfd-survivor-tutorial.png" target="_blank" rel="noopener"><img src="../assets/dsfd-survivor-tutorial.png" alt="마네킹을 바라보면 접근을 막을 수 있다고 알려 주는 생존자 튜토리얼" loading="lazy"></a><figcaption>실제 생존자 튜토리얼 · 시야로 마네킹의 접근을 막습니다.</figcaption></figure><div class="case-play-example"><h3>플레이 예시</h3><p>생존자 한 명이 앞의 마네킹을 주시하면 동료가 통로를 살필 수 있습니다. 마네킹 쪽은 다른 개체로 전환하거나 그 개체에 명령을 내리며 시야 밖으로 접근할 기회를 찾습니다.</p></div></div>
 <dl class="visual-branches"><div><dt>싱글플레이</dt><dd><ol class="visual-flow " style="--columns:3" aria-label="싱글플레이">
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6 6-2Z"/></svg><strong>백화점 탐색</strong><span>프롤로그와 파트너</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><strong>시야 확보</strong><span>AI 마네킹을 견제</span></li>
@@ -28,14 +29,27 @@
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><strong>시야 밖 접근</strong><span>조준한 개체에게 명령</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/><path d="M19 12v7H5V5h9"/></svg><strong>포획</strong><span>생존자의 탈출 차단</span></li>
 </ol></dd></div></dl>
+
 </section>
 <section class="detail-block" id="decision">
-<h2>문제 정의와 원인</h2><p class="section-subtitle">기존 조작에서는 개체를 고르는 숫자키와 행동을 지정하는 키를 따로 기억해야 했습니다. 플레이테스트에서 명령 키를 눌러도 지금 조작 중인 개체와 명령을 받을 개체를 연결하기 어려웠습니다.</p><p class="case-reason"><strong>원인</strong> 개체 선택과 여러 명령의 단축키를 각각 기억한 뒤 연결해야 했습니다.</p>
+<h2>문제 정의와 원인</h2><p class="section-subtitle">기존 조작에서는 개체를 고르는 숫자키와 행동을 지정하는 키를 따로 기억해야 했습니다. 플레이테스트에서 명령 키를 눌러도 지금 조작 중인 개체와 명령을 받을 개체를 연결하기 어려웠습니다.</p>
+<div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/dsfd-finale.png" target="_blank" rel="noopener"><img src="../assets/dsfd-finale.png" width="960" height="540" alt="어두운 공간에서 여러 마네킹과 마주한 플레이 장면" loading="lazy"></a><figcaption>플레이 장면 · 여러 마네킹이 한 공간에 모인 상황</figcaption></figure>
+<ul class="case-visual-notes">
+<li><strong>기존 조작 도식</strong><span>숫자키로 개체 선택 → V·Z·X 등 여러 명령 키 중 하나 입력</span></li>
+<li><strong>헷갈린 이유</strong><span>추격 중에는 조작 중인 개체와 명령을 받을 대상을 함께 생각해야 했습니다. 키를 눌러도 지금 누구에게 무슨 명령이 가는지가 바로 읽히지 않았습니다.</span></li>
+</ul></div>
+
 <p class="case-context">추격하는 도중에는 대상과 행동을 동시에 판단해야 합니다. 팀에 문제를 공유할 때도 키를 세는 대신, 조준한 대상에게 지금 내릴 수 있는 명령이 한 화면에 보이는지를 기준으로 삼았습니다.</p>
 </section>
 <section class="detail-block" id="process">
 <h2>선택한 해결책 · 조준 대상과 명령을 한 화면에</h2><p class="section-subtitle">팀은 숫자키 개체 선택을 유지하고, 조준한 대상에 명령을 연결하는 UI를 구성했습니다.</p>
 <p class="case-reason"><strong>왜 이 방법을 골랐나</strong> 키를 줄이는 것보다 어느 마네킹에 무엇을 시키는지가 바로 보이는 것이 우선이었습니다. 공포의 긴장은 상대의 위치와 시선을 읽는 데서 나오길 바랐습니다.</p>
+<div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/dsfd-command-wheel.png" target="_blank" rel="noopener"><img src="../assets/dsfd-command-wheel.png" width="1280" height="720" alt="조준 중인 마네킹에게 내릴 명령을 원형 메뉴에서 고르는 화면" loading="lazy"></a><figcaption>개편 후 실제 캡처 · 마네킹 명령 휠</figcaption></figure>
+<ul class="case-visual-notes">
+<li><strong>대상 선택 예시</strong><span>마네킹 한 개체에 조준하면 그 대상에게 내릴 수 있는 명령을 휠에서 확인합니다.</span></li>
+<li><strong>명령과 취소</strong><span>휠에서 명령을 선택하면 조준한 대상에 전달됩니다. 취소하면 지시 없이 선택 화면에서 나옵니다.</span></li>
+</ul></div>
+
 <ol class="story-steps">
 <li><strong>대상 고르기</strong><span>조준 상태에서 어떤 마네킹에 지시할지 정합니다.</span></li>
 <li><strong>휠 표시와 선택</strong><span>원형 UI에서 8종 행동 가운데 상황에 맞는 명령을 고릅니다.</span></li>
@@ -46,7 +60,7 @@
 <section class="detail-block" id="comparison">
 <h2>결과 · 단축키 중심 조작에서 명령 휠로</h2><p class="section-subtitle">개체 선택과 명령 표시가 화면에서 어떻게 달라졌는지 확인합니다.</p>
 <p class="case-reason"><strong>실행에서 확인한 변화</strong> 실행 화면에서 8종 명령을 표시하고, 조준 대상에 대한 선택·취소를 확인했습니다.</p>
-<div class="case-difference"><article class="old"><div class="diff-label">개선 전</div><h3>단축키 중심</h3><p>기존 V/Z/X/C/Q/B 등의 단축키로 역할과 명령을 구분해야 했습니다.</p><div class="key-layout"><kbd>V</kbd><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>Q</kbd><kbd>B</kbd></div><small>기존 조작 구성 설명 도식</small></article><span class="diff-arrow">→</span><article class="new"><div class="diff-label">개선 후</div><h3>명령 휠 중심</h3><p>조준한 마네킹의 명령을 원형 UI에서 확인하고 선택합니다. 숫자 개체 선택은 유지합니다.</p><figure class="compare-shot"><a href="../assets/dsfd-command-wheel.png" target="_blank" rel="noopener"><img src="../assets/dsfd-command-wheel.png" alt="변경 후 실제 명령 휠 UI 캡처" loading="lazy"></a><figcaption>변경 후 실제 명령 휠 UI 캡처</figcaption></figure></article></div><table class="decision-table"><thead><tr><th>구분</th><th>이전 조작</th><th>개편 조작</th></tr></thead><tbody><tr><td>정보 전달</td><td>키와 명령의 매핑을 기억</td><td>상태·명령의 시각적 선택</td></tr><tr><td>대상 이해</td><td>개체 전환과 명령 기억 필요</td><td>선택 대상·명령을 한 UI로 표시</td></tr></tbody></table>
+<div class="case-difference"><article class="old"><div class="diff-label">개선 전</div><h3>단축키 중심</h3><p>기존 V/Z/X/C/Q/B 등의 단축키로 역할과 명령을 구분해야 했습니다.</p><figure class="compare-shot compare-controls"><div class="key-layout"><kbd>V</kbd><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>Q</kbd><kbd>B</kbd></div><figcaption>기존 조작 구성 도식</figcaption></figure></article><span class="diff-arrow">→</span><article class="new"><div class="diff-label">개선 후</div><h3>명령 휠 중심</h3><p>조준한 마네킹의 명령을 원형 UI에서 확인하고 선택합니다. 숫자 개체 선택은 유지합니다.</p><figure class="compare-shot"><a href="../assets/dsfd-command-wheel.png" target="_blank" rel="noopener"><img src="../assets/dsfd-command-wheel.png" width="1280" height="720" alt="변경 후 실제 명령 휠 UI 캡처" loading="lazy"></a><figcaption>변경 후 실제 명령 휠 UI 캡처</figcaption></figure></article></div><table class="decision-table"><thead><tr><th>구분</th><th>이전 조작</th><th>개편 조작</th></tr></thead><tbody><tr><td>정보 전달</td><td>키와 명령의 매핑을 기억</td><td>상태·명령의 시각적 선택</td></tr><tr><td>대상 이해</td><td>개체 전환과 명령 기억 필요</td><td>선택 대상·명령을 한 UI로 표시</td></tr></tbody></table>
 <div class="result-proof" id="validation"><h3>확인 조건과 근거</h3><table class="decision-table test-checklist"><thead><tr><th scope="col">검사</th><th scope="col">어떻게 재현했나</th><th scope="col">본 결과</th></tr></thead><tbody><tr><th scope="row">대상 조준</th><td>마네킹 한 개체를 향해 휠 열기</td><td>해당 대상의 가능한 행동 표시</td></tr><tr><th scope="row">실행</th><td>휠에서 명령 한 가지 선택</td><td>조준한 개체로 명령 전달</td></tr><tr><th scope="row">취소</th><td>명령을 고르지 않고 휠 닫기</td><td>선택 단계에서 빠져나옴</td></tr></tbody></table>
 <p>대상을 조준한 상태에서 휠 열기, 명령 고르기, 취소하기를 각각 실행했습니다.</p><p class="chart-note">근거: 졸업 프로젝트 명령 휠 캡처와 테스트 기록.</p>
 </div>

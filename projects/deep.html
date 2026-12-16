@@ -11,10 +11,11 @@
 <section class="detail-block" id="summary">
 <h2>탄막 안에서 다음 목표를 고르게 한다</h2><p class="section-subtitle">공격과 방어 사이에 트리거 작동을 넣어, 살아남는 판단이 스테이지 진행으로 이어지게 했습니다.</p>
 <dl class="case-beats detail-beats"><div><dt>문제</dt><dd>탄막 전투에서 다음 스테이지로 갈 목표 필요</dd></div><div><dt>판단</dt><dd>장치에 쓰는 별도 트리거 모드</dd></div><div><dt>결과</dt><dd>포탈 이동과 최종 보스 시연</dd></div></dl>
-<dl class="case-facts"><div><dt>형태</dt><dd>수업 최종 프로젝트</dd></div><div><dt>담당</dt><dd>게임 규칙·조작·진행 설계와 구현</dd></div><div><dt>기술</dt><dd>Windows 프로그래밍</dd></div></dl><figure class="detail-figure case-lead-figure"><img src="../assets/deep-world-thumbnail.jpg" alt="Deep World 탄막 전투 시연 화면" loading="lazy"><figcaption>Deep World 탄막 전투 시연 화면</figcaption></figure>
+<dl class="case-facts"><div><dt>형태</dt><dd>수업 최종 프로젝트</dd></div><div><dt>담당</dt><dd>게임 규칙·조작·진행 설계와 구현</dd></div><div><dt>기술</dt><dd>Windows 프로그래밍</dd></div></dl>
 </section>
 <section class="detail-block" id="gameplay">
-<h2>싸우고 버티며 다음 스테이지로</h2><p class="section-subtitle">공격·방어·트리거의 목적이 서로 다릅니다.</p>
+<h2>싸우고 버티며 다음 스테이지로</h2><p class="section-subtitle">탄막을 피하고 장치를 켜며 세 스테이지를 진행하는 슈팅 게임입니다. WASD로 움직이며 마우스 방향으로 공격하고, 숫자키로 공격·방어·트리거를 전환합니다. 탄막이 몰리면 방어하고, 틈이 나면 장치로 가서 다음 길을 엽니다.</p>
+<div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/deep-world-thumbnail.jpg" target="_blank" rel="noopener"><img src="../assets/deep-world-thumbnail.jpg" alt="Deep World의 최종 보스와 탄막이 등장하는 시연 화면" loading="lazy"></a><figcaption>실제 시연 화면 · 마지막 장치 작동 뒤 만나는 보스</figcaption></figure><div class="case-play-example"><h3>플레이 예시</h3><p>1·2 스테이지에서는 트리거로 장치를 켠 뒤 열린 포탈에 들어갑니다. 3 스테이지에서는 장치를 모두 켜면 보스가 나타나고, 보스를 잡으면 게임이 끝납니다.</p></div></div>
 <ol class="visual-flow " style="--columns:2" aria-label="Deep World 플레이 흐름">
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4l1 4a2 2 0 0 1-3 2l-3-2H8l-3 2a2 2 0 0 1-3-2l1-4a4 4 0 0 1 4-4Zm0 3v4m-2-2h4m7-1h.01m3 2h.01"/></svg><strong>탄막 전투</strong><span>WASD 이동 · 1 공격 · 2 방어</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v10a4 4 0 0 0 4 4h3a4 4 0 0 0 4-4v-3m-4 3 4-4 4 4"/><circle cx="6" cy="5" r="2"/></svg><strong>장치 작동</strong><span>3번 트리거로 포탈 장치 켜기</span></li>
@@ -24,6 +25,7 @@
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><strong>장치 전부 작동</strong><span>보스 등장</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/><path d="M19 12v7H5V5h9"/></svg><strong>보스 처치</strong><span>게임 종료</span></li>
 </ol></dd></div></dl>
+
 </section>
 <section class="detail-block" id="decision">
 <h2>문제 정의와 원인</h2><p class="section-subtitle">플레이어는 먼저 적을 공격하고 탄막을 버팁니다. 그 상태에서 다음 길을 스스로 열게 하려면, 언제 전투 모드를 내려놓고 장치에 다가갈지 판단할 계기가 필요했습니다.</p><p class="case-reason"><strong>원인</strong> 공격과 방어는 당장의 전투를 해결하지만, 둘만으로는 플레이어가 다음 지역을 여는 행동이 없습니다.</p>

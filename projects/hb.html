@@ -14,21 +14,33 @@
 <dl class="case-facts"><div><dt>형태</dt><dd>1인 게임 개발 · 봇 대전 프로토타입</dd></div><div><dt>제가 결정한 범위</dt><dd>특성 루트, 리롤, 전황판 정보 범위</dd></div><div><dt>AI 협업</dt><dd>Codex로 규칙·UI 구현 및 고정 난수 검증 보조</dd></div></dl>
 </section>
 <section class="detail-block" id="gameplay">
-<h2>교전에서 얻은 정보로 다음 선택</h2><p class="section-subtitle">5대5 팀 교전과 라운드 사이 성장 선택을 총 10라운드 동안 반복합니다.</p>
+<h2>교전에서 얻은 정보로 다음 선택</h2><p class="section-subtitle">두 팀이 5대5로 맞붙고, 교전 사이에 고른 특성으로 다음 라운드의 빌드를 바꾸는 PvP 게임입니다. 먼저 영웅과 스킬로 교전한 뒤, 직전 전황을 읽고 세 후보 중 하나를 선택합니다. 이 선택이 쌓이면서 최대 10라운드 동안 같은 영웅도 다른 방식으로 싸웁니다.</p>
 <ol class="visual-flow " style="--columns:4" aria-label="Project HB 플레이 흐름">
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4l1 4a2 2 0 0 1-3 2l-3-2H8l-3 2a2 2 0 0 1-3-2l1-4a4 4 0 0 1 4-4Zm0 3v4m-2-2h4m7-1h.01m3 2h.01"/></svg><strong>5대5 교전</strong><span>기본 공격과 스킬로 교전</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H5l1.4-3.1A8 8 0 1 1 21 11Z"/><path d="M8 11h8m-8 3h5"/></svg><strong>전황 읽기</strong><span>직전 교전·확정 특성 살피기</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><strong>특성 선택</strong><span>성장 경로와 상대 대응 비교</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v10a4 4 0 0 0 4 4h3a4 4 0 0 0 4-4v-3m-4 3 4-4 4 4"/><circle cx="6" cy="5" r="2"/></svg><strong>다음 라운드</strong><span>바뀐 빌드로 다시 교전</span></li>
-</ol><p class="flow-loop">↻  새 빌드로 반복 · 총 10라운드</p><div class="hb-screens"><figure><a href="../assets/hb-battle.png" target="_blank" rel="noopener"><img src="../assets/hb-battle.png" alt="양 팀이 중앙과 우회로로 진입하는 HB 로컬 경기" loading="lazy"></a><figcaption>5대5 로컬 전투 · 플레이어 1명과 봇 9명.</figcaption></figure><figure><a href="../assets/hb-trait-selection.png" target="_blank" rel="noopener"><img src="../assets/hb-trait-selection.png" alt="루트·대응·자유 세 종류의 특성에서 하나를 고르는 화면" loading="lazy"></a><figcaption>라운드 준비 · 세 후보에서 특성 한 장 선택.</figcaption></figure></div><p><a href="../assets/hb-arena.svg" target="_blank" rel="noopener">중앙과 우회로 전장 도식 ↗</a></p>
+</ol><p class="flow-loop">↻  새 빌드로 반복 · 총 10라운드</p><div class="case-play-example"><h3>플레이 예시</h3><p>직전 교전에서 먼저 쓰러졌다면 다음 라운드에는 생존을 보강할 수 있습니다. 반대로 버틸 수 있었다면 기존 공격 경로를 이어 갈 특성에 투자할 수 있습니다.</p></div><div class="hb-screens"><figure><a href="../assets/hb-battle.png" target="_blank" rel="noopener"><img src="../assets/hb-battle.png" width="1280" height="720" alt="양 팀이 중앙과 우회로로 진입하는 HB 로컬 경기" loading="lazy"></a><figcaption>5대5 로컬 전투 · 플레이어 1명과 봇 9명.</figcaption></figure><figure><a href="../assets/hb-trait-selection.png" target="_blank" rel="noopener"><img src="../assets/hb-trait-selection.png" width="1280" height="720" alt="루트·대응·자유 세 종류의 특성에서 하나를 고르는 화면" loading="lazy"></a><figcaption>라운드 준비 · 세 후보에서 특성 한 장 선택.</figcaption></figure></div><p><a href="../assets/hb-arena.svg" target="_blank" rel="noopener">중앙과 우회로 전장 도식 ↗</a></p>
 </section>
 <section class="detail-block" id="decision">
-<h2>문제 정의와 원인</h2><p class="section-subtitle">라운드마다 상대 전황을 읽고 특성을 고르는 게임인데, 다음에 고를 후보까지 드러나면 상대가 어떤 선택을 할지 추론할 여지가 줄어듭니다. 전체 후보 리롤로는 잘 나온 선택지까지 잃게 됩니다.</p><p class="case-reason"><strong>원인</strong> 전황판에서 확정된 이력과 다음 후보가 함께 공개됐고, 리롤 단위가 전체 후보였습니다.</p>
+<h2>문제 정의와 원인</h2><p class="section-subtitle">라운드마다 상대 전황을 읽고 특성을 고르는 게임인데, 다음에 고를 후보까지 드러나면 상대가 어떤 선택을 할지 추론할 여지가 줄어듭니다. 전체 후보 리롤로는 잘 나온 선택지까지 잃게 됩니다.</p>
+<div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/hb-battle.png" target="_blank" rel="noopener"><img src="../assets/hb-battle.png" width="1280" height="720" alt="두 팀이 맞붙는 Project HB의 라운드 교전 화면" loading="lazy"></a><figcaption>실제 라운드 화면 · 교전 결과를 보고 다음 특성을 고르는 게임</figcaption></figure>
+<ul class="case-visual-notes">
+<li><strong>초기 전황판 설계</strong><span>확정 특성 이력과 다음 후보를 함께 공개해, 직전 교전만 보고 상대의 다음 수를 추론할 여지가 줄었습니다.</span></li>
+<li><strong>초기 리롤 설계</strong><span>후보 세 장 중 한 장만 마음에 들지 않아도, 리롤하면 갖고 싶던 다른 후보까지 같이 바뀌었습니다.</span></li>
+</ul></div>
+
 <p class="case-context">공개 시점과 리롤 단위의 문제를 분리했습니다. 이미 결정한 이력은 다음 교전을 계획하는 데 쓰고, 리롤은 플레이어가 바꾸고 싶은 후보 한 장에만 적용했습니다.</p>
 </section>
 <section class="detail-block" id="process">
 <h2>선택한 해결책 · 전황판 공개와 리롤 범위 축소</h2><p class="section-subtitle">라운드 종료 상태를 후보 생성과 전황판의 공통 입력으로 사용했습니다.</p>
 <p class="case-reason"><strong>왜 이 방법을 골랐나</strong> 직전 전황은 판단의 근거로 주고, 다음 선택은 읽어내야 할 정보로 남겼습니다. 리롤도 괜찮은 후보를 지키면서 한 자리만 다시 고를 수 있게 했습니다.</p>
+<div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/hb-trait-selection.png" target="_blank" rel="noopener"><img src="../assets/hb-trait-selection.png" width="1280" height="720" alt="세 후보 각각에 리롤 버튼이 붙은 Project HB의 실제 특성 선택 화면" loading="lazy"><span class="case-image-mark" style="--x:55%;--y:56%;--w:7%;--h:9%" aria-hidden="true"></span></a><figcaption>개편 후 실제 캡처 · 후보마다 개별 리롤 버튼 표시</figcaption></figure>
+<ul class="case-visual-notes">
+<li><strong>전황을 읽는 예시</strong><span>Tab으로 상대의 확정 특성과 직전 전황을 보고 대응을 고릅니다. 상대의 다음 후보는 공개 목록에서 빼 두었습니다.</span></li>
+<li><strong>리롤 예시</strong><span>가운데 후보만 바꾸면 좌우 후보는 그대로 남습니다. 새 후보는 바꾼 카드와 같은 등급에서 뽑습니다.</span></li>
+</ul></div>
+
 <ol class="story-steps">
 <li><strong>성장 루트</strong><span>선행 특성을 바탕으로 다음 가지와 즉시 대응 후보를 뽑습니다.</span></li>
 <li><strong>선택 보정</strong><span>승패 보정과 슬롯 리롤을 후보에 연결합니다.</span></li>

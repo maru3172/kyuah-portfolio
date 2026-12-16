@@ -11,24 +11,38 @@
 <section class="detail-block" id="summary">
 <h2>지역 이동이 탐험을 끊지 않도록</h2><p class="section-subtitle">다른 서버가 새 지역을 맡아도 플레이어가 앞선 전투와 선택의 결과를 이어가게 했습니다.</p>
 <dl class="case-beats detail-beats"><div><dt>문제</dt><dd>첫 지역만 플레이 호스트에 종속</dd></div><div><dt>판단</dt><dd>독립 서버로 분리하고 상태 이관</dd></div><div><dt>결과</dt><dd>서버 3개에서 이동·상태 복원 확인</dd></div></dl>
-<dl class="case-facts"><div><dt>형태</dt><dd>1인 게임 개발</dd></div><div><dt>제가 결정한 범위</dt><dd>지역 이동 경험, 보존할 상태, 검사 기준</dd></div><div><dt>AI 협업</dt><dd>Codex로 서버 구성, 이전 상태 복원 및 반복 테스트 보조</dd></div></dl><figure class="detail-figure case-lead-figure"><img src="../assets/project-fg.png" alt="Project FG 지역 탐험 화면" loading="lazy"><figcaption>Project FG 지역 탐험 화면</figcaption></figure>
+<dl class="case-facts"><div><dt>형태</dt><dd>1인 게임 개발</dd></div><div><dt>제가 결정한 범위</dt><dd>지역 이동 경험, 보존할 상태, 검사 기준</dd></div><div><dt>AI 협업</dt><dd>Codex로 서버 구성, 이전 상태 복원 및 반복 테스트 보조</dd></div></dl>
 </section>
 <section class="detail-block" id="gameplay">
-<h2>한 지역의 선택이 다음 지역까지 이어집니다</h2><p class="section-subtitle">탐험과 사격, 지역별 장비 성장을 하나의 플레이 흐름으로 연결했습니다.</p>
+<h2>한 지역의 선택이 다음 지역까지 이어집니다</h2><p class="section-subtitle">평원·설원·정글을 탐험하는 1인칭 슈팅입니다. 지도에서 필드 목표를 찾아 이동하고, 무기와 장비를 사용해 현장의 적과 싸웁니다. 지역을 바꿀 때는 현재 체력과 선택한 무기 슬롯을 가지고 다음 탐험을 시작합니다.</p>
+<div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/project-fg.png" target="_blank" rel="noopener"><img src="../assets/project-fg.png" alt="미니맵과 무기, 전투 대상이 보이는 Project FG의 1인칭 화면" loading="lazy"></a><figcaption>실제 필드 화면 · 미니맵을 보며 전투 위치를 잡습니다.</figcaption></figure><div class="case-play-example"><h3>플레이 예시</h3><p>평원에서는 지도에서 공개 작전의 위치를 보고 접근합니다. 일단 교전을 마친 뒤 다른 지역으로 이동해도, 방금 사용한 무기를 다시 고르거나 체력을 처음부터 채울 필요 없이 현재 상태에서 이어갑니다.</p></div></div>
 <ol class="visual-flow " style="--columns:4" aria-label="Project FG 플레이 흐름">
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6 6-2Z"/></svg><strong>지역 탐험</strong><span>지도와 목표를 확인해 이동</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><strong>필드 전투</strong><span>적과 싸우고 장비 활용</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/><path d="M19 12v7H5V5h9"/></svg><strong>상태 저장</strong><span>체력·선택 슬롯·탄창 기록</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v10a4 4 0 0 0 4 4h3a4 4 0 0 0 4-4v-3m-4 3 4-4 4 4"/><circle cx="6" cy="5" r="2"/></svg><strong>다음 지역</strong><span>상태를 복원하고 탐험 계속</span></li>
 </ol><p class="flow-loop">↻  도착한 지역에서 다음 탐험으로</p>
+
 </section>
 <section class="detail-block" id="decision">
-<h2>문제 정의와 원인</h2><p class="section-subtitle">첫 지역은 플레이어가 호스트 역할도 맡는 에디터 세션이었고, 나머지 지역은 별도 서버였습니다. 지역 이동을 같은 조건에서 비교하려면 세 지역 모두 게임 클라이언트와 별도로 실행할 수 있어야 했습니다.</p><p class="case-reason"><strong>원인</strong> 출발 지역은 Listen PIE를 사용했고 나머지 두 지역만 별도 서버였습니다.</p>
+<h2>문제 정의와 원인</h2><p class="section-subtitle">첫 지역은 플레이어가 호스트 역할도 맡는 에디터 세션이었고, 나머지 지역은 별도 서버였습니다. 지역 이동을 같은 조건에서 비교하려면 세 지역 모두 게임 클라이언트와 별도로 실행할 수 있어야 했습니다.</p>
+<div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/fg-observer.png" target="_blank" rel="noopener"><img src="../assets/fg-observer.png" width="1280" height="720" alt="관찰자가 다른 캐릭터를 보고 있고 왼쪽 아래 자기 탄창이 30/30으로 표시된 화면" loading="lazy"><span class="case-image-mark" style="--x:1%;--y:88%;--w:20%;--h:9%" aria-hidden="true"></span></a><figcaption>실제 관찰자 화면 · 왼쪽 아래 숫자는 화면 주인의 탄창</figcaption></figure>
+<ul class="case-visual-notes">
+<li><strong>초기 서버 구조</strong><span>첫 지역은 플레이어가 호스트를 겸했고, 나머지 두 지역만 서버가 분리돼 같은 접속 조건으로 비교하기 어려웠습니다.</span></li>
+<li><strong>검사에서 헷갈린 점</strong><span>관찰자가 보고 있는 상대의 탄창이 안 보이는 상황은 탄창을 복원하지 못한 상황과 겉보기에는 같았습니다.</span></li>
+</ul></div>
+
 <p class="case-context">관찰자 화면의 값만 검사하면, 이동한 플레이어에게만 보이는 탄창 정보가 누락처럼 보입니다. 그래서 서버가 저장한 상태와 도착한 플레이어가 실제로 보는 값을 비교했습니다.</p>
 </section>
 <section class="detail-block" id="process">
 <h2>선택한 해결책 · 독립 서버 사이에 상태 이관</h2><p class="section-subtitle">세 지역 서버를 독립 프로세스로 실행하고, 지역을 떠날 때 저장한 상태를 목적지에서 적용했습니다.</p>
 <p class="case-reason"><strong>왜 이 방법을 골랐나</strong> 탄창이 관찰자에게 안 보인다는 이유로 공개 범위를 넓히면 기존 표시 규칙이 바뀝니다. 이동한 플레이어의 화면에서 탄창이 이어지는지 확인하는 쪽을 택했습니다.</p>
+<div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/fg-map.png" target="_blank" rel="noopener"><img src="../assets/fg-map.png" width="1280" height="720" alt="Project FG 평원 지역 안의 지점을 보여 주는 실제 지도" loading="lazy"></a><figcaption>실제 평원 지도 · 독립 서버에서 탐험하는 한 지역</figcaption></figure>
+<ul class="case-visual-notes">
+<li><strong>이동 예시</strong><span>한 지역을 떠나기 직전 체력과 장비를 저장하고, 다음 서버에서 접속 준비가 끝나면 같은 상태를 적용합니다.</span></li>
+<li><strong>확인 예시</strong><span>세 번 도착한 뒤 체력 363과 선택 슬롯을 비교했습니다. 탄창은 이동한 플레이어 본인의 화면을 기준으로 확인했습니다.</span></li>
+</ul></div>
+
 <ol class="story-steps">
 <li><strong>서버 구조</strong><span>지역별 PID와 UDP 포트를 분리하고 별도 클라이언트를 연결합니다.</span></li>
 <li><strong>이동 시 저장</strong><span>출발지에서 권한이 있는 체력·장비 정보를 스냅샷으로 남깁니다.</span></li>
