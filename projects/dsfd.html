@@ -6,7 +6,7 @@
 <a href="#process">선택한 해결책</a>
 <a href="#comparison">결과와 검증</a>
 <a href="#conclusion">결론</a></nav></details>
-<div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="../index.html#projects">전체 프로젝트</a></div><p class="eyebrow">졸업 팀 프로젝트 · Unreal Engine / C++</p><h1>백화점 화재사건 · DSFD</h1><p class="subtitle">단축키 목록을 기억해야 했던 마네킹 명령을, 대상을 보고 고르는 8종 명령 휠로 바꿨습니다.</p></div></div>
+<div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="../index.html#projects">전체 프로젝트</a></div><p class="eyebrow">졸업 팀 프로젝트 · Unreal Engine / C++</p><h1>백화점 화재 사건</h1><p class="subtitle">단축키 목록을 기억해야 했던 마네킹 명령을, 대상을 보고 고르는 8종 명령 휠로 바꿨습니다.</p></div></div>
 <main class="wrap detail-body narrative-body" id="main">
 <section class="detail-block" id="summary">
 <h2>가장 큰 문제는 마네킹을 조작하기 어렵다는 점이었습니다</h2><p class="section-subtitle">여러 마네킹을 다룰 때 개체 선택과 명령 단축키를 각각 기억해야 했습니다. 조준한 마네킹에게 내릴 명령을 한 화면에서 고르도록 바꿨습니다.</p>
@@ -14,22 +14,38 @@
 <dl class="case-facts"><div><dt>형태</dt><dd>졸업 팀 프로젝트</dd></div><div><dt>제가 참여한 범위</dt><dd>마네킹 AI·협동 플레이 검토, 피드백에 따른 조작 개선 논의</dd></div><div><dt>기술</dt><dd>Unreal Engine · C++ · 멀티플레이</dd></div></dl>
 </section>
 <section class="detail-block" id="gameplay">
-<h2>시야가 생존자와 마네킹의 행동을 바꿉니다</h2><p class="section-subtitle">불이 난 백화점에서 탈출하는 공포 게임입니다. 싱글에서는 파트너와 통로를 탐색하고, 마네킹을 바라봐 움직임을 막으면서 출구를 찾습니다. 멀티플레이의 생존자는 서로의 사각을 봐 주고, 마네킹 플레이어는 여러 개체에 명령을 내려 탈출을 막습니다.</p>
-<div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/dsfd-survivor-tutorial.png" target="_blank" rel="noopener"><img src="../assets/dsfd-survivor-tutorial.png" alt="마네킹을 바라보면 접근을 막을 수 있다고 알려 주는 생존자 튜토리얼" loading="lazy"></a><figcaption>실제 생존자 튜토리얼 · 시야로 마네킹의 접근을 막습니다.</figcaption></figure><div class="case-play-example"><h3>플레이 예시</h3><p>생존자 한 명이 앞의 마네킹을 주시하면 동료가 통로를 살필 수 있습니다. 마네킹 쪽은 다른 개체로 전환하거나 그 개체에 명령을 내리며 시야 밖으로 접근할 기회를 찾습니다.</p></div></div>
-<dl class="visual-branches"><div><dt>싱글플레이</dt><dd><ol class="visual-flow " style="--columns:3" aria-label="싱글플레이">
+<h2>시야가 생존자와 마네킹의 행동을 바꿉니다</h2><p class="section-subtitle">불이 난 백화점에서 시선으로 마네킹을 견제하는 1인칭 공포 게임입니다. 싱글은 AI 파트너와 탈출하는 방식이고, 멀티는 탈출하려는 생존자와 이를 막는 마네킹으로 나뉩니다.</p>
+<div class="dsfd-roles">
+<section class="dsfd-play-role" aria-labelledby="dsfd-single-heading">
+<h3 id="dsfd-single-heading">싱글플레이 · AI 파트너와 탈출</h3>
+<p>마네킹을 바라보며 통로를 확보하고 파트너와 출구를 찾습니다. 뛰면 스태미나를 쓰고, 잡히면 남은 데스카운트가 줄어듭니다.</p>
+<ol class="visual-flow " style="--columns:3" aria-label="싱글플레이">
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6 6-2Z"/></svg><strong>백화점 탐색</strong><span>프롤로그와 파트너</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><strong>시야 확보</strong><span>AI 마네킹을 견제</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v10a4 4 0 0 0 4 4h3a4 4 0 0 0 4-4v-3m-4 3 4-4 4 4"/><circle cx="6" cy="5" r="2"/></svg><strong>탈출</strong><span>파트너와 출구로 이동</span></li>
-</ol></dd></div><div><dt>멀티 · 생존자</dt><dd><ol class="visual-flow " style="--columns:3" aria-label="멀티 · 생존자">
+</ol>
+</section>
+<section class="dsfd-play-role" aria-labelledby="dsfd-survivor-heading">
+<h3 id="dsfd-survivor-heading">멀티플레이 · 생존자</h3>
+<div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/dsfd-survivor-tutorial.png" target="_blank" rel="noopener"><img src="../assets/dsfd-survivor-tutorial.png" width="1280" height="720" alt="마네킹을 바라보면 접근을 막을 수 있다고 알려 주는 생존자 튜토리얼" loading="lazy"></a><figcaption>생존자 튜토리얼 · 마네킹을 시야에 두면 접근을 막을 수 있습니다.</figcaption></figure>
+<div class="case-play-example"><h4>동료를 엄호하며 1층 출구까지</h4><p>한 사람이 마네킹을 주시하는 동안 동료는 통로와 셔터를 확인합니다. 작동하는 셔터와 에스컬레이터를 이용해 아래층으로 내려가고, 1층에서 최종 출구를 찾습니다.</p></div></div>
+<ol class="visual-flow " style="--columns:3" aria-label="멀티 · 생존자">
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H5l1.4-3.1A8 8 0 1 1 21 11Z"/><path d="M8 11h8m-8 3h5"/></svg><strong>동료와 합류</strong><span>서로의 사각을 보완</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><strong>위협 견제</strong><span>시야로 마네킹을 정지</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v10a4 4 0 0 0 4 4h3a4 4 0 0 0 4-4v-3m-4 3 4-4 4 4"/><circle cx="6" cy="5" r="2"/></svg><strong>탈출</strong><span>엄호하며 출구로 이동</span></li>
-</ol></dd></div><div><dt>멀티 · 마네킹</dt><dd><ol class="visual-flow " style="--columns:3" aria-label="멀티 · 마네킹">
+</ol>
+</section>
+<section class="dsfd-play-role" aria-labelledby="dsfd-mannequin-heading">
+<h3 id="dsfd-mannequin-heading">멀티플레이 · 마네킹</h3>
+<div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/dsfd-command-wheel.png" target="_blank" rel="noopener"><img src="../assets/dsfd-command-wheel.png" width="1280" height="720" alt="마네킹 플레이어가 조준한 개체의 명령을 확인하는 원형 메뉴" loading="lazy"></a><figcaption>마네킹 플레이 · 조준한 개체에 내릴 행동을 고르는 명령 휠</figcaption></figure>
+<div class="case-play-example"><h4>개체를 나눠 움직여 생존자 포획</h4><p>숫자키로 고른 마네킹은 직접 움직일 수 있습니다. 다른 개체에 정찰이나 추격을 맡기고 시점을 바꿔, 생존자가 주시하고 있지 않은 방향에서 접근합니다.</p></div></div>
+<ol class="visual-flow " style="--columns:3" aria-label="멀티 · 마네킹">
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4l1 4a2 2 0 0 1-3 2l-3-2H8l-3 2a2 2 0 0 1-3-2l1-4a4 4 0 0 1 4-4Zm0 3v4m-2-2h4m7-1h.01m3 2h.01"/></svg><strong>개체 선택</strong><span>직접 조작·AI 개체를 나눔</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><strong>시야 밖 접근</strong><span>조준한 개체에게 명령</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6"/><path d="M19 12v7H5V5h9"/></svg><strong>포획</strong><span>생존자의 탈출 차단</span></li>
-</ol></dd></div></dl>
-
+</ol>
+</section>
+</div>
 </section>
 <section class="detail-block" id="decision">
 <h2>문제 정의와 원인</h2><p class="section-subtitle">기존 조작에서는 개체를 고르는 숫자키와 행동을 지정하는 키를 따로 기억해야 했습니다. 플레이테스트에서 명령 키를 눌러도 지금 조작 중인 개체와 명령을 받을 개체를 연결하기 어려웠습니다.</p>
