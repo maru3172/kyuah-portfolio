@@ -1,6 +1,7 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#203449"><title>Order & Go — 협업과 AI 검증 | Kyuah Lee Portfolio</title><link rel="icon" href="../assets/kyuah-mark.svg"><link rel="stylesheet" href="../style.css"><script defer src="../contents.js"></script></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><a class="mark" href="../index.html"><img class="brand-icon" src="../assets/kyuah-mark.svg" alt=""> KYUAH LEE <small>PORTFOLIO</small></a><nav aria-label="바로가기"><a href="../index.html#about">자기소개</a><a href="../index.html#selected">대표 사례</a><a href="../index.html#ai-workflow">AI 활용</a></nav><a class="nav-button" href="../index.html#skills">기술 경험 ↗</a></header>
 <details class="page-toc" id="page-contents" open><summary aria-controls="contents-links"><span aria-hidden="true">☰</span> 목차</summary><nav id="contents-links" aria-label="이 페이지 목차"><a class="toc-home" href="../index.html#about">포트폴리오 자기소개 ↗</a><a href="#top">표지</a>
 <a href="#system">서비스 구조</a>
+<a href="#coordination">두 사람의 역할 조율</a>
 <a href="#comparison">실패 처리 설계</a>
 <a href="#ai">추천 검증</a>
 <a href="#proof">배포 결과</a><a href="#conclusion">결론</a></nav></details>
@@ -12,6 +13,17 @@
 <li><strong>재고 차감과 결제</strong><span>메뉴 재고를 차감하고 결제를 요청합니다.</span></li>
 <li><strong>확정 또는 복구</strong><span>성공은 주문 확정·알림, 실패는 재고 복구·주문 취소로 이어집니다.</span></li>
 </ol>
+</section>
+<section class="detail-block" id="coordination">
+<h2>서로 맡은 일을 유지하며 실패 처리의 책임을 맞췄습니다</h2>
+<p class="section-subtitle">결제에 실패한 주문 한 건을 놓고, 누가 다음 동작을 시작하고 누가 상태를 되돌릴지 정했습니다.</p>
+<ol class="story-steps" aria-label="통합 문제를 풀어간 과정">
+<li><strong>문제 · 어느 쪽에서 처리할까?</strong><span>팀원이 만든 주문은 결제 결과로 주문 상태를 바꾸고, 제가 맡은 메뉴는 이미 재고를 빼 둔 상태였습니다. 결제 실패를 받았을 때 복구를 누가 시작할지가 두 작업 사이의 연결점이었습니다.</span></li>
+<li><strong>판단 · 두 사람이 확인할 기준</strong><span>주문 흐름을 살리면서, 실패한 주문은 취소되고 차감된 재고는 돌아오는 상태를 기준으로 잡았습니다. 주문 쪽은 같은 주문 ID로 복구를 요청하고, 메뉴 쪽은 해당 주문에서 차감한 수량을 돌리도록 연결했습니다.</span></li>
+<li><strong>결과 · 한 주문을 끝까지 추적</strong><span>실패 주문이 취소되고 메뉴 수량이 복구되는지를 통합 검사에 넣었습니다. 같은 복구 요청을 다시 보내도 재고가 두 번 늘어나지 않는지 함께 확인하도록 했습니다.</span></li>
+</ol>
+<p class="case-reason"><strong>제가 중요하게 본 점</strong> 팀원이 맡은 흐름이 어디서 끝나는지 먼저 살피고, 서로 이어지는 동작을 같은 주문 ID로 재현할 수 있게 했습니다. 그 기준이 있으면 주문과 재고를 각각 보는 두 사람도 같은 결과를 두고 얘기할 수 있습니다.</p>
+<p class="chart-note">검사 근거는 통합 실행 스크립트 <code>smoke-test.ps1</code>의 결제 실패, 재고 복구, 반복 복구 요청 항목입니다.</p>
 </section>
 <section class="detail-block" id="comparison">
 <h2>실패했을 때도 상태를 맞춘다</h2><p class="section-subtitle">결제가 실패해도 상품 재고와 주문 상태가 어긋나지 않도록 보상 흐름을 설계했습니다.</p>
@@ -32,5 +44,5 @@
 </section><section class="detail-block case-conclusion" id="conclusion">
 <h2>결론 · 연결이 끝나는 지점은 최종 상태입니다</h2>
 <p>팀원의 주문과 제가 맡은 재고·결제를 연결할 때, 요청이 오가는 것만으로는 작업을 끝낼 수 없었습니다. 결제가 실패하면 주문은 취소되고 먼저 차감한 재고는 돌아와야 합니다. 그래서 주문 쪽이 복구를 요청하고 메뉴 쪽이 재고를 돌리는 책임까지 맞췄습니다.</p>
-<p class="conclusion-next"><strong>다음 검증</strong> 같은 실패 응답이 재전송되어도 재고가 한 번만 복구되는지 확인하는 것이 이어지는 검증입니다.</p>
+<p class="conclusion-next"><strong>다른 팀 작업에도 적용할 기준</strong> 여러 담당의 기능을 이을 때는 정상 동작과 함께 실패 후 남아야 하는 상태부터 정합니다. 같은 주문을 두고 각자 어디까지 책임지는지 확인할 수 있기 때문입니다.</p>
 </section></main><footer><a class="mark" href="../index.html"><img class="brand-icon" src="../assets/kyuah-mark.svg" alt=""> KYUAH LEE</a><span>의도 · 검증 · 동행</span><small>© 2026 Kyuah Lee</small></footer></body></html>
