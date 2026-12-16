@@ -29,4 +29,8 @@
 <section class="detail-block" id="proof">
 <h2>서비스 연결과 배포 결과</h2><p class="section-subtitle">Kubernetes에서 배포하고 주문·결제·추천의 통합 경로를 점검했습니다.</p>
 <div class="metrics result-metrics"><article class="metric"><strong>5개</strong><p>회원·주문·알림·메뉴·결제</p></article><article class="metric"><strong>2인</strong><p>역할을 분리한 팀 프로젝트</p></article></div><p class="chart-note">근거: README, VALIDATION.md, GemmaClient.java, CafeAiControllerTest.java. 추천 조건 단위 테스트는 모델 클라이언트를 모의 객체로 대체했습니다.</p>
-</section><section class="detail-block case-conclusion" id="conclusion"><h2>결론</h2><p>서비스를 연결할 때는 성공 경로와 함께, 실패 시 어느 서비스가 다음 행동을 맡는지 합의해야 했습니다.</p></section></main><footer><a class="mark" href="../index.html"><img class="brand-icon" src="../assets/kyuah-mark.svg" alt=""> KYUAH LEE</a><span>의도 · 검증 · 동행</span><small>© 2026 Kyuah Lee</small></footer></body></html>
+</section><section class="detail-block case-conclusion" id="conclusion">
+<h2>결론 · 연결이 끝나는 지점은 최종 상태입니다</h2>
+<p>팀원의 주문과 제가 맡은 재고·결제를 연결할 때, 요청이 오가는 것만으로는 작업을 끝낼 수 없었습니다. 결제가 실패하면 주문은 취소되고 먼저 차감한 재고는 돌아와야 합니다. 그래서 주문 쪽이 복구를 요청하고 메뉴 쪽이 재고를 돌리는 책임까지 맞췄습니다.</p>
+<p class="conclusion-next"><strong>다음 검증</strong> 같은 실패 응답이 재전송되어도 재고가 한 번만 복구되는지 확인하는 것이 이어지는 검증입니다.</p>
+</section></main><footer><a class="mark" href="../index.html"><img class="brand-icon" src="../assets/kyuah-mark.svg" alt=""> KYUAH LEE</a><span>의도 · 검증 · 동행</span><small>© 2026 Kyuah Lee</small></footer></body></html>

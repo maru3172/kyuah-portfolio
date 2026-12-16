@@ -3,14 +3,15 @@
 <a href="#examples">카드 다섯 장 검사</a>
 <a href="#routine">AI 협업 순서</a>
 <a href="#prototype">자동 검사와 Git</a>
-<a href="#productivity">시간과 결과</a></nav></details>
+<a href="#productivity">시간과 결과</a>
+<a href="#conclusion">결론</a></nav></details>
 
 
 <div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="index.html#ai-workflow">포트폴리오</a></div>
 <h1>AI 활용과 검증</h1><p class="subtitle">작업 단위를 작게 잡고, 결과가 기획 의도와 맞는지 검사해 결정합니다.</p></div></div>
 <main class="wrap detail-body narrative-body" id="main">
 <section class="detail-block" id="examples">
-<h2>4번째 카드에서 연계가 끊기는지 확인</h2><p class="section-subtitle">한 판을 다 돌리기 전에, 시작 카드가 하나 섞인 대기열로 리셋 조건부터 검사했습니다.</p><ol class="micro-queue" aria-label="실제 테스트 카드 순서"><li><b>1</b><span>시작</span><small>호흡 가다듬기</small></li><li><b>2</b><span>일반</span><small>수호의 맹세</small></li><li><b>3</b><span>일반</span><small>찌르기</small></li><li><b>4</b><span>시작</span><small>별의 축복</small></li><li><b>5</b><span>공격</span><small>관통 사격</small></li></ol><table class="micro-results"><thead><tr><th scope="col">비교</th><th scope="col">4번째 시작 카드</th><th scope="col">5번째 카드</th></tr></thead><tbody><tr><th scope="row">초기 규칙안</th><td>1단계로 초기화</td><td>2단계</td></tr><tr><th scope="row">기대와 실제</th><td>4단계</td><td>5단계</td></tr></tbody></table><dl class="case-beats micro-roles"><div><dt>제 판단</dt><dd>시작 카드의 준비·지원 효과는 유지하고, 연계 단계는 성공한 카드의 순서로 결정했습니다.</dd></div><div><dt>AI로 구현</dt><dd>Codex와 함께 연계 단계 계산을 공통 함수로 맞추고, 예상 화면과 실제 실행을 검사했습니다.</dd></div><div><dt>실행 확인</dt><dd>4번째 자리의 시작 카드에 4단계·+37.5%가 표시됐고, 다음 카드는 5단계로 이어졌습니다.</dd></div></dl><figure class="micro-proof"><a href="assets/lc-fourth-preview.png" target="_blank" rel="noopener"><img src="assets/lc-fourth-preview.png" width="1920" height="1080" alt="앞의 세 카드를 예약한 상태에서 시작 카드 별의 축복에 4연계 +37.5%가 표시된 Unity 화면" loading="lazy"></a><figcaption>실제 Unity 미리보기. 앞의 세 장을 예약하자 4번째 후보인 ‘별의 축복’에 4연계가 표시됩니다. 실제 재생에서 다음 카드의 5단계도 확인했습니다.</figcaption></figure><p><a href="projects/lc.html#process">LC 구현 과정 ↗</a></p></section>
+<h2>4번째 카드에서 연계가 끊기는지 확인</h2><p class="section-subtitle">앞의 카드 세 장을 쓰고, 네 번째에 아군의 다음 공격을 돕는 「별의 축복」을 사용했습니다. 이 카드가 연계를 끊는지, 이어지는 공격이 5연계가 되는지 확인했습니다.</p><ol class="micro-queue" aria-label="실제 테스트 카드 순서"><li><b>1</b><span>시작</span><small>호흡 가다듬기</small></li><li><b>2</b><span>일반</span><small>수호의 맹세</small></li><li><b>3</b><span>일반</span><small>찌르기</small></li><li><b>4</b><span>시작</span><small>별의 축복</small></li><li><b>5</b><span>공격</span><small>관통 사격</small></li></ol><table class="micro-results"><thead><tr><th scope="col">비교</th><th scope="col">4번째 시작 카드</th><th scope="col">5번째 카드</th></tr></thead><tbody><tr><th scope="row">초기 규칙안</th><td>1단계로 초기화</td><td>2단계</td></tr><tr><th scope="row">기대와 실제</th><td>4단계</td><td>5단계</td></tr></tbody></table><dl class="case-beats micro-roles"><div><dt>제 판단</dt><dd>「시작」은 카드의 지원 역할을 가리킵니다. 앞의 세 장이 정상적으로 실행됐다면 네 번째 카드가 그 연계를 이어받아야 한다고 정했습니다.</dd></div><div><dt>AI로 구현</dt><dd>Codex와 함께 연계 단계 계산을 공통 함수로 맞추고, 예상 화면과 실제 실행을 검사했습니다.</dd></div><div><dt>실행 확인</dt><dd>4번째 자리의 시작 카드에 4단계·+37.5%가 표시됐고, 다음 카드는 5단계로 이어졌습니다.</dd></div></dl><div class="checklist-example"><h3>재현한 장면을 작업으로 옮기기</h3><table class="decision-table"><thead><tr><th scope="col">플레이에서 확인한 점</th><th scope="col">체크리스트에 남긴 조건</th></tr></thead><tbody><tr><td>지원 카드를 중간에 쓰면 연계가 끊김</td><td>앞의 세 장 뒤에 별의 축복을 써도 4연계</td></tr><tr><td>다음 공격의 효과는 앞선 카드의 단계에 좌우됨</td><td>바로 다음 공격에서 5연계. 미리보기와 실행이 일치</td></tr><tr><td>취소한 카드는 행동하지 않음</td><td>성공한 카드만 단계에 반영</td></tr></tbody></table><p>공통 단계 계산을 수정한 뒤 같은 입력으로 다시 실행했습니다. 다른 카드 조합은 모델 검사에 추가해 같은 가정이 돌아오는지 확인했습니다.</p></div><figure class="micro-proof"><a href="assets/lc-fourth-preview.png" target="_blank" rel="noopener"><img src="assets/lc-fourth-preview.png" width="1920" height="1080" alt="앞의 세 카드를 예약한 상태에서 시작 카드 별의 축복에 4연계 +37.5%가 표시된 Unity 화면" loading="lazy"></a><figcaption>실제 Unity 미리보기. 앞의 세 장을 예약하자 4번째 후보인 ‘별의 축복’에 4연계가 표시됩니다. 실제 재생에서 다음 카드의 5단계도 확인했습니다.</figcaption></figure><p><a href="projects/lc.html#process">LC 구현 과정 ↗</a></p></section>
 <section class="detail-block" id="routine">
 <h2>AI와 함께 작업하는 순서</h2><p class="section-subtitle">저는 의도·변경 범위·수용 기준을 정하고, Codex는 코드 조사와 구현·검사 도구를 지원했습니다.</p>
 <ol class="story-steps"><li><strong>먼저 기준 합의</strong><span>플레이어 행동, 유지할 규칙, 통과·실패 조건을 적습니다.</span></li>
@@ -32,5 +33,10 @@
 <div class="metrics"><article class="metric"><strong>51항목</strong><p>규칙 모델 통과</p></article>
 <article class="metric"><strong>19항목</strong><p>전투 재생 검사</p></article>
 <article class="metric"><strong>45개 파일</strong><p>구현·검사·기록 및 증거</p></article></div><p>요구를 먼저 정정하고 구현·검사·기록을 한 흐름으로 이어갔습니다. 역할 화면 검사 10항목도 통과했고, 결과를 Git 커밋 <code>aa517f1</code>에서 확인할 수 있게 정리했습니다.</p><p class="chart-note">근거: 2026.12.02 LC 「연계 시작·일반 카드 역할과 큐 순서 강화」 작업 기록. 시간은 대화와 구동을 포함한 경과 시간입니다.</p>
+</section>
+<section class="detail-block case-conclusion" id="conclusion">
+<h2>결론 · AI에게 맡긴 구현을 판정할 기준이 있어야 합니다</h2>
+<p>카드 이름의 ‘시작’을 보고 규칙까지 가정하면, 화면과 코드가 자연스럽게 동작해도 의도와 다른 플레이가 나옵니다. 이번에는 “중간에 시작 카드가 와도 4단계에서 5단계로 이어진다”는 기준이 있어서, AI가 구현할 부분을 맡기고도 설계 판단은 제가 내릴 수 있었습니다.</p>
+<p class="conclusion-next"><strong>다음 검증</strong> 비슷한 의뢰를 할 때도 통과 조건과 함께 의도를 어기는 작은 입력을 준비해, 첫 구현부터 같은 장면으로 확인하겠습니다.</p>
 </section>
 <p class="case-return"><a href="index.html#ai-workflow">포트폴리오로 돌아가기 ↗</a></p></main><footer><a class="mark" href="index.html"><img class="brand-icon" src="assets/kyuah-mark.svg" alt=""> KYUAH LEE</a><span>의도 · 검증 · 동행</span><small>© 2026 Kyuah Lee</small></footer></body></html>
