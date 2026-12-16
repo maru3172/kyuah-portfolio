@@ -1061,3 +1061,27 @@
 .mini-evidence > .mini-choice-flow { display: flex; flex-wrap: wrap; gap: .31rem .58rem; list-style: none; padding: 0; margin: .38rem 0 0; }
 .mini-choice-flow li { position: relative; background: #e0eee7; color: #28584f; padding: .21rem .33rem; border-radius: .22rem; font-size: .71rem; word-break: keep-all; }
 .mini-choice-flow li + li::before { content: "›"; position: absolute; right: calc(100% + .12rem); color: #427361; }
+
+.dsfd-controls-diagram { background: #edf4f0; }
+.dsfd-controls-diagram .dsfd-control-steps {
+  display: grid;
+  list-style: none;
+  gap: .42rem;
+  padding: .66rem;
+  margin: 0;
+}
+.dsfd-control-steps li {
+  display: grid;
+  gap: .12rem;
+  border: 1px solid #cbded3;
+  border-radius: .3rem;
+  background: #f9fcf9;
+  padding: .39rem .54rem;
+  margin: 0;
+  font-size: .8rem;
+  line-height: 1.48;
+  color: #455c63;
+}
+.dsfd-control-steps strong { color: #254d45; }
+.dsfd-control-steps li:last-child { border-color: #d8b678; background: #fbf4e4; }
+.dsfd-control-steps kbd { color: #294e47; font-size: .74rem; font-weight: 700; }

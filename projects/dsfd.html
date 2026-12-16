@@ -14,20 +14,15 @@
 <dl class="case-facts"><div><dt>형태</dt><dd>졸업 팀 프로젝트</dd></div><div><dt>제가 참여한 범위</dt><dd>마네킹 AI·협동 플레이 검토, 피드백에 따른 조작 개선 논의</dd></div><div><dt>기술</dt><dd>Unreal Engine · C++ · 멀티플레이</dd></div></dl>
 </section>
 <section class="detail-block" id="gameplay">
-<h2>시야가 생존자와 마네킹의 행동을 바꿉니다</h2><p class="section-subtitle">불이 난 백화점에서 시선으로 마네킹을 견제하는 1인칭 공포 게임입니다. 싱글은 AI 파트너와 탈출하는 방식이고, 멀티는 탈출하려는 생존자와 이를 막는 마네킹으로 나뉩니다.</p>
-<div class="dsfd-roles">
-<section class="dsfd-play-role" aria-labelledby="dsfd-single-heading">
-<h3 id="dsfd-single-heading">싱글플레이 · AI 파트너와 탈출</h3>
-<p>마네킹을 바라보며 통로를 확보하고 파트너와 출구를 찾습니다. 뛰면 스태미나를 쓰고, 잡히면 남은 데스카운트가 줄어듭니다.</p>
-<ol class="visual-flow " style="--columns:3" aria-label="싱글플레이">
-  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6 6-2Z"/></svg><strong>백화점 탐색</strong><span>프롤로그와 파트너</span></li>
-  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><strong>시야 확보</strong><span>AI 마네킹을 견제</span></li>
-  <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v10a4 4 0 0 0 4 4h3a4 4 0 0 0 4-4v-3m-4 3 4-4 4 4"/><circle cx="6" cy="5" r="2"/></svg><strong>탈출</strong><span>파트너와 출구로 이동</span></li>
+<h2>시야가 생존자와 마네킹의 행동을 바꿉니다</h2><p class="section-subtitle">불이 난 백화점에서 생존자는 동료와 탈출하고, 마네킹 플레이어는 여러 개체를 움직여 탈출을 막는 1인칭 비대칭 공포 게임입니다. 두 역할의 행동을 가르는 규칙은 시야입니다.</p>
+<ol class="story-steps dsfd-gaze" aria-label="시야에 따른 마네킹의 행동">
+<li><strong>생존자가 마네킹을 바라볼 때</strong><span>시야에 들어온 마네킹의 접근이 멈춥니다. 생존자 한 명이 주시하는 동안 다른 사람이 통로를 확인할 수 있습니다.</span></li>
+<li><strong>마네킹이 시야 밖에 있을 때</strong><span>마네킹이 다시 접근할 수 있습니다. 마네킹 플레이어는 사각으로 돌아가거나 다른 개체를 움직여 접근할 방향을 늘립니다.</span></li>
 </ol>
-</section>
+<div class="dsfd-roles">
 <section class="dsfd-play-role" aria-labelledby="dsfd-survivor-heading">
 <h3 id="dsfd-survivor-heading">멀티플레이 · 생존자</h3>
-<div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/dsfd-survivor-tutorial.png" target="_blank" rel="noopener"><img src="../assets/dsfd-survivor-tutorial.png" width="1280" height="720" alt="마네킹을 바라보면 접근을 막을 수 있다고 알려 주는 생존자 튜토리얼" loading="lazy"></a><figcaption>생존자 튜토리얼 · 마네킹을 시야에 두면 접근을 막을 수 있습니다.</figcaption></figure>
+<div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/dsfd-map-3f.png" target="_blank" rel="noopener"><img src="../assets/dsfd-map-3f.png" width="936" height="590" alt="백화점 3층의 갈림길과 통로 배치를 보여 주는 레벨 설계 도면" loading="lazy"></a><figcaption>생존자 이동 경로를 설계한 3층 도면 · 통로와 셔터를 확인하며 아래층으로 내려갑니다.</figcaption></figure>
 <div class="case-play-example"><h4>동료를 엄호하며 1층 출구까지</h4><p>한 사람이 마네킹을 주시하는 동안 동료는 통로와 셔터를 확인합니다. 작동하는 셔터와 에스컬레이터를 이용해 아래층으로 내려가고, 1층에서 최종 출구를 찾습니다.</p></div></div>
 <ol class="visual-flow " style="--columns:3" aria-label="멀티 · 생존자">
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H5l1.4-3.1A8 8 0 1 1 21 11Z"/><path d="M8 11h8m-8 3h5"/></svg><strong>동료와 합류</strong><span>서로의 사각을 보완</span></li>
@@ -37,8 +32,8 @@
 </section>
 <section class="dsfd-play-role" aria-labelledby="dsfd-mannequin-heading">
 <h3 id="dsfd-mannequin-heading">멀티플레이 · 마네킹</h3>
-<div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/dsfd-command-wheel.png" target="_blank" rel="noopener"><img src="../assets/dsfd-command-wheel.png" width="1280" height="720" alt="마네킹 플레이어가 조준한 개체의 명령을 확인하는 원형 메뉴" loading="lazy"></a><figcaption>마네킹 플레이 · 조준한 개체에 내릴 행동을 고르는 명령 휠</figcaption></figure>
-<div class="case-play-example"><h4>개체를 나눠 움직여 생존자 포획</h4><p>숫자키로 고른 마네킹은 직접 움직일 수 있습니다. 다른 개체에 정찰이나 추격을 맡기고 시점을 바꿔, 생존자가 주시하고 있지 않은 방향에서 접근합니다.</p></div></div>
+<div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/dsfd-command-wheel.png" target="_blank" rel="noopener"><img src="../assets/dsfd-command-wheel.png" width="1280" height="720" alt="명령 대상이 2번 마네킹이고 따라오기가 선택된 검증 화면" loading="lazy"><span class="case-image-mark" style="--x:45%;--y:45%;--w:10%;--h:10%" aria-hidden="true"></span><span class="case-image-mark" style="--x:56%;--y:42%;--w:8%;--h:15%" aria-hidden="true"></span></a><figcaption>명령 휠 구현 검증 · 가운데는 대상인 2번 마네킹, 오른쪽은 선택한 따라오기 명령입니다.</figcaption></figure>
+<div class="case-play-example"><h4>개체를 나눠 움직여 생존자 포획</h4><p>숫자키로 고른 마네킹은 직접 움직일 수 있습니다. 화면처럼 2번 마네킹에게 따라오기를 맡기거나, 다른 개체에 정찰·추격을 내리고 시야 밖으로 접근합니다.</p></div></div>
 <ol class="visual-flow " style="--columns:3" aria-label="멀티 · 마네킹">
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4l1 4a2 2 0 0 1-3 2l-3-2H8l-3 2a2 2 0 0 1-3-2l1-4a4 4 0 0 1 4-4Zm0 3v4m-2-2h4m7-1h.01m3 2h.01"/></svg><strong>개체 선택</strong><span>직접 조작·AI 개체를 나눔</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><strong>시야 밖 접근</strong><span>조준한 개체에게 명령</span></li>
@@ -49,10 +44,17 @@
 </section>
 <section class="detail-block" id="decision">
 <h2>문제 정의와 원인</h2><p class="section-subtitle">기존 조작에서는 개체를 고르는 숫자키와 행동을 지정하는 키를 따로 기억해야 했습니다. 플레이테스트에서 명령 키를 눌러도 지금 조작 중인 개체와 명령을 받을 개체를 연결하기 어려웠습니다.</p>
-<div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/dsfd-finale.png" target="_blank" rel="noopener"><img src="../assets/dsfd-finale.png" width="960" height="540" alt="어두운 공간에서 여러 마네킹과 마주한 플레이 장면" loading="lazy"></a><figcaption>플레이 장면 · 여러 마네킹이 한 공간에 모인 상황</figcaption></figure>
+<div class="case-visual-grid"><figure class="compare-shot dsfd-controls-diagram">
+<ol class="dsfd-control-steps" aria-label="기존 마네킹 명령 조작 순서">
+<li><strong>조작할 개체 고르기</strong><span>숫자키로 시점을 전환</span></li>
+<li><strong>명령 키 떠올리기</strong><span><kbd>V</kbd> <kbd>Z</kbd> <kbd>X</kbd> 등 키마다 연결된 행동을 기억</span></li>
+<li><strong>대상과 행동 확인</strong><span>어느 마네킹에 어떤 명령이 들어갔는지 파악하는 지점에서 막힘</span></li>
+</ol>
+<figcaption>기존 조작을 순서대로 옮긴 설명 도식</figcaption>
+</figure>
 <ul class="case-visual-notes">
-<li><strong>기존 조작 도식</strong><span>숫자키로 개체 선택 → V·Z·X 등 여러 명령 키 중 하나 입력</span></li>
-<li><strong>헷갈린 이유</strong><span>추격 중에는 조작 중인 개체와 명령을 받을 대상을 함께 생각해야 했습니다. 키를 눌러도 지금 누구에게 무슨 명령이 가는지가 바로 읽히지 않았습니다.</span></li>
+<li><strong>플레이테스트에서 막힌 곳</strong><span>키를 눌러도 명령을 받을 개체와 그 개체가 할 행동을 바로 연결하기 어려웠습니다.</span></li>
+<li><strong>헷갈린 이유</strong><span>시점 전환과 명령 입력이 별개였고, 여러 키가 어떤 행동을 뜻하는지 함께 기억해야 했습니다.</span></li>
 </ul></div>
 
 <p class="case-context">추격하는 도중에는 대상과 행동을 동시에 판단해야 합니다. 팀에 문제를 공유할 때도 키를 세는 대신, 조준한 대상에게 지금 내릴 수 있는 명령이 한 화면에 보이는지를 기준으로 삼았습니다.</p>
@@ -82,9 +84,9 @@
 </div>
 </section>
 <section class="detail-block case-conclusion" id="conclusion">
-<h2>결론 · 플레이어가 고민할 것은 다음 행동입니다</h2>
-<p>플레이테스트에서 막힌 지점은 마네킹의 행동을 결정하기 전, 어느 개체에 무엇을 시키는지 찾는 단계였습니다. 그래서 이미 익숙한 개체 전환은 유지하고, 명령을 고를 때 대상과 가능한 행동을 함께 보여 주었습니다. 이 방식이면 추격·정찰 중 무엇을 할지에 주의를 쓸 수 있다는 것이 제 판단입니다.</p>
-<p class="conclusion-next"><strong>다음 검증</strong> 휠의 선택과 취소 동작은 확인했습니다. 다음에는 처음 플레이하는 사람이 긴박한 장면에서도 의도한 개체에 첫 명령을 내리는지 관찰하겠습니다.</p>
+<h2>결론 · 대상과 명령을 한눈에</h2>
+<p>플레이테스트에서는 어느 마네킹에 어떤 명령이 전달되는지 파악하는 데서 막혔습니다. 숫자키로 개체를 바꾸는 방식은 유지하고, 조준한 마네킹에게 내릴 수 있는 행동을 휠에 표시했습니다. 제가 살리고 싶었던 선택은 상황에 따라 정찰을 맡길지, 바로 추격할지였습니다.</p>
+<p class="conclusion-next"><strong>첫 플레이에서 확인할 점</strong> 명령 선택과 취소 동작을 확인했습니다. 생존자가 시야 밖으로 이동하는 순간에도 처음 플레이하는 사람이 의도한 마네킹에게 명령을 내릴 수 있는지가 다음 확인 항목입니다.</p>
 </section>
 <p class="case-return"><a href="../index.html#selected">대표 사례 ↗</a><a href="../index.html#projects">전체 프로젝트 ↗</a></p>
 </main><footer><a class="mark" href="../index.html"><img class="brand-icon" src="../assets/kyuah-mark.svg" alt=""> KYUAH LEE</a><span>의도 · 검증 · 동행</span><small>© 2026 Kyuah Lee</small></footer></body></html>
