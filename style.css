@@ -1085,3 +1085,21 @@
 .dsfd-control-steps strong { color: #254d45; }
 .dsfd-control-steps li:last-child { border-color: #d8b678; background: #fbf4e4; }
 .dsfd-control-steps kbd { color: #294e47; font-size: .74rem; font-weight: 700; }
+
+.case-outcomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  gap: .5rem;
+  margin: .75rem 0 1rem;
+}
+.case-outcomes > div {
+  padding: .52rem .66rem;
+  border: 1px solid #cbdcd3;
+  border-left: 3px solid #648b7d;
+  border-radius: .35rem;
+  background: #eff6f0;
+}
+.case-outcomes dt { color: #244d43; font-size: .82rem; font-weight: 800; }
+.case-outcomes dd { margin: .18rem 0 0; color: #3e555c; font-size: .83rem; line-height: 1.55; word-break: keep-all; }
+
+.detail-block .dsfd-gaze { padding-left: 0; }

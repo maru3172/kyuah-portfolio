@@ -14,7 +14,9 @@
 <dl class="case-facts"><div><dt>형태</dt><dd>1인 게임 개발 · 봇 대전 프로토타입</dd></div><div><dt>제가 결정한 범위</dt><dd>특성 루트, 리롤, 전황판 정보 범위</dd></div><div><dt>AI 협업</dt><dd>Codex로 규칙·UI 구현 및 고정 난수 검증 보조</dd></div></dl>
 </section>
 <section class="detail-block" id="gameplay">
-<h2>교전에서 얻은 정보로 다음 선택</h2><p class="section-subtitle">두 팀이 5대5로 맞붙고, 교전 사이에 고른 특성으로 다음 라운드의 빌드를 바꾸는 PvP 게임입니다. 먼저 영웅과 스킬로 교전한 뒤, 직전 전황을 읽고 세 후보 중 하나를 선택합니다. 이 선택이 쌓이면서 최대 10라운드 동안 같은 영웅도 다른 방식으로 싸웁니다.</p>
+<h2>교전에서 얻은 정보로 다음 선택</h2><p class="section-subtitle">두 팀이 5대5로 맞붙고, 교전 사이에 고른 특성으로 다음 라운드의 빌드를 바꾸는 PvP 게임입니다. 먼저 영웅과 스킬로 교전한 뒤, 직전 전황을 읽고 세 후보 중 하나를 선택합니다. 이 선택이 쌓이면서 10라운드 동안 같은 영웅도 다른 방식으로 싸웁니다.</p>
+<dl class="case-outcomes" aria-label="승패 또는 탈출 목표"><div><dt>라운드 승리</dt><dd>상대보다 먼저 5처치를 달성한 팀이 이깁니다.</dd></div><div><dt>경기 승리</dt><dd>총 10라운드에서 더 많이 이긴 팀이 승리합니다. 5:5면 무승부입니다.</dd></div></dl>
+
 <ol class="visual-flow " style="--columns:4" aria-label="Project HB 플레이 흐름">
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4l1 4a2 2 0 0 1-3 2l-3-2H8l-3 2a2 2 0 0 1-3-2l1-4a4 4 0 0 1 4-4Zm0 3v4m-2-2h4m7-1h.01m3 2h.01"/></svg><strong>5대5 교전</strong><span>기본 공격과 스킬로 교전</span></li>
   <li><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H5l1.4-3.1A8 8 0 1 1 21 11Z"/><path d="M8 11h8m-8 3h5"/></svg><strong>전황 읽기</strong><span>직전 교전·확정 특성 살피기</span></li>
