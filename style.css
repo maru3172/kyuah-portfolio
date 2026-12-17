@@ -849,7 +849,7 @@
   .orbit-origin img { width: 8.15rem; height: 4.6rem; }
 }
 
-#profile-summary,#work-with-me { scroll-margin-top: 85px; }
+#work-with-me { scroll-margin-top: 85px; }
 .profile-section .work-with-me { margin-bottom:0; }
 .designer-manual { margin:0 0 .85rem; padding:.76rem .86rem; border:1px solid #c6dad0; border-radius:.58rem; background:#f1f6ef; }
 .manual-introduction { display:flex; align-items:center; gap:.63rem; }
@@ -1099,17 +1099,6 @@
 
 .detail-block .dsfd-gaze { padding-left: 0; }
 
-.overview-brief {
-  margin-top: 1rem;
-  padding: .82rem .98rem;
-  border: 1px solid #c9dbd2;
-  border-radius: .64rem;
-  background: #eef5ef;
-  scroll-margin-top: 85px;
-}
-.overview-brief h3 { margin: 0 0 .26rem; color: #234941; font-size: 1.04rem; }
-.overview-brief p { margin: 0; color: #456068; font-size: .87rem; word-break: keep-all; }
-.overview-milestones {
   display: grid;
   grid-template-columns: repeat(4,minmax(0,1fr));
   gap: .39rem .8rem;
@@ -1117,17 +1106,12 @@
   padding: 0;
   list-style: none;
 }
-.overview-milestones li { min-width: 0; padding-left: .46rem; border-left: 2px solid #8cac9d; }
-.overview-milestones time { display: block; color: #2c5b50; font-size: .79rem; font-weight: 750; font-variant-numeric: tabular-nums; }
-.overview-milestones span { display: block; color: #3f535a; font-size: .82rem; line-height: 1.5; word-break: keep-all; }
-.overview-brief > a { color: #2d6256; font-size: .8rem; font-weight: 730; }
 
 #profile-details { scroll-margin-top: 85px; }
 #about .profile-story { grid-template-columns: minmax(108px,10rem) minmax(0,1fr); padding: clamp(.84rem,2.3vw,1.4rem); }
 #about .symbol-portrait { align-self: center; }
 #about .symbol-portrait img { width: 5.2rem; height: 5.2rem; }
 @media (max-width: 640px) {
-  .overview-milestones { grid-template-columns: repeat(2,minmax(0,1fr)); }
   #about .profile-story { grid-template-columns: 1fr; gap: .54rem; }
   #about .symbol-portrait { display: flex; align-items: center; flex-wrap: wrap; gap: .44rem; }
   #about .symbol-portrait img { width: 2.75rem; height: 2.75rem; }
@@ -1252,3 +1236,19 @@
   .hb-reroll { padding: .61rem .53rem; }
   .hb-reroll-row { grid-template-columns: 2.75rem minmax(0,1fr); gap: .3rem; }
 }
+
+.portfolio-cover .cover-planner {
+  max-width: 100%;
+  color: #f2e3c2;
+  font-weight: 670;
+  font-size: clamp(1.03rem,2.24vw,1.55rem);
+  line-height: 1.46;
+  margin: .69rem 0 .43rem;
+}
+.portfolio-cover .cover-line { font-size: clamp(.85rem,1.45vw,1.07rem); color: #ccd9e9; margin: .35rem 0 .7rem; }
+.portfolio-cover .cover-keys { display: grid; gap: .2rem; margin: .62rem 0 .82rem; }
+.portfolio-cover .cover-key { white-space: normal; gap: .48rem; color: #dae4ec; line-height: 1.42; }
+.portfolio-cover .cover-key > span:last-child { display: flex; align-items: baseline; gap: .38rem; }
+.portfolio-cover .cover-key strong { color: #f0dbaf; white-space: nowrap; font-size: .8rem; }
+.portfolio-cover .cover-key-claim { font-size: .8rem; word-break: keep-all; }
+.portfolio-cover .cover-key .keyword-icon { flex: none; }
