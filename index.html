@@ -102,8 +102,25 @@
 <details class="profile-more"><summary>세미나에서 발표를 연습한 과정</summary><ol class="inline-diagram" aria-label="세미나 발표 연습 과정"><li>떨림과 말 막힘</li><li>매주 발표와 피드백</li><li>조금씩 익숙해짐</li></ol><a href="analysis/limbus.html#presentation">발표와 피드백 경험 ↗</a></details>
 </section>
 <ul class="work-traits"><li><h4><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a7 7 0 0 1-7 7H5l1.4-3A7 7 0 1 1 20 11Z"/><path d="M8 11h8m-8 3h5"/></svg>의견이 엇갈릴 때</h4><div class="work-case-visual"><ol class="inline-diagram" aria-label="Maze Escape에서 작업 범위를 맞춘 순서"><li>각자의 의견</li><li>기능과 흐름</li><li>담당과 일정</li></ol></div><p>제가 먼저 묻는 건 그 의견에서 무엇을 지키고 싶은지입니다. 컴퓨터 그래픽스 텀프로젝트 Maze Escape에서는 만들어야 할 기능과 연결 순서를 흐름도로 공유하고, 서로 맡을 범위와 일정을 맞췄습니다.</p><span class="work-case-source">남긴 것 · 기능 흐름도와 구현 가이드</span></li>
-<li><h4><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>해결이 더딜 때</h4><div class="work-case-visual"><figure class="work-thumb"><img src="assets/fg-observer.png" width="1280" height="720" alt="Project FG의 별도 클라이언트에서 다른 캐릭터를 바라보는 테스트 화면" loading="lazy"><figcaption>Project FG · 클라이언트 화면</figcaption></figure></div><p>증상이 보이면 같은 조건에서 다시 실행하고, 무엇이 실제로 달라졌는지 확인합니다. FG에서 관찰자에게 상대 탄창이 안 보이자, 이동한 플레이어 화면으로 검사 대상을 바꿔 탄창이 이어지는지 확인했습니다.</p><a class="work-case-source" href="projects/fg.html#decision">관찰자와 소유자 화면을 나눠 본 이유 ↗</a></li>
-<li><h4><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h8l3 3v13H7zM15 4v4h3M10 14l2 2 4-4"/></svg>다음 사람이 이어갈 때</h4><div class="work-case-visual"><dl class="work-record" aria-label="Project LC의 수정 기록 예"><div><dt>재현</dt><dd>네 번째에 시작 카드 사용</dd></div><div><dt>결과</dt><dd>4연계 → 다음 공격 5연계</dd></div></dl></div><p>다른 사람이 같은 장면을 재현할 수 있게 입력, 기대값, 실제 결과를 남깁니다. LC에서는 카드 순서와 검사 결과를 기록하고, 수정 뒤 같은 입력으로 다시 확인했습니다.</p><a class="work-case-source" href="ai-workflow.html#examples">카드 입력과 실제 확인 화면 ↗</a></li></ul>
+<li><h4><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>해결이 더딜 때</h4><div class="work-case-visual">
+  <div class="work-check-preview">
+    <dl class="work-record" aria-label="Project FG에서 검사 대상을 바꾼 이유">
+      <div><dt>증상</dt><dd>상대 탄창이 안 보임</dd></div>
+      <div><dt>판단</dt><dd>이동한 본인 화면에서 확인</dd></div>
+    </dl>
+    <figure class="work-thumb">
+      <img src="assets/fg-observer.png" width="1280" height="720" alt="다른 플레이어의 탄창이 표시되지 않는 Project FG 관찰자 화면" loading="lazy">
+      <figcaption>관찰자 화면</figcaption>
+    </figure>
+  </div>
+</div><p>막히면 같은 조건에서 다시 실행하고, 무엇을 비교해야 할지부터 확인합니다. FG에서는 탄창이 사라진 건지 관찰자에게만 안 보이는 건지 구분하려고 이동한 플레이어의 화면을 이동 전후로 비교했습니다.</p><a class="work-case-source" href="projects/fg.html#decision">관찰자와 소유자 화면을 나눠 본 이유 ↗</a></li>
+<li><h4><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h8l3 3v13H7zM15 4v4h3M10 14l2 2 4-4"/></svg>다음 사람이 이어갈 때</h4><div class="work-case-visual">
+  <dl class="work-record" aria-label="Project LC의 테스트 로그 요약">
+    <div><dt>입력</dt><dd>네 번째에 별의 축복 사용</dd></div>
+    <div><dt>기대값</dt><dd>4연계 → 다음 공격 5연계</dd></div>
+    <div><dt>실제</dt><dd>4연계 → 5연계, 통과</dd></div>
+  </dl>
+</div><p>동료가 다음 수정 뒤에도 같은 테스트를 돌릴 수 있게 로그를 남깁니다. LC에서는 실행한 카드 순서, 기대한 연계 단계, 실제 발동 결과를 한데 기록해 어떤 조건에서 통과했는지 확인할 수 있게 했습니다.</p><a class="work-case-source" href="projects/lc.html#comparison">LC 검사 조건과 실행 기록 ↗</a></li></ul>
 </section>
 </div></section>
 <section class="section method-section" id="method"><div class="wrap"><div class="working-principles">
