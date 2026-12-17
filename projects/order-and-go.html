@@ -5,9 +5,10 @@
 <a href="#comparison">실패 처리 설계</a>
 <a href="#ai">추천 검증</a>
 <a href="#proof">배포 결과</a><a href="#conclusion">결론</a></nav></details>
-<div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="../index.html#skills">기술 경험</a> / Order & Go</div><div class="eyebrow">팀 프로젝트 · AI 활용</div><h1>Order &amp; Go</h1><p class="subtitle">팀원의 주문과 제가 맡은 재고·결제를 연결해, 결제가 실패해도 주문 취소와 재고 복구가 이어지게 했습니다.</p><p>카페 포장 미리 주문 MSA 과제. 2인 팀의 역할 분리, 통합·배포 및 AI 활용 사례입니다.</p></div></div><main class="wrap detail-body narrative-body" id="main"><section class="detail-block" id="system">
+<div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="../index.html#skills">기술 경험</a> / Order & Go</div><div class="eyebrow">팀 프로젝트 · AI 활용</div><h1>Order &amp; Go</h1><p class="subtitle">팀원의 주문과 제가 맡은 재고·결제를 연결해, 결제가 실패해도 주문 취소와 재고 복구가 이어지게 했습니다.</p>
+<dl class="hero-summary" aria-label="세 줄 요약"><div><dt>문제</dt><dd>결제가 실패해도 먼저 차감한 재고가 남을 수 있었습니다.</dd></div><div><dt>판단</dt><dd>주문은 복구를 요청하고, 메뉴는 같은 주문의 재고를 복원하도록 연결했습니다.</dd></div><div><dt>결과</dt><dd>통합 검사에서 실패 주문은 취소되고 재고가 돌아오는지 확인했습니다.</dd></div></dl>
+<p>카페 포장 미리 주문 MSA 과제. 2인 팀의 역할 분리, 통합·배포 및 AI 활용 사례입니다.</p></div></div><main class="wrap detail-body narrative-body" id="main"><section class="detail-block" id="system">
 <h2>주문 전체 흐름을 하나로 연결</h2><p class="section-subtitle">메뉴·재고·결제와 팀원의 주문·회원·알림이 같은 상태를 바라보도록 연결했습니다.</p>
-<dl class="case-beats detail-beats"><div><dt>문제</dt><dd>주문과 재고·결제가 독립된 서비스에서 실행돼, 결제 실패 시 재고가 차감된 채 남을 수 있었습니다.</dd></div><div><dt>판단</dt><dd>결제 결과에 따라 주문을 확정하거나 복구 요청을 하도록 팀원의 주문 흐름과 제 재고·결제를 연결했습니다.</dd></div><div><dt>결과</dt><dd>Kubernetes에서 주문부터 결제와 추천까지 통합 실행을 확인했습니다.</dd></div></dl>
 <dl class="case-facts"><div><dt>형태</dt><dd>2인 팀 과제</dd></div><div><dt>제 담당</dt><dd>메뉴·재고·결제, 통합 배포 및 AI 기능 연동</dd></div><div><dt>팀원 담당</dt><dd>회원·주문·알림</dd></div><div><dt>기술</dt><dd>Java · Spring Boot · MySQL · Docker · Kubernetes · Gemma</dd></div></dl><ol class="story-steps">
 <li><strong>주문 생성</strong><span>주문 서비스에서 사용자 주문을 받습니다.</span></li>
 <li><strong>재고 차감과 결제</strong><span>메뉴 재고를 차감하고 결제를 요청합니다.</span></li>
