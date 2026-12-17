@@ -9,11 +9,11 @@
 
 
 <div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="index.html#ai-workflow">포트폴리오</a></div>
-<h1>AI 활용과 검증</h1><p class="subtitle">작업 단위를 작게 잡고, 결과가 기획 의도와 맞는지 검사해 결정합니다.</p></div></div>
+<h1>AI 활용과 검증</h1><p class="subtitle">탄창을 끼우기 전에 노리쇠가 움직이면 실패. 셔터가 출구를 끊어도 실패. 이런 기준을 먼저 정한 뒤 AI와 구현하고 다시 실행합니다.</p></div></div>
 <main class="wrap detail-body narrative-body" id="main">
 <section class="detail-block" id="examples">
 <h2>1.3초 안에 탄창 교체와 노리쇠 조작을 모두 읽을 수 있게</h2><p class="section-subtitle">기존 소총에는 탄창을 끼운 뒤 손이 노리쇠를 당기는 동작이 빠져 있었습니다. 장전 시간을 늘리지 않고 두 동작이 순서대로 읽히게 만드는 것이 목표였습니다.</p>
-<dl class="case-beats micro-roles"><div><dt>제 기준</dt><dd>탄창을 빼고 새 탄창을 끼운 다음에만 노리쇠가 움직여야 합니다. 총은 시야 안에서 흔들리지 않고 기존 장전 시간도 유지합니다.</dd></div><div><dt>AI 보조</dt><dd>Codex로 부품과 손의 움직임을 단계별로 연결하고 같은 입력을 다시 실행하는 검사 도구를 만들었습니다.</dd></div><div><dt>실행 검사</dt><dd>에디터 사격장에서 소총을 한 발 쏜 뒤 장전했습니다. 탄창 결합 이전에 노리쇠가 움직이지 않는지, 결합 뒤 후퇴·복귀하고 탄약이 차는지 자동으로 확인했습니다.</dd></div></dl>
+<dl class="case-beats micro-roles"><div><dt>제 기준</dt><dd>장전 1.3초와 총의 위치를 유지합니다. 탄창 결합 전 노리쇠가 움직이거나, 장전이 끝난 뒤 탄약이 돌아오지 않으면 실패로 봤습니다.</dd></div><div><dt>AI 보조</dt><dd>Codex로 부품과 손의 움직임을 단계별로 연결하고 같은 입력을 다시 실행하는 검사 도구를 만들었습니다.</dd></div><div><dt>실행 검사</dt><dd>에디터 사격장에서 소총을 한 발 쏜 뒤 장전했습니다. 탄창 결합 이전에 노리쇠가 움직이지 않는지, 결합 뒤 후퇴·복귀하고 탄약이 차는지 자동으로 확인했습니다.</dd></div></dl>
 <div class="ai-proof-pair" aria-label="소총 장전 단계별 실행 캡처"><figure class="ai-screenshot"><a href="assets/fg-reload-magazine.png" target="_blank" rel="noopener"><img src="assets/fg-reload-magazine.png" width="794" height="582" alt="플레이어의 왼손이 새 탄창을 가져오는 소총 장전 화면" loading="lazy"></a><figcaption><strong>새 탄창 인출</strong> 탄창을 꺼내 끼우기 전의 위치를 확인한 장면입니다.</figcaption></figure><figure class="ai-screenshot"><a href="assets/fg-reload-handle.png" target="_blank" rel="noopener"><img src="assets/fg-reload-handle.png" width="794" height="582" alt="소총을 든 손은 고정되고 왼손이 노리쇠 손잡이를 당기는 화면" loading="lazy"></a><figcaption><strong>탄창 결합 뒤 노리쇠 조작</strong> 왼손이 손잡이에 닿고 노리쇠가 후퇴하는 장면입니다.</figcaption></figure></div>
 <table class="micro-results"><thead><tr><th scope="col">확인 항목</th><th scope="col">실행 결과</th></tr></thead><tbody><tr><th scope="row">장전 시간</th><td>1.3초 유지</td></tr><tr><th scope="row">동작과 탄약 회복</th><td>14/14 통과</td></tr><tr><th scope="row">조준 상태에서 장전</th><td>8/8 통과</td></tr></tbody></table>
 <p class="chart-note">2026년 11월 30일 FG 작업 기록. 장전 동작 검사는 사격장 실행 한 번에서 81개 표본을 읽었습니다. 화면과 동작 조건을 확인한 결과이며, 출시 환경의 체감이나 여러 무기의 반복 성공률은 별도 검증이 필요합니다.</p>
@@ -26,7 +26,7 @@
 
 <section class="detail-block" id="claude">
 <h2>Claude와 설계한 셔터 배치를 Claude Code로 검증</h2><p class="section-subtitle">폐쇄된 백화점에서 경로를 다시 고민하게 하되, 어떤 배치에서도 실제로 탈출할 길이 이어져야 했습니다.</p>
-<dl class="case-beats micro-roles"><div><dt>제 판단</dt><dd>고장 난 셔터로 길목을 너무 많이 닫으면 한 경로만 강제됩니다. 판마다 열리는 통로가 달라지면서도 에스컬레이터와 출구까지 갈 수 있어야 한다고 정했습니다.</dd></div><div><dt>AI 보조</dt><dd>Claude와 후보 위치와 작동·고장 규칙을 검토했습니다. Claude Code로 에디터 배치 스크립트와 시드별 경로 검사를 작업했습니다.</dd></div><div><dt>검증</dt><dd>실제 멀티플레이 맵 세 층에서 각각 200개 시드를 생성했습니다. 출발점에서 층간 이동 지점이나 출구에 닿는지, 과도하게 돌아가거나 층 일부가 고립되는 배치가 있는지 검사했습니다.</dd></div></dl>
+<dl class="case-beats micro-roles"><div><dt>제 판단</dt><dd>고장 난 셔터로 길목을 너무 많이 닫으면 한 경로만 강제됩니다. 판마다 열리는 통로가 달라지면서도 에스컬레이터와 출구까지 갈 수 있어야 한다고 정했습니다.</dd></div><div><dt>AI 보조</dt><dd>Claude와 후보 위치와 작동·고장 규칙을 검토했습니다. Claude Code로 에디터 배치 스크립트와 시드별 경로 검사를 작업했습니다.</dd></div><div><dt>검증</dt><dd>실제 멀티플레이 맵 세 층에서 각각 200개 시드를 생성했습니다. 한 출발점이라도 에스컬레이터나 출구까지 갈 수 없거나, 우회가 허용 범위를 넘으면 검사 실패로 처리했습니다.</dd></div></dl>
 <div class="ai-claude-detail">
 <figure class="ai-screenshot"><a href="assets/dsfd-shutter-seeds.png" target="_blank" rel="noopener"><img src="assets/dsfd-shutter-seeds.png" width="1280" height="920" alt="같은 백화점 층에서 시드 네 개에 따라 작동 셔터와 고장 셔터가 다르게 배치된 검증 도식" loading="lazy"></a><figcaption><strong>시드별 배치 검사 출력</strong> 같은 층에서 시드를 네 번 바꾼 결과입니다. 초록은 작동하는 셔터이고, 빨강은 닫힌 고장 셔터입니다.</figcaption></figure>
 <div><table class="micro-results"><thead><tr><th scope="col">맵</th><th scope="col">검사 시드</th><th scope="col">서로 다른 배치</th></tr></thead><tbody><tr><th scope="row">3층</th><td>200</td><td>200</td></tr><tr><th scope="row">2층</th><td>200</td><td>200</td></tr><tr><th scope="row">1층</th><td>200</td><td>199</td></tr></tbody></table><p class="chart-note">2026년 11월 22일 Unreal Editor의 <code>ShutterLayoutOnMaps</code> 자동 검사 통과 기록입니다. 각 시드가 만든 셔터 상태와 열리는 통로를 비교했습니다.</p></div>
@@ -50,7 +50,9 @@
 <section class="detail-block" id="impact"><h2>프로토타입과 최적화의 측정 결과</h2><p class="section-subtitle">최종 결과와 반복 검사의 범위를 각각 확인할 수 있습니다.</p><div class="ai-outcomes detailed-impact"><article><h3>Project LC</h3><figure class="impact-plot"><figcaption><strong>같은 카드 순서 · 마지막 공격 피해</strong><span>14 → 28</span></figcaption><dl aria-label="같은 카드 순서 · 마지막 공격 피해 변경 전후"><div><dt>이전</dt><dd><span class="impact-track" aria-hidden="true"><i style="--bar:50.0%"></i></span><b>14</b></dd></div><div><dt>이후</dt><dd><span class="impact-track" aria-hidden="true"><i style="--bar:100.0%"></i></span><b>28</b></dd></div></dl><p>12월 1일 동일 큐 비교. 카드 순서에 따른 강화가 마지막 공격 피해에 반영됐습니다.</p></figure><a href="projects/lc.html#comparison">같은 큐의 전체 피해 비교 ↗</a></article><article><h3>Project DW</h3><figure class="impact-plot"><figcaption><strong>실제 빌드 · 전투 프레임당 메모리 할당</strong><span>46.8% 감소</span></figcaption><dl aria-label="실제 빌드 · 전투 프레임당 메모리 할당 변경 전후"><div><dt>이전</dt><dd><span class="impact-track" aria-hidden="true"><i style="--bar:100.0%"></i></span><b>2,632 B</b></dd></div><div><dt>이후</dt><dd><span class="impact-track" aria-hidden="true"><i style="--bar:53.2%"></i></span><b>1,401 B</b></dd></div></dl><p>같은 전투 구간을 변경 전후 각각 5회 측정했습니다.</p></figure><a href="projects/dw.html#performance">전투 상태 비교 ↗</a></article></div></section>
 <section class="detail-block case-conclusion" id="conclusion">
 <h2>결론 · 확인할 장면을 정하면 AI가 만든 결과도 판단할 수 있습니다</h2>
-<p>FG에서는 장전 시간을 유지하면서 탄창 결합 뒤 노리쇠가 움직여야 했고, 백화점에서는 셔터가 달라져도 출구까지 길이 이어져야 했습니다. 어떤 플레이를 만들고 싶은지 먼저 정했기 때문에, AI와 구현하면서도 결과를 제가 판단할 수 있었습니다.</p>
-<p class="conclusion-next"><strong>다음 검증</strong> 비슷한 의뢰를 할 때도 통과 조건과 함께 의도를 어기는 작은 입력을 준비해, 첫 구현부터 같은 장면으로 확인하겠습니다.</p>
+<p>통과 조건을 미리 정하니 같은 입력에서 구현을 다시 확인할 수 있었습니다. FG에서는 장전의 순서를, 백화점에서는 여러 배치에서도 탈출 경로가 이어지는지를 반복 검사 대상으로 삼았습니다.</p>
+<figure class="conclusion-diagram"><figcaption>의도와 어긋나는 결과를 검사에서 잡는 방법</figcaption>
+<dl><div><dt>FG · 장전 순서</dt><dd>탄창이 결합되기 전에 노리쇠가 움직이면 실패입니다. 사격장에서 같은 입력으로 순서와 장전 완료를 재현했습니다.</dd></div><div><dt>백화점 화재 사건 · 탈출 경로</dt><dd>한 출발점이라도 목적지에 닿지 못하면 실패입니다. Claude Code가 도운 검사로 각 층의 시드를 바꿔 재현했습니다.</dd></div></dl></figure>
+<p class="conclusion-next"><strong>다음 검증</strong> 자동 검사로 동작 순서와 경로 조건을 반복 확인했습니다. 장전 연출이 자연스럽게 읽히는지, 셔터 배치가 실제 판마다 다른 판단을 만드는지는 플레이를 관찰해 확인하겠습니다.</p>
 </section>
 <p class="case-return"><a href="index.html#ai-workflow">포트폴리오로 돌아가기 ↗</a></p></main><footer><a class="mark" href="index.html"><img class="brand-icon" src="assets/kyuah-mark.svg" alt=""> KYUAH LEE</a><span>의도 · 검증 · 동행</span><small>© 2026 Kyuah Lee</small></footer></body></html>

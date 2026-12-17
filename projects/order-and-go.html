@@ -5,7 +5,7 @@
 <a href="#comparison">실패 처리 설계</a>
 <a href="#ai">추천 검증</a>
 <a href="#proof">배포 결과</a><a href="#conclusion">결론</a></nav></details>
-<div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="../index.html#skills">기술 경험</a> / Order & Go</div><div class="eyebrow">팀 프로젝트 · AI 활용</div><h1>Order &amp; Go</h1><p class="subtitle">메뉴·재고·결제와 팀원의 주문 흐름을 연결하고, 실제 메뉴 데이터로 Gemma 추천을 검증했습니다.</p><p>카페 포장 미리 주문 MSA 과제. 2인 팀의 역할 분리, 통합·배포 및 AI 활용 사례입니다.</p></div></div><main class="wrap detail-body narrative-body" id="main"><section class="detail-block" id="system">
+<div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="../index.html#skills">기술 경험</a> / Order & Go</div><div class="eyebrow">팀 프로젝트 · AI 활용</div><h1>Order &amp; Go</h1><p class="subtitle">팀원의 주문과 제가 맡은 재고·결제를 연결해, 결제가 실패해도 주문 취소와 재고 복구가 이어지게 했습니다.</p><p>카페 포장 미리 주문 MSA 과제. 2인 팀의 역할 분리, 통합·배포 및 AI 활용 사례입니다.</p></div></div><main class="wrap detail-body narrative-body" id="main"><section class="detail-block" id="system">
 <h2>주문 전체 흐름을 하나로 연결</h2><p class="section-subtitle">메뉴·재고·결제와 팀원의 주문·회원·알림이 같은 상태를 바라보도록 연결했습니다.</p>
 <dl class="case-beats detail-beats"><div><dt>문제</dt><dd>주문과 재고·결제가 독립된 서비스에서 실행돼, 결제 실패 시 재고가 차감된 채 남을 수 있었습니다.</dd></div><div><dt>판단</dt><dd>결제 결과에 따라 주문을 확정하거나 복구 요청을 하도록 팀원의 주문 흐름과 제 재고·결제를 연결했습니다.</dd></div><div><dt>결과</dt><dd>Kubernetes에서 주문부터 결제와 추천까지 통합 실행을 확인했습니다.</dd></div></dl>
 <dl class="case-facts"><div><dt>형태</dt><dd>2인 팀 과제</dd></div><div><dt>제 담당</dt><dd>메뉴·재고·결제, 통합 배포 및 AI 기능 연동</dd></div><div><dt>팀원 담당</dt><dd>회원·주문·알림</dd></div><div><dt>기술</dt><dd>Java · Spring Boot · MySQL · Docker · Kubernetes · Gemma</dd></div></dl><ol class="story-steps">
@@ -43,6 +43,8 @@
 <div class="metrics result-metrics"><article class="metric"><strong>5개</strong><p>회원·주문·알림·메뉴·결제</p></article><article class="metric"><strong>2인</strong><p>역할을 분리한 팀 프로젝트</p></article></div><p class="chart-note">근거: README, VALIDATION.md, GemmaClient.java, CafeAiControllerTest.java. 추천 조건 단위 테스트는 모델 클라이언트를 모의 객체로 대체했습니다.</p>
 </section><section class="detail-block case-conclusion" id="conclusion">
 <h2>결론 · 연결이 끝나는 지점은 최종 상태입니다</h2>
-<p>팀원의 주문과 제가 맡은 재고·결제를 연결할 때, 요청이 오가는 것만으로는 작업을 끝낼 수 없었습니다. 결제가 실패하면 주문은 취소되고 먼저 차감한 재고는 돌아와야 합니다. 그래서 주문 쪽이 복구를 요청하고 메뉴 쪽이 재고를 돌리는 책임까지 맞췄습니다.</p>
-<p class="conclusion-next"><strong>다른 팀 작업에도 적용할 기준</strong> 여러 담당의 기능을 이을 때는 정상 동작과 함께 실패 후 남아야 하는 상태부터 정합니다. 같은 주문을 두고 각자 어디까지 책임지는지 확인할 수 있기 때문입니다.</p>
+<p>주문과 재고를 각자 관리하면서도, 결제가 실패한 한 주문을 같은 ID로 끝까지 확인할 수 있게 했습니다. 통합 검사에는 첫 복구와 반복 요청을 모두 넣었습니다.</p>
+<figure class="conclusion-diagram conclusion-flow"><figcaption>결제 실패 뒤 주문과 재고가 맞아야 하는 기준</figcaption>
+<dl><div><dt>실패 발생</dt><dd>같은 주문 ID로 복구 요청</dd></div><div><dt>주문·재고 정리</dt><dd>재고를 복원하고 주문을 취소</dd></div><div><dt>같은 요청 반복</dt><dd>복구한 수량을 다시 더하지 않음</dd></div></dl></figure>
+<p class="conclusion-next"><strong>다른 팀 작업에도 적용할 기준</strong> 서비스를 연결할 때 정상 응답과 실패 후 남아야 할 상태를 먼저 정합니다. 이 기준이 있으면 팀원이 담당을 나눠 구현해도 같은 결과를 검사할 수 있습니다.</p>
 </section></main><footer><a class="mark" href="../index.html"><img class="brand-icon" src="../assets/kyuah-mark.svg" alt=""> KYUAH LEE</a><span>의도 · 검증 · 동행</span><small>© 2026 Kyuah Lee</small></footer></body></html>
