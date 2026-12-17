@@ -61,6 +61,14 @@
 <div class="result-proof" id="validation"><h3>확인 조건과 근거</h3><table class="decision-table test-checklist"><thead><tr><th scope="col">검사</th><th scope="col">어떻게 재현했나</th><th scope="col">본 결과</th></tr></thead><tbody><tr><th scope="row">비교 입력</th><td>같은 다섯 장을 같은 순서로 실행</td><td>전체 피해 20 → 37</td></tr><tr><th scope="row">중간의 시작 카드</th><td>4번째에 별의 축복을 예약</td><td>4연계 뒤 다음 공격이 5연계</td></tr><tr><th scope="row">표시와 실행</th><td>예약 때 본 값과 실제 발동을 비교</td><td>예측과 실제의 일치 검사</td></tr></tbody></table>
 <div class="metrics result-metrics"><article class="metric"><strong>51항목</strong><p>12월 2일 규칙 모델</p></article><article class="metric"><strong>94항목</strong><p>12월 5일 연출 검사</p></article><article class="metric"><strong>90항목</strong><p>생존·처치 동작 비교</p></article></div><p class="chart-note">근거: 「연계 시작·일반 카드 역할과 큐 순서 강화」, 「전투 손맛과 연계 단계별 충격 연출」.</p>
 </div>
+<div class="result-proof" id="work-log">
+<h3>다음 작업을 위해 남긴 로그</h3><p class="section-subtitle">왜 규칙을 바꿨는지와 같은 장면을 다시 실행하는 방법을 작업 일지에 함께 남겼습니다.</p>
+<ul class="case-visual-notes">
+<li><strong>왜 바꿨나</strong><span>‘시작’은 다음 공격을 돕는 역할입니다. 중간에 써도 앞서 성공한 카드가 만든 연계는 계속되어야 한다는 기획 판단과, 초기화하던 첫 구현을 정정한 이유를 기록했습니다.</span></li>
+<li><strong>어떻게 다시 확인하나</strong><span>카드 다섯 장의 순서, 적 체력 150과 공격 0을 적었습니다. Unity에서 <code>BattleChainReview.Rules</code>와 <code>BattleChainReview.After</code>를 실행해 규칙과 전투 재생을 각각 확인합니다.</span></li>
+<li><strong>어떤 근거를 남겼나</strong><span>규칙 검사 51개와 재생 검사 19개의 결과를 <code>rules.json</code>·<code>playback.json</code>으로 남기고, <a href="../assets/lc-fifth-execution.png">실제 5연계 화면</a>과 구현 커밋 <code>aa517f1</code>을 연결했습니다.</span></li>
+</ul><p>기록을 공유할 때는 ‘역할을 나눠도 연계는 이어진다’는 결정부터 설명하고, 같은 카드 큐의 4연계와 5연계를 보여 주며 다시 확인할 위치를 짚습니다.</p>
+</div>
 </section>
 <section class="detail-block case-conclusion" id="conclusion">
 <h2>결론 · 연계를 위해 카드 순서를 고민하도록 바꿨습니다</h2>
