@@ -3,7 +3,7 @@
 <a href="#summary">핵심 의도</a>
 <a href="#gameplay">게임의 흐름</a>
 <a href="#decision">문제와 원인</a>
-<a href="#process">선택한 해결책</a>
+<a href="#process">설계도와 구현</a>
 <a href="#comparison">결과와 검증</a>
 <a href="#conclusion">결론</a></nav></details>
 <div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="../index.html#projects">전체 프로젝트</a></div><p class="eyebrow">수업 프로젝트 · Windows 프로그래밍</p><h1>Deep World</h1><p class="subtitle">탄막을 막아 만든 틈으로 포탈을 열고 전진하는 슈팅 게임입니다.</p>
@@ -37,11 +37,12 @@
 <section class="detail-block" id="process">
 <h2>선택한 해결책 · 트리거로 포탈과 보스 연결</h2><p class="section-subtitle">기능 전환에서 장치 작동, 다음 스테이지 진입까지 순서대로 연결했습니다.</p>
 <p class="case-reason"><strong>왜 이 방법을 골랐나</strong> 공격과 방어만 두면 위험을 피하는 판단에 머물기 쉽습니다. 안전한 틈에 모드를 바꿔 장치를 작동하는 행동을 추가했습니다.</p>
-<ol class="story-steps">
-<li><strong>기능 전환</strong><span>플레이어가 선택한 공격·방어·트리거를 구분합니다.</span></li>
-<li><strong>장치 판정</strong><span>트리거가 포탈 장치를 작동하도록 연결합니다.</span></li>
-<li><strong>스테이지 전환</strong><span>열린 포탈 진입으로 다음 스테이지와 마지막 보스 진행을 이어갑니다.</span></li>
-</ol>
+<figure class="design-blueprint" id="blueprint">
+<figcaption><span>조작과 스테이지 도면</span><strong>탄막 사이의 빈틈을 다음 구역으로 가는 기회로</strong></figcaption>
+<ol class="blueprint-sequence"><li class="blueprint-node"><kbd>1</kbd><strong>공격</strong><span>적을 처치해 공간을 확보</span></li><li class="blueprint-node"><kbd>2</kbd><strong>방어</strong><span>위험할 때 탄막을 막음</span></li><li class="blueprint-node"><kbd>3</kbd><strong>트리거</strong><span>안전한 틈에 포탈 장치 작동</span></li></ol><div class="blueprint-node blueprint-origin"><strong>장치 작동 뒤 나뉘는 진행</strong></div><ul class="blueprint-branches"><li class="blueprint-node"><strong>1·2 스테이지</strong><span>포탈이 열림 → 들어가 다음 구역으로</span></li><li class="blueprint-node"><strong>3 스테이지</strong><span>모든 장치를 켬 → 보스 등장 → 처치하면 종료</span></li></ul>
+<p class="blueprint-note">피할 공간이 생기면 포탈까지 갈 길을 찾게 했습니다. <a href="#validation">포탈과 보스 시연 확인 ↗</a></p>
+</figure>
+
 </section>
 
 <section class="detail-block" id="comparison">

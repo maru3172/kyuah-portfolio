@@ -3,7 +3,7 @@
 <a href="#summary">핵심 의도</a>
 <a href="#gameplay">게임의 흐름</a>
 <a href="#decision">문제와 원인</a>
-<a href="#process">선택한 해결책</a>
+<a href="#process">설계도와 구현</a>
 <a href="#comparison">결과와 검증</a>
 <a href="#conclusion">결론</a></nav></details>
 <div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="../index.html#projects">전체 프로젝트</a></div><p class="eyebrow">1인 개발 · AI 활용 · Unreal Engine / C++</p><h1>Project FG</h1><p class="subtitle">지역이 바뀌어도 체력과 장비를 이어받아 탐험할 수 있게 했습니다.</p>
@@ -39,18 +39,19 @@
 </section>
 <section class="detail-block" id="process">
 <h2>선택한 해결책 · 독립 서버 사이에 상태 이관</h2><p class="section-subtitle">세 지역 서버를 독립 프로세스로 실행하고, 지역을 떠날 때 저장한 상태를 목적지에서 적용했습니다.</p>
-<p class="case-reason"><strong>왜 이 방법을 골랐나</strong> 탄창이 관찰자에게 안 보인다는 이유로 공개 범위를 넓히면 기존 표시 규칙이 바뀝니다. 이동한 플레이어의 화면에서 탄창이 이어지는지 확인하는 쪽을 택했습니다.</p>
+<p class="case-reason"><strong>왜 이 방법을 골랐나</strong> 탄창 값이 이동 중 사라진 경우와 관찰자 화면에만 표시되지 않는 경우를 나눴습니다. 이동한 플레이어의 화면을 출발 전과 도착 후에 비교하면 값이 제대로 이어졌는지 판단할 수 있습니다.</p>
+<figure class="design-blueprint" id="blueprint">
+<figcaption><span>지역 이동의 상태 이관 도면</span><strong>서버가 바뀌어도 직전 전투의 상태는 이어집니다</strong></figcaption>
+<ol class="blueprint-sequence"><li class="blueprint-node"><span class="blueprint-glyph server" aria-hidden="true"><i></i><i></i></span><strong>출발지 서버</strong><span>지역을 떠나기 직전 상태를 저장</span></li><li class="blueprint-node"><span class="blueprint-glyph signal" aria-hidden="true"><i></i><i></i><i></i></span><strong>이동할 상태</strong><span>체력 · 선택 슬롯 · 탄창</span></li><li class="blueprint-node"><span class="blueprint-glyph server" aria-hidden="true"><i></i><i></i></span><strong>도착지 서버</strong><span>접속 준비가 끝나면 같은 상태를 적용</span></li></ol>
+<p class="blueprint-note">같은 장비로 탐험을 계속하려면 접속과 상태 복원이 둘 다 필요합니다. 탄창은 그 정보를 볼 수 있는 이동 플레이어의 화면에서 확인했습니다. <a href="#validation">이동 전후 상태 확인 ↗</a></p>
+</figure>
 <div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/fg-map.png" target="_blank" rel="noopener"><img src="../assets/fg-map.png" width="1280" height="720" alt="Project FG 평원 지역 안의 지점을 보여 주는 실제 지도" loading="lazy"></a><figcaption>실제 평원 지도 · 독립 서버에서 탐험하는 한 지역</figcaption></figure>
 <ul class="case-visual-notes">
 <li><strong>이동 예시</strong><span>한 지역을 떠나기 직전 체력과 장비를 저장하고, 다음 서버에서 접속 준비가 끝나면 같은 상태를 적용합니다.</span></li>
 <li><strong>확인 예시</strong><span>세 번 도착한 뒤 체력 363과 선택 슬롯을 비교했습니다. 탄창은 이동한 플레이어 본인의 화면을 기준으로 확인했습니다.</span></li>
 </ul></div>
 
-<ol class="story-steps">
-<li><strong>서버 구조</strong><span>지역별 PID와 UDP 포트를 분리하고 별도 클라이언트를 연결합니다.</span></li>
-<li><strong>이동 시 저장</strong><span>출발지에서 권한이 있는 체력·장비 정보를 스냅샷으로 남깁니다.</span></li>
-<li><strong>도착 시 복원</strong><span>목적지에서 스냅샷을 적용합니다. 접속 준비와 정보 복제 시점이 지나면 권한별로 상태를 비교합니다.</span></li>
-</ol>
+<p class="case-context">세 지역 서버는 각기 다른 프로세스와 UDP 포트로 실행합니다. 접속과 상태 복원을 나눠 확인했습니다.</p>
 </section>
 
 <section class="detail-block" id="comparison">

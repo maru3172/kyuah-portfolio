@@ -3,7 +3,7 @@
 <a href="#summary">핵심 의도</a>
 <a href="#gameplay">게임의 흐름</a>
 <a href="#decision">문제와 원인</a>
-<a href="#process">선택한 해결책</a>
+<a href="#process">설계도와 구현</a>
 <a href="#comparison">결과와 검증</a>
 <a href="#conclusion">결론</a></nav></details>
 <div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="../index.html#projects">전체 프로젝트</a></div><p class="eyebrow">1인 개발 · AI 활용 · Unity / C#</p><h1>Project HB</h1><p class="subtitle">전황에 맞춰 대응하고, 바꾸고 싶은 특성 후보 한 장만 새로고침합니다.</p>
@@ -38,17 +38,18 @@
 <section class="detail-block" id="process">
 <h2>선택한 해결책 · 확정된 전황은 공개하고 후보는 한 장만 교체</h2><p class="section-subtitle">라운드 종료 상태를 후보 생성과 전황판의 공통 입력으로 사용했습니다.</p>
 <p class="case-reason"><strong>왜 이 방법을 골랐나</strong> 직전 전황은 판단의 근거로 주고, 다음 선택은 읽어내야 할 정보로 남겼습니다. 새로고침할 때 마음에 드는 후보는 유지하고 한 장만 다시 고를 수 있게 했습니다.</p>
+<figure class="design-blueprint" id="blueprint">
+<figcaption><span>라운드 사이의 정보와 선택 도면</span><strong>확정된 전황을 읽고, 바꿀 후보 한 장을 고릅니다</strong></figcaption>
+<div class="blueprint-node blueprint-origin"><strong>라운드 종료</strong><span>직전 교전과 확정된 특성을 기록</span></div><ul class="blueprint-branches"><li class="blueprint-node"><strong>전황판에서 공개</strong><span>확정된 상대 특성과 직전 전황을 표시. 상대의 다음 후보는 숨김.</span></li><li class="blueprint-node"><strong>내 특성 후보 생성</strong><span>선행 특성을 바탕으로 성장과 즉시 대응 후보를 제공.</span></li></ul><ol class="blueprint-queue blueprint-card-slots" aria-label="가운데 후보만 교체하는 예"><li><b>왼쪽</b><span>유지</span></li><li class="setup"><b>가운데 ↻</b><span>같은 등급으로 교체</span></li><li><b>오른쪽</b><span>유지</span></li></ol>
+<p class="blueprint-note">직전 전황은 대응의 근거로 주고, 다음 상대 선택은 추론하게 했습니다. <a href="#validation">정보 공개와 한 장 교체 확인 ↗</a></p>
+</figure>
 <div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/hb-trait-selection.png" target="_blank" rel="noopener"><img src="../assets/hb-trait-selection.png" width="1280" height="720" alt="세 후보 각각에 새로고침 버튼이 붙은 Project HB의 실제 특성 선택 화면" loading="lazy"><span class="case-image-mark" style="--x:55%;--y:56%;--w:7%;--h:9%" aria-hidden="true"></span></a><figcaption>개편 후 실제 캡처 · 후보마다 개별 새로고침 버튼 표시</figcaption></figure>
 <ul class="case-visual-notes">
 <li><strong>전황을 읽는 예시</strong><span>Tab으로 상대의 확정 특성과 직전 전황을 보고 대응을 고릅니다. 상대의 다음 후보는 공개 목록에서 빼 두었습니다.</span></li>
 <li><strong>새로고침 예시</strong><span>가운데 후보만 바꾸면 좌우 후보는 그대로 남습니다. 새 후보는 바꾼 카드와 같은 등급에서 뽑습니다.</span></li>
 </ul></div>
 
-<ol class="story-steps">
-<li><strong>성장 루트</strong><span>선행 특성을 바탕으로 다음 가지와 즉시 대응 후보를 뽑습니다.</span></li>
-<li><strong>선택 보정</strong><span>승패 보정과 슬롯 새로고침을 후보에 연결합니다.</span></li>
-<li><strong>전황판 표시</strong><span>확정 이력과 직전 교전만 표시해 다음 상대 선택은 추론할 여지를 남깁니다.</span></li>
-</ol>
+<p class="case-context">승패에 따른 보정도 후보 생성에 반영했습니다. 전황판에는 확정된 상태만 넘깁니다.</p>
 </section>
 
 <section class="detail-block" id="comparison">

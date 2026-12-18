@@ -64,12 +64,12 @@
 </section>
 <section class="detail-block" id="process">
 <h2>선택한 해결책 · 조준 대상과 명령을 한 화면에</h2><p class="section-subtitle">명령 휠을 열면 중앙에 대상 번호가, 둘레에 그 마네킹에게 내릴 수 있는 행동이 표시됩니다.</p>
-<p class="case-reason"><strong>왜 이 방법을 골랐나</strong> 추격 중에 명령이 필요한 마네킹을 찾으면, 휠 가운데에서 대상 번호를 확인한 뒤 둘레에서 행동을 고를 수 있습니다. 개체를 선택한 다음 어떤 명령으로 이어지는지 한 번에 확인할 수 있게 한 방식입니다.</p>
+<p class="case-reason"><strong>왜 이 방법을 골랐나</strong> 추격 중 플레이어가 신경 써야 할 것은 어느 개체를 움직이면 생존자의 길을 막을 수 있느냐였습니다. 대상 번호는 중앙에, 그 개체에게 내릴 수 있는 명령은 둘레에 둬 조준한 뒤 바로 행동을 고르게 했습니다.</p>
 <figure class="design-blueprint" id="blueprint">
   <figcaption><span>명령 화면 설계도</span><strong>대상을 확인하고, 그 개체의 행동을 고릅니다</strong></figcaption>
   <div class="blueprint-wheel-view">
     <div class="blueprint-node blueprint-origin"><strong>대상 조준</strong><span>지시를 맡길 마네킹에 조준하고 명령 휠 열기</span></div>
-    <div class="blueprint-wheel" aria-label="명령 휠 배치 예시"><span>둘레 · 가능한 행동</span><strong>4번</strong><span>중앙 · 선택된 개체</span></div>
+    <div class="blueprint-wheel-wireframe"><span>둘레 · 가능한 행동</span><div class="blueprint-wheel" aria-label="대상 4번의 명령 휠 도식"><strong>4번</strong></div><span>중앙 · 선택된 개체</span></div>
     <ul class="blueprint-wheel-result" aria-label="입력에 따른 처리">
       <li class="blueprint-node"><strong>따라오기 선택</strong><span>조준한 4번에 지시 전달</span></li>
       <li class="blueprint-node"><strong>취소</strong><span>새 지시를 보내지 않고 화면 닫기</span></li>
