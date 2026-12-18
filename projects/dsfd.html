@@ -7,11 +7,11 @@
 <a href="#comparison">결과와 검증</a>
 <a href="#conclusion">결론</a></nav></details>
 <div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="../index.html#projects">전체 프로젝트</a></div><p class="eyebrow">졸업 팀 프로젝트 · Unreal Engine / C++</p><h1>백화점 화재 사건</h1><p class="subtitle">마네킹의 대상과 명령을 한 화면에 담아 조작 흐름을 읽기 쉽게 했습니다.</p>
-<dl class="hero-summary" aria-label="세 줄 요약"><div><dt>문제</dt><dd>누구에게 어떤 명령인지 파악하기 어려움</dd></div><div><dt>판단</dt><dd>조준한 마네킹에 명령 휠 연결</dd></div><div><dt>결과</dt><dd>8종 명령의 표시·선택·취소 확인</dd></div></dl>
+<dl class="hero-summary" aria-label="세 줄 요약"><div><dt>문제</dt><dd>다른 개체에 지시하려면 시점을 옮겨야 함</dd></div><div><dt>판단</dt><dd>조준한 마네킹에 명령 휠 연결</dd></div><div><dt>결과</dt><dd>8종 명령의 표시·선택·취소 확인</dd></div></dl>
 </div></div>
 <main class="wrap detail-body narrative-body" id="main">
 <section class="detail-block" id="summary">
-<h2>가장 큰 문제는 마네킹을 조작하기 어렵다는 점이었습니다</h2><p class="section-subtitle">여러 마네킹을 움직일 때 누구에게 어떤 명령이 가는지 알아보기 어려웠습니다. 대상 번호와 가능한 행동을 한 화면에 표시해, 개체 선택에서 명령으로 이어지는 흐름을 파악하기 쉽게 했습니다.</p>
+<h2>가장 큰 문제는 마네킹을 조작하기 어렵다는 점이었습니다</h2><p class="section-subtitle">추격 중 다른 마네킹에게 명령하려면 먼저 그 시점으로 옮겨야 했습니다. 조준한 개체의 번호, 현재 행동, 가능한 명령을 한 화면에 보여 주고 그 자리에서 지시하도록 바꿨습니다.</p>
 <dl class="case-facts"><div><dt>형태</dt><dd>졸업 팀 프로젝트</dd></div><div><dt>제가 참여한 범위</dt><dd>마네킹 AI·협동 플레이 검토, 피드백에 따른 조작 개선 논의</dd></div><div><dt>기술</dt><dd>Unreal Engine · C++ · 멀티플레이</dd></div></dl>
 </section>
 <section class="detail-block" id="gameplay">
@@ -46,36 +46,41 @@
 </div>
 </section>
 <section class="detail-block" id="decision">
-<h2>문제 정의와 원인</h2><p class="section-subtitle">개체를 고른 뒤 행동마다 다른 단축키를 떠올려야 했습니다. 플레이테스트에서는 키를 눌렀을 때 어느 마네킹이 어떤 행동을 할지 알아보기 어려웠습니다.</p>
+<h2>문제 정의와 원인 · 추격 중에 시점을 바꿔야 했습니다</h2><p class="section-subtitle">정찰·추격·따라오기 명령은 현재 시점의 마네킹에게 들어갔습니다. 다른 개체에 지시하려면 시점을 옮겨야 했고, 직접 조작 중에 입력한 명령은 조작을 넘긴 뒤에야 실행됐습니다.</p>
 <div class="case-visual-grid"><figure class="compare-shot dsfd-controls-diagram">
-<ol class="dsfd-control-steps" aria-label="기존 마네킹 명령 조작 순서">
-<li><strong>조작할 개체 고르기</strong><span>숫자키로 시점을 전환</span></li>
-<li><strong>명령 키 떠올리기</strong><span><kbd>V</kbd> <kbd>Z</kbd> <kbd>X</kbd> 등 키마다 연결된 행동을 기억</span></li>
-<li><strong>대상과 행동 확인</strong><span>어느 마네킹에 어떤 명령이 들어갔는지 파악하는 지점에서 막힘</span></li>
+<ol class="dsfd-control-steps" aria-label="기존 직접 조작 상황에서의 명령과 실행 확인">
+<li><strong>지시할 마네킹으로 시점 이동</strong><span>번호를 확인하고 <kbd>0–9</kbd>로 해당 시점에 들어감</span></li>
+<li><strong>명령 단축키 입력</strong><span><kbd>Z</kbd> 정찰 · <kbd>X</kbd> 범위 추격 · <kbd>C</kbd> 따라오기</span></li>
+<li><strong>직접 조작 중이면 AI에 인계</strong><span><kbd>V</kbd>로 직접 조작하던 개체는 다른 번호로 전환해야 AI가 저장된 명령을 수행</span></li>
+<li><strong>실제 행동 확인</strong><span>명령이 입력된 것과 마네킹이 움직이기 시작한 것을 각각 확인</span></li>
 </ol>
-<figcaption>기존 조작을 순서대로 옮긴 설명 도식</figcaption>
+<figcaption>기존 조작 도식 · 시점만 공유하는 마네킹의 명령은 즉시 적용됐습니다.</figcaption>
 </figure>
-<ul class="case-visual-notes">
-<li><strong>플레이테스트에서 막힌 곳</strong><span>키를 눌러도 명령을 받을 개체와 그 개체가 할 행동을 바로 연결하기 어려웠습니다.</span></li>
-<li><strong>헷갈린 이유</strong><span>시점 전환과 명령 입력이 별개였고, 여러 키가 어떤 행동을 뜻하는지 함께 기억해야 했습니다.</span></li>
-</ul></div>
-
-<p class="case-context">생존자가 모퉁이를 돌면 다른 마네킹에게 추격을 맡길 수 있습니다. 그때 조준한 마네킹 번호와 내릴 수 있는 행동이 바로 보이도록, 팀과 두 정보를 한 화면에 넣기로 했습니다.</p>
+<figure class="compare-shot dsfd-pursuit-example">
+<figcaption><strong>추격 상황 예시 · 생존자가 모퉁이를 돌았을 때</strong></figcaption>
+<div class="pursuit-map" role="img" aria-label="2번이 생존자를 뒤쫓고 있습니다. 생존자가 모퉁이를 돌아가면 옆 통로의 4번에 추격을 맡기고 싶습니다.">
+  <span class="pursuit-escape" aria-hidden="true"><b>생존자</b><small>↑ 모퉁이 너머</small></span>
+  <span class="pursuit-current" aria-hidden="true"><b>2번</b><small>직접 추격 중</small></span>
+  <span class="pursuit-bend" aria-hidden="true">→<small>모퉁이</small></span>
+  <span class="pursuit-next" aria-hidden="true"><b>4번</b><small>옆 통로에서 대기</small></span>
+</div>
+<p class="pursuit-caption">옆 통로의 4번에 지시하려면 추격하던 2번 화면을 떠나야 했습니다. 2번에 범위 추격을 남겨 두면 AI가 이어받았고, 명령이 없으면 2번은 그 자리에 멈췄습니다.</p>
+</figure></div>
 </section>
 <section class="detail-block" id="process">
-<h2>선택한 해결책 · 조준 대상과 명령을 한 화면에</h2><p class="section-subtitle">마네킹을 조준하고 <kbd>우클릭</kbd>하면 휠이 열립니다. 중앙에는 대상 번호가, 둘레에는 내릴 수 있는 명령이 표시됩니다.</p>
-<p class="case-reason"><strong>왜 이 방법을 골랐나</strong> 추격 중 플레이어가 신경 써야 할 것은 어느 개체를 움직이면 생존자의 길을 막을 수 있느냐였습니다. 대상 번호는 중앙에, 그 개체에게 내릴 수 있는 명령은 둘레에 둬 조준한 뒤 바로 행동을 고르게 했습니다.</p>
+<h2>선택한 해결책 · 조준 대상과 명령을 한 화면에</h2><p class="section-subtitle">마네킹을 조준하고 <kbd>우클릭</kbd>하면 휠이 열립니다. 중앙에서 대상 번호와 현재 행동을 확인하고, 둘레에서 내릴 명령을 고릅니다.</p>
+<p class="case-reason"><strong>왜 이 방법을 골랐나</strong> 추격 중 플레이어가 신경 써야 할 것은 어느 개체를 움직이면 생존자의 길을 막을 수 있느냐였습니다. 다른 마네킹의 시점으로 넘어가지 않고도 대상의 현재 행동을 읽고 지시할 수 있도록 조준을 명령 휠에 연결했습니다.</p>
 <figure class="design-blueprint" id="blueprint">
   <figcaption><span>명령 화면 설계도</span><strong>대상을 확인하고, 그 개체의 행동을 고릅니다</strong></figcaption>
   <div class="blueprint-wheel-view">
     <div class="blueprint-node blueprint-origin"><strong>대상 조준</strong><span>지시할 마네킹에 조준하고 <kbd>우클릭</kbd>으로 열기</span></div>
-    <div class="blueprint-wheel-wireframe"><span>둘레 · 가능한 행동</span><div class="blueprint-wheel" aria-label="대상 4번의 명령 휠 도식"><strong>4번</strong></div><span>중앙 · 선택된 개체</span></div>
+    <div class="blueprint-wheel-wireframe"><span>둘레 · 가능한 행동</span><div class="blueprint-wheel" aria-label="대상 4번의 명령 휠 도식"><strong>4번</strong></div><span>중앙 · 대상과 현재 행동</span></div>
     <ul class="blueprint-wheel-result" aria-label="입력에 따른 처리">
       <li class="blueprint-node"><strong>명령 실행</strong><span>‘따라오기’에 <kbd>좌클릭</kbd>하면 4번에 지시 전달</span></li>
       <li class="blueprint-node"><strong>취소</strong><span><kbd>우클릭</kbd> 또는 <kbd>Esc</kbd>로 닫기. 명령은 보내지 않음.</span></li>
     </ul>
   </div>
-  <p class="blueprint-note">플레이테스트에서 헷갈린 두 정보인 대상과 행동을 한 화면에 놓았습니다. 예시는 아래 실제 화면에서 4번을 조준한 장면입니다. <a href="#validation">지시 전달과 취소 검증 ↗</a></p>
+  <p class="blueprint-note">앞의 예시라면 2번을 조작하던 중에도 옆 통로의 4번을 조준해 명령할 수 있습니다. 아래 화면은 휠에서 4번의 명령을 고르는 실제 장면입니다. <a href="#validation">지시 전달과 취소 검증 ↗</a></p>
 </figure>
 <div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/dsfd-mannequin-wheel-play.jpg" target="_blank" rel="noopener"><img src="../assets/dsfd-mannequin-wheel-play.jpg" width="1280" height="716" alt="실제 마네킹 시점에서 4번 마네킹의 명령 휠을 열고 따라오기를 가리킨 화면" loading="lazy"></a><figcaption>마네킹 튜토리얼 00:50 · 4번 마네킹의 명령 휠에서 따라오기를 가리킨 화면입니다.</figcaption></figure>
 <ul class="case-visual-notes">
@@ -87,16 +92,16 @@
 </section>
 
 <section class="detail-block" id="comparison">
-<h2>결과 · 선택한 대상과 가능한 행동이 함께 보입니다</h2><p class="section-subtitle">대상 번호와 행동을 따로 떠올리던 조작에서, 한 화면을 보고 이어서 선택하는 조작으로 바뀌었습니다.</p>
+<h2>결과 · 선택한 대상과 가능한 행동이 함께 보입니다</h2><p class="section-subtitle">지시할 개체로 시점을 옮기던 방식에서, 조준한 개체의 상태를 보고 바로 명령을 고르는 방식으로 바뀌었습니다.</p>
 <p class="case-reason"><strong>실행에서 확인한 변화</strong> 실행 화면에서 8종 명령을 표시하고, 조준 대상에 대한 선택·취소를 확인했습니다.</p>
-<div class="case-difference"><article class="old"><div class="diff-label">개선 전</div><h3>단축키 중심</h3><p>기존 V/Z/X/C/Q/B 등의 단축키로 역할과 명령을 구분해야 했습니다.</p><figure class="compare-shot compare-controls"><div class="key-layout"><kbd>V</kbd><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>Q</kbd><kbd>B</kbd></div><figcaption>기존 조작 구성 도식</figcaption></figure></article><span class="diff-arrow">→</span><article class="new"><div class="diff-label">개선 후</div><h3>명령 휠 중심</h3><p>조준한 마네킹의 명령을 원형 UI에서 확인하고 선택합니다. 휠에서 대상과 명령을 함께 확인할 수 있습니다.</p><figure class="compare-shot"><a href="../assets/dsfd-command-wheel.png" target="_blank" rel="noopener"><img src="../assets/dsfd-command-wheel.png" width="1280" height="720" alt="변경 후 실제 명령 휠 UI 캡처" loading="lazy"></a><figcaption>변경 후 실제 명령 휠 UI 캡처</figcaption></figure></article></div><table class="decision-table"><thead><tr><th>구분</th><th>이전 조작</th><th>개편 조작</th></tr></thead><tbody><tr><td>정보 전달</td><td>키와 명령의 매핑을 기억</td><td>상태·명령의 시각적 선택</td></tr><tr><td>대상 이해</td><td>개체 전환과 명령 기억 필요</td><td>선택 대상·명령을 한 UI로 표시</td></tr></tbody></table>
+<div class="case-difference"><article class="old"><div class="diff-label">개선 전</div><h3>시점 전환과 단축키</h3><p>다른 개체를 지시하려면 번호로 시점을 바꿨습니다. 직접 조작 중 내린 명령은 해제 후 AI가 이어받았습니다.</p><figure class="compare-shot compare-controls"><div class="key-layout"><kbd>V</kbd><kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>Q</kbd><kbd>B</kbd></div><figcaption>기존 조작 구성 도식</figcaption></figure></article><span class="diff-arrow">→</span><article class="new"><div class="diff-label">개선 후</div><h3>명령 휠 중심</h3><p>조준한 마네킹의 명령을 원형 UI에서 확인하고 선택합니다. 휠에서 대상과 명령을 함께 확인할 수 있습니다.</p><figure class="compare-shot"><a href="../assets/dsfd-command-wheel.png" target="_blank" rel="noopener"><img src="../assets/dsfd-command-wheel.png" width="1280" height="720" alt="변경 후 실제 명령 휠 UI 캡처" loading="lazy"></a><figcaption>변경 후 실제 명령 휠 UI 캡처</figcaption></figure></article></div><table class="decision-table"><thead><tr><th>구분</th><th>이전 조작</th><th>개편 조작</th></tr></thead><tbody><tr><td>정보 전달</td><td>키와 명령의 매핑을 기억</td><td>상태·명령의 시각적 선택</td></tr><tr><td>대상 이해</td><td>지시할 개체로 시점을 옮겨야 함</td><td>조준한 개체의 번호·현재 행동·명령을 같은 화면에 표시</td></tr></tbody></table>
 <div class="result-proof" id="validation"><h3>확인 조건과 근거</h3><table class="decision-table test-checklist"><thead><tr><th scope="col">검사</th><th scope="col">어떻게 재현했나</th><th scope="col">본 결과</th></tr></thead><tbody><tr><th scope="row">대상 조준</th><td>마네킹을 향해 우클릭</td><td>해당 대상의 가능한 행동 표시</td></tr><tr><th scope="row">실행</th><td>휠에서 명령 하나를 좌클릭</td><td>조준한 개체로 명령 전달</td></tr><tr><th scope="row">취소</th><td>휠을 연 상태에서 우클릭 또는 Esc</td><td>선택 단계에서 빠져나옴</td></tr></tbody></table>
 <p class="chart-note">근거: 졸업 프로젝트 명령 휠 캡처와 테스트 기록.</p>
 </div>
 </section>
 <section class="detail-block case-conclusion" id="conclusion">
-<h2>결론 · 대상과 명령을 분명히 보여 플레이 흐름을 파악하기 쉽게 했습니다</h2>
-<p>대상을 짚고 가능한 행동을 확인한 뒤 명령을 내리는 흐름이 한 화면에서 이어집니다. 즉시 확인할 정보가 분명해졌고, 선택·취소 동작도 실행에서 확인했습니다.</p>
+<h2>결론 · 추격 중에도 다른 마네킹에 지시할 수 있습니다</h2>
+<p>현재 개체를 조작하는 도중에도 다른 마네킹에게 지시할 수 있습니다. 대상과 현재 행동을 먼저 확인할 수 있게 했고, 실행 화면에서 조준한 개체로의 명령 전달과 취소를 확인했습니다.</p>
 <figure class="conclusion-diagram"><figcaption>명령을 내리기 전에 휠에서 확인할 두 가지</figcaption>
 <dl><div><dt>휠 가운데</dt><dd>어느 마네킹이 명령을 받는지 대상 번호를 확인합니다.</dd></div><div><dt>휠 둘레</dt><dd>이 대상에게 가능한 행동을 보고 다음 명령을 고릅니다.</dd></div></dl></figure>
 <p class="conclusion-next"><strong>다음 검증</strong> 처음 플레이하는 사람이 추격 중 원하는 개체에 첫 명령을 내리는 데 걸리는 시간과, 정확한 대상에게 보냈는지를 함께 볼 계획입니다.</p>
