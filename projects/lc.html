@@ -3,7 +3,7 @@
 <a href="#summary">핵심 의도</a>
 <a href="#gameplay">게임의 흐름</a>
 <a href="#decision">문제와 원인</a>
-<a href="#process">선택한 해결책</a>
+<a href="#process">설계도와 구현</a>
 <a href="#reserved-reward">예약 카드 보상</a>
 <a href="#comparison">결과와 검증</a>
 <a href="#conclusion">결론</a></nav></details>
@@ -41,17 +41,26 @@
 <section class="detail-block" id="process">
 <h2>선택한 해결책 · 큐 순서로 실제 효과 강화</h2><p class="section-subtitle">카드 큐의 같은 단계 값을 전투 계산과 화면 연출이 사용하도록 맞췄습니다.</p>
 <p class="case-reason"><strong>왜 이 방법을 골랐나</strong> 카드 유형을 연계의 진입 조건으로 두면 순서보다 시작 카드의 유무가 중요해집니다. 유형의 차이는 준비·공격 효과로, 연계의 보상은 성공한 카드의 순서로 나눴습니다.</p>
+<figure class="design-blueprint" id="blueprint">
+  <figcaption><span>연계 규칙 설계도</span><strong>같은 연계 규칙으로 미리 보고 실행합니다</strong></figcaption>
+  <ol class="blueprint-queue" aria-label="앞의 세 장을 성공시킨 5장 카드 큐 예시">
+    <li><b>1</b><span>성공</span></li><li><b>2</b><span>성공</span></li><li><b>3</b><span>성공</span></li>
+    <li class="setup"><b>4</b><span>별의 축복</span></li><li class="attack"><b>5</b><span>관통 사격</span></li>
+  </ol>
+  <div class="blueprint-node blueprint-origin"><strong>카드를 성공적으로 쓸 때마다 연계 단계 증가</strong><span>시작 카드는 준비 효과를 주며, 중간에 써도 연계가 계속됩니다.</span></div>
+  <ul class="blueprint-branches" aria-label="같은 규칙을 적용하는 두 곳">
+    <li class="blueprint-node"><strong>배치할 때</strong><span>다음 카드가 받을 강화와 지원 효과를 미리 봄</span></li>
+    <li class="blueprint-node"><strong>실행할 때</strong><span>앞의 연계를 이어 별의 축복은 4연계, 관통 사격은 5연계로 발동</span></li>
+  </ul>
+  <p class="blueprint-note">카드를 놓기 전에 보상을 보여 줘 순서를 바꿔 볼 이유를 만들었습니다. 미리보기와 실제 전투에는 같은 연계 계산을 썼습니다. <a href="#work-log">같은 큐를 다시 실행한 기록 ↗</a></p>
+</figure>
 <div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/lc-queue-after.png" target="_blank" rel="noopener"><img src="../assets/lc-queue-after.png" width="1920" height="1080" alt="같은 카드 큐의 연계 보상과 효과 변화가 표시된 개선 화면" loading="lazy"><span class="case-image-mark" style="--x:57%;--y:67%;--w:26%;--h:14%" aria-hidden="true"></span></a><figcaption>구현 후 실제 미리보기 · 같은 카드 순서에 강화 값 표시</figcaption></figure>
 <ul class="case-visual-notes">
 <li><strong>연계 단계 예시</strong><span>앞의 세 장을 성공시키고 별의 축복을 네 번째로 두면 4연계가 됩니다. 다음 관통 사격은 5연계로 실행됩니다.</span></li>
 <li><strong>화면과 실행 확인</strong><span>같은 큐의 마지막 공격으로 비교했습니다. 단계 강화가 미리보기에 표시되고 실제 피해는 14에서 28이 됐습니다.</span></li>
 </ul></div>
 
-<ol class="story-steps">
-<li><strong>연계 단계</strong><span>큐의 위치로 연계 단계를 정하고 전투 계산과 화면에 연결합니다.</span></li>
-<li><strong>예측과 실행</strong><span>예측 효과와 실제 피해를 비교하고 시작·일반 역할, 화면 표기를 맞춥니다.</span></li>
-<li><strong>연출과 복귀</strong><span>준비→방출→피격→복귀 순서를 구성합니다. 단계마다 충격을 키우되 적 처치 여부와 관계없이 복귀 시간은 일정하게 맞춥니다.</span></li>
-</ol>
+<p class="case-context">전투 연출은 준비, 방출, 피격, 복귀 순서로 만들었습니다. 연계 단계에 따라 타격을 강조하고, 적을 처치해도 복귀 시간은 일정하게 맞췄습니다.</p>
 </section>
 <details class="case-aside" id="reserved-reward"><summary>예약한 카드가 전투 종료로 실행되지 않으면</summary><p>종료 시점까지 실행하지 못한 예약 카드의 비용을 모아 다음 전투의 시작 행동력에 한 번 더합니다. 예약을 취소한 카드나 손패에만 있던 카드는 제외합니다.</p></details>
 <section class="detail-block" id="comparison">

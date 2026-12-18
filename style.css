@@ -1260,3 +1260,61 @@
   .work-check-preview { grid-template-columns: 1fr; }
 }
 #routine, #impact { scroll-margin-top: 85px; }
+/* Design blueprints show information, choices, and the state each choice changes. */
+.design-blueprint {
+  --blueprint-line: #b8cce2;
+  --blueprint-link: #335f8c;
+  margin: 1rem 0;
+  padding: clamp(.7rem,2vw,1.15rem);
+  border: 1px solid var(--blueprint-line);
+  border-radius: .65rem;
+  background-color: #edf4fc;
+  background-image: linear-gradient(#d5e3f36b 1px, transparent 1px), linear-gradient(90deg,#d5e3f36b 1px, transparent 1px);
+  background-size: 18px 18px;
+  color: #243f60;
+  word-break: keep-all;
+  scroll-margin-top: 85px;
+}
+.design-blueprint figcaption { display: grid; gap: .1rem; margin-bottom: .65rem; }
+.design-blueprint figcaption span { font-size: .73rem; color: #345d86; font-weight: 750; }
+.design-blueprint figcaption strong { font-size: 1.04rem; line-height: 1.45; }
+.blueprint-node { display: grid; gap: .12rem; padding: .42rem .6rem; background: #f9fcff; border: 1px solid var(--blueprint-line); border-radius: .4rem; }
+.blueprint-node strong { font-size: .83rem; line-height: 1.45; }
+.blueprint-node span { font-size: .76rem; line-height: 1.5; color: #405873; }
+.blueprint-origin { border-color: #98b5d4; background: #e1edfa; }
+.detail-block .blueprint-branches { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; padding: .65rem 0 0; margin: 0; list-style: none; }
+.blueprint-branches > li { position: relative; }
+.blueprint-branches > li::before { content: ""; position: absolute; width: 1px; height: .65rem; inset: -.65rem auto auto 50%; background: #688bb0; }
+.design-blueprint .blueprint-loop, .design-blueprint .blueprint-note { margin: .56rem 0 0; color: #304e71; font-size: .81rem; line-height: 1.6; }
+.blueprint-loop b { margin-right: .18rem; }
+.blueprint-note { padding-top: .48rem; border-top: 1px solid var(--blueprint-line); }
+.blueprint-note a { color: var(--blueprint-link); font-weight: 750; text-decoration: underline; text-underline-offset: .19em; }
+.detail-block .blueprint-queue { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .32rem; list-style: none; padding: 0; margin: 0 0 .45rem; }
+.blueprint-queue li { display: grid; justify-items: center; gap: .03rem; padding: .25rem .08rem; background: #f9fcff; border: 1px solid var(--blueprint-line); border-radius: .35rem; text-align: center; line-height: 1.35; }
+.blueprint-queue b { font-size: .88rem; }
+.blueprint-queue span { color: #415e7e; font-size: .71rem; }
+.blueprint-queue .setup { border-color: #8eadd0; background: #e1edfa; }
+.blueprint-queue .attack { border-color: #bba273; background: #fff7e7; }
+.blueprint-wheel-view { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1.1fr); align-items: center; gap: .65rem; }
+.blueprint-wheel-view > * { position: relative; }
+.blueprint-wheel-view > :not(:last-child)::after {
+  content: "";
+  position: absolute;
+  width: .3rem;
+  height: .3rem;
+  right: -.49rem;
+  top: calc(50% - .15rem);
+  border-right: 1px solid #688bb0;
+  border-top: 1px solid #688bb0;
+  transform: rotate(45deg);
+}
+.blueprint-wheel { display: grid; place-content: center; justify-items: center; gap: .2rem; aspect-ratio: 1; min-width: 8rem; border: 2px solid #718fb3; border-radius: 50%; background: #e0ecfa; text-align: center; }
+.blueprint-wheel strong { padding: .1rem .7rem; border: 1px solid #c5d7eb; border-radius: 1rem; background: #f8fbff; font-size: .9rem; }
+.blueprint-wheel span { font-size: .67rem; color: #355a82; }
+.detail-block .blueprint-wheel-result { display: grid; gap: .28rem; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 560px) {
+  .blueprint-wheel-view { grid-template-columns: 1fr minmax(6.8rem,auto); }
+  .blueprint-wheel { min-width: 6.8rem; }
+  .blueprint-wheel-view > .blueprint-wheel::after { top: auto; bottom: -.42rem; right: calc(50% - .15rem); transform: rotate(135deg); }
+  .detail-block .blueprint-wheel-result { grid-column: 1/-1; grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

@@ -3,7 +3,7 @@
 <a href="#summary">핵심 의도</a>
 <a href="#gameplay">게임의 흐름</a>
 <a href="#decision">문제와 원인</a>
-<a href="#process">선택한 해결책</a>
+<a href="#process">설계도와 구현</a>
 
 <a href="#comparison">결과와 검증</a>
 <a href="#conclusion">결론</a><a href="#performance">별도 성능 검증</a></nav></details>
@@ -36,22 +36,28 @@
 <li><strong>선택이 줄어든 이유</strong><span>다음 공격자가 순서에 묶여 있으면, 적에게 쌓인 색을 보고 누구를 쓸지 고민할 이유가 줄어듭니다.</span></li>
 </ul></div>
 
-<p class="case-context">캐릭터를 두 줄로 옮긴 첫 시안에서는 서로 겹쳐 선택지가 가려졌습니다. 마름모 시안을 비교하며 겹침을 줄이고, 행동 가능한 캐릭터의 준비 표시가 동시에 보이게 했습니다.</p>
+<p class="case-context">캐릭터를 두 줄로 옮긴 첫 시안에서는 서로 겹쳐 선택지가 가려졌습니다. 다섯 번째 시안의 마름모 배치를 택해 겹침을 줄이고, 행동 가능한 캐릭터의 준비 표시가 동시에 보이게 했습니다.</p>
 </section>
 <section class="detail-block" id="process">
 <h2>선택한 해결책 · 첫 턴부터 직접 캐릭터 선택</h2><p class="section-subtitle">첫 턴부터 행동할 캐릭터를 고르고, 행동력이 남아 있으면 전투 중에 다음 공격자도 다시 고릅니다.</p>
 <p class="case-reason"><strong>왜 이 방법을 골랐나</strong> 어떤 캐릭터를 먼저 쓰느냐에 따라 쌓는 색과 다음에 만들 수 있는 반응이 달라집니다. 다음 공격 순서를 선택하게 해야 적의 상태를 읽는 일이 실제 전투 판단으로 이어집니다.</p>
+<figure class="design-blueprint" id="blueprint">
+  <figcaption><span>전투 상태 설계도</span><strong>같은 적을 보고도 다음 공격이 달라지는 구조</strong></figcaption>
+  <div class="blueprint-node blueprint-origin"><strong>첫 턴부터 공격자 선택</strong><span>준비된 캐릭터와 적에게 쌓인 색을 확인. 이 예시에서는 적에게 노랑이 쌓여 있습니다.</span></div>
+  <ul class="blueprint-branches" aria-label="적에게 노랑이 쌓였을 때의 선택">
+    <li class="blueprint-node"><strong>노랑 공격을 이어 간다</strong><span>한 색을 더 쌓아 단색 반응을 노림</span></li>
+    <li class="blueprint-node"><strong>파랑 공격으로 바꾼다</strong><span>두 색을 섞어 녹색 반응을 노림</span></li>
+  </ul>
+  <p class="blueprint-loop"><b aria-hidden="true">↻</b> 행동력이 남으면 바뀐 적 상태를 보고 다음 공격자를 다시 고릅니다.</p>
+  <p class="blueprint-note">두 줄 배치에서는 캐릭터가 서로 겹쳤습니다. 마름모로 배치하고 준비 표시를 동시에 띄워, 지금 누구를 고를 수 있는지 보이게 했습니다. <a href="#comparison">첫 턴 선택과 전후 비교 ↗</a></p>
+</figure>
 <div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/dw-after.png" target="_blank" rel="noopener"><img src="../assets/dw-after.png" width="1280" height="720" alt="마름모로 배치된 전투 캐릭터와 선택 화면" loading="lazy"></a><figcaption>마름모 배치 시안 · 실제 전투 캡처</figcaption></figure>
 <ul class="case-visual-notes">
 <li><strong>첫 행동 예시</strong><span>첫 턴에 두 캐릭터가 준비됐다면 어느 쪽부터 행동할지 직접 고릅니다. 마름모 배치는 두 개의 준비 표시를 한 번에 읽도록 돕습니다.</span></li>
 <li><strong>전투 중 선택 예시</strong><span>노랑이 쌓인 적에게 파랑으로 혼합 반응을 만들거나, 다른 적에 먼저 색을 쌓을 수 있습니다. 남은 행동력과 적의 상태에 따라 다음 공격자를 고릅니다.</span></li>
 </ul></div>
 
-<ol class="story-steps">
-<li><strong>배치</strong><span>2열 시안에서 캐릭터가 겹쳐 간격과 순서를 다시 조정했습니다. 다섯 번째 시안의 마름모와 동시 준비 표시를 채택했습니다.</span></li>
-<li><strong>행동할 캐릭터 재선택</strong><span>첫 행동을 마친 뒤에도 행동력이 남으면 다음 공격자를 다시 선택합니다.</span></li>
-<li><strong>선택지와 조합</strong><span>남은 행동력과 적에게 쌓인 색을 보고, 곧바로 공격할지 다른 캐릭터로 색 반응을 만들지 고릅니다.</span></li>
-</ol>
+
 </section>
 <section class="detail-block" id="comparison">
 <h2>결과 · 직접 고른 행동이 색 조합과 공격 전략을 바꿉니다</h2><p class="section-subtitle">같은 적을 상대로도 색 하나를 계속 쌓거나, 다른 색을 더해 혼합 반응을 노릴 수 있게 했습니다.</p>
