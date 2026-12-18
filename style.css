@@ -1360,3 +1360,5 @@
 }
 
 .design-blueprint .blueprint-lead { margin:.15rem 0 .55rem; max-width:68ch; color:#304e71; font-size:.83rem; line-height:1.6; }
+
+.cover-actions { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; }
