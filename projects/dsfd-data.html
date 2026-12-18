@@ -1,0 +1,58 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#203449"><title>동료 AI가 등을 맡아 주는지 어떻게 확인했나 | Kyuah Lee Portfolio</title><link rel="icon" href="../assets/kyuah-mark.svg"><link rel="stylesheet" href="../style.css"><script defer src="../contents.js"></script></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><a class="mark" href="../index.html"><img class="brand-icon" src="../assets/kyuah-mark.svg" alt=""> KYUAH LEE <small>PORTFOLIO</small></a><nav aria-label="바로가기"><a href="../index.html#about">자기소개</a><a href="../index.html#selected">대표 사례</a><a href="../index.html#ai-workflow">AI 활용</a></nav><a class="nav-button" href="../index.html#selected">핵심 작업 ↗</a></header>
+
+<details class="page-toc" id="page-contents" open><summary aria-controls="contents-links"><span aria-hidden="true">☰</span> 목차</summary><nav id="contents-links" aria-label="이 페이지 목차"><a class="toc-home" href="../index.html#design">포트폴리오 게임 설계 ↗</a><a href="#top">표지</a><a href="#question">비교 기준</a><a href="#measurement">한 판의 데이터</a><a href="#decision">결과와 판단</a><a href="#conclusion">한계와 다음 확인</a></nav></details>
+<div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="dsfd.html">백화점 화재 사건</a></div><div class="eyebrow">백화점 화재 사건 · 파트너 AI 검증 · Claude Code</div>
+<h1>동료 AI가 등을 맡아 주는지 어떻게 확인했나</h1><p class="subtitle">같은 길을 두 방식으로 돌려, 어떤 상황에서 반응형 파트너가 도움이 되는지 확인했습니다.</p>
+<dl class="hero-summary" aria-label="세 줄 요약">
+<div><dt>기준</dt><dd>등 뒤를 얼마나 덮는지와 실제로 탈출하는지를 따로 봤습니다.</dd></div>
+<div><dt>비교</dt><dd>같은 판 번호의 경로끼리 짝지었습니다. 시야 설정 하나마다 960판을 돌렸습니다.</dd></div>
+<div><dt>판단</dt><dd>짧은 경로에서 보완율이 올라 시야를 20m로 넓혔고, 긴 경로의 생존율은 추가 확인 대상으로 남겼습니다.</dd></div>
+</dl></div></div>
+<main class="wrap detail-body narrative-body" id="main">
+<section class="detail-block" id="question">
+<h2>따라오기와 등을 지켜 주는 행동을 비교했습니다</h2><p class="section-subtitle">파트너가 가까이 따라오는 것만으로는 뒤쪽 위협을 맡아 주는지 알기 어렵습니다. 같은 거리로 따라오는 기준 모드를 만들고, 반응형에서 추가한 판단의 효과를 비교했습니다.</p>
+<figure class="design-blueprint">
+<figcaption><span>비교 실험 설계도</span><strong>판 번호를 고정하고 파트너 판단만 바꿉니다</strong></figcaption>
+<div class="blueprint-node blueprint-origin"><strong>같은 판 번호 → 같은 출발 지점·경로·출구</strong><span>두 모드의 이동 속도와 시야 조건을 맞추고, 상대는 같은 마네킹 추격 AI를 씁니다.</span></div>
+<ul class="blueprint-branches" aria-label="두 파트너 동작"><li class="blueprint-node"><strong>단순 동행</strong><span>정해진 거리를 유지하고 따라감</span></li><li class="blueprint-node"><strong>반응형</strong><span>플레이어 뒤쪽을 맡고 가까운 마네킹 쪽으로 시선을 돌림</span></li></ul>
+<p class="blueprint-note">짧은 길과 긴 길, 발소리에 뒤돌아보는 봇과 뒤를 안 보는 봇을 각각 비교했습니다. 경로 2 × 봇 2 × 파트너 방식 2 × 120판으로, 시야 설정 하나당 960판입니다.</p>
+</figure>
+<p>저는 비교할 행동과 지표, 시간 초과 판의 처리 기준을 정했습니다. Claude Code로 파트너 모드를 전환하는 도구, 판별 CSV 기록, 반복 실행·집계 스크립트를 작업했습니다.</p>
+</section>
+
+<section class="detail-block" id="measurement">
+<h2>한 판을 한 줄로 남겨 같은 기준으로 다시 계산했습니다</h2><p class="section-subtitle">판 번호와 봇·경로·조건을 함께 기록해 어떤 상황에서 수치가 달라졌는지 원본에서 확인했습니다.</p>
+<ol class="blueprint-sequence" aria-label="원본 데이터에서 설계 판단까지">
+<li class="blueprint-node"><strong>기록</strong><span>판 번호, 결과, 걸린 시간, 포획·이탈 횟수, 위협·보완 시간</span></li>
+<li class="blueprint-node"><strong>집계</strong><span>같은 경로끼리 짝을 맞추고 모드별 결과를 재계산</span></li>
+<li class="blueprint-node"><strong>판정</strong><span>사각 보완은 동작 확인, 탈출·포획은 결과 확인에 사용</span></li>
+</ol>
+<table class="decision-table test-checklist"><thead><tr><th scope="col">지표</th><th scope="col">어떻게 계산했나</th><th scope="col">어떤 판단에 썼나</th></tr></thead><tbody>
+<tr><th scope="row">사각지대 보완율</th><td>등 뒤에 위협이 있던 시간 중 파트너가 덮은 비율</td><td>대신 지켜 주는 동작이 의도대로 나왔는지 확인</td></tr>
+<tr><th scope="row">생존율과 포획</th><td>탈출은 1, 게임 오버·시간 초과는 0. 포획 횟수는 별도 기록</td><td>보완 동작의 변화가 실제 판의 결과에도 이어지는지 확인</td></tr>
+<tr><th scope="row">뒤를 확인한 횟수</th><td>뒤에서 발소리가 난 순간과 실제로 뒤돌아본 횟수를 구분</td><td>위협이 생긴 횟수와 봇의 반응을 따로 해석</td></tr>
+</tbody></table>
+<p class="case-reason"><strong>집계를 다시 한 이유</strong> 시간 초과를 분모에서 뺀 첫 표는 최종 기준과 달랐습니다. 긴 경로의 단순 동행 120판 중 탈출은 118판이었습니다. 시간 초과 1판까지 넣으니 118/119(99.2%)에서 118/120(98.3%)로 바로잡혔습니다.</p>
+</section>
+
+<section class="detail-block" id="decision">
+<h2>시야 20m를 채택한 근거와 남겨 둔 경고</h2><p class="section-subtitle">초기 비교 뒤 실제 적용할 추격 AI로 상대를 바꿔 다시 쟀습니다. 같은 조건으로 파트너 시야를 15m와 20m에서 각각 960판씩 검사했습니다.</p>
+<div class="ai-outcomes detailed-impact">
+<article><h3>짧은 길 · 발소리에 돌아보는 봇</h3>
+<figure class="impact-plot"><figcaption><strong>반응형 사각지대 보완율</strong><span>+8.8%p</span></figcaption><dl aria-label="15미터 대 20미터의 보완율"><div><dt>15m</dt><dd><span class="impact-track" aria-hidden="true"><i style="--bar:44.5%"></i></span><b>44.5%</b></dd></div><div><dt>20m</dt><dd><span class="impact-track" aria-hidden="true"><i style="--bar:53.3%"></i></span><b>53.3%</b></dd></div></dl><p>같은 반응형 파트너. 두 설정에서 각각 120판.</p></figure>
+<p>뒤를 안 보는 봇도 짧은 길에서 47.8% → 53.5%로 늘었습니다.</p></article>
+<article><h3>긴 길 · 뒤를 안 보는 봇</h3>
+<figure class="impact-plot"><figcaption><strong>반응형 생존율</strong><span>−10.0%p</span></figcaption><dl aria-label="15미터 대 20미터의 생존율"><div><dt>15m</dt><dd><span class="impact-track" aria-hidden="true"><i style="--bar:80%"></i></span><b>80.0%</b></dd></div><div><dt>20m</dt><dd><span class="impact-track" aria-hidden="true"><i style="--bar:70%"></i></span><b>70.0%</b></dd></div></dl><p>96/120 → 84/120. 차이의 95% 구간에 0이 포함됐습니다.</p></figure>
+<p>긴 길에서의 성능은 추가 측정이 필요합니다.</p></article>
+</div>
+<p class="case-reason"><strong>채택 기준</strong> 보완율이 좋아지고 생존율·포획·목숨 손실에서 뚜렷한 악화가 확인되지 않으면 반영하기로 정했습니다. 그 기준으로 20m를 채택하고 Unreal DataTable에 반영했습니다. 긴 길의 하락 방향은 재검증 대상으로 남겼습니다.</p>
+<p class="chart-note">2026.12.17~18 파트너 비교·재측정 로그와 판별 CSV를 바탕으로 요약했습니다. 위 그래프의 막대는 모두 0~100% 축을 사용합니다.</p>
+</section>
+
+<section class="detail-block case-conclusion" id="conclusion">
+<h2>같은 데이터에서도 판정과 다음 질문을 나눴습니다</h2>
+<p>시간 초과까지 간 판은 일반 판보다 길어 뒤를 확인할 기회도 많았습니다. 원래 판정을 유지하고, 판당 횟수에 분당 횟수를 함께 보고하는 방법을 후속으로 남겼습니다.</p>
+<details class="case-aside"><summary>사람의 신뢰도는 어떻게 확인할 계획인가</summary><p>같은 참가자가 두 조건을 해 보고, A/B 그룹은 플레이 순서를 반대로 합니다. 어떤 방식인지 숨긴 채 신뢰도 다섯 문항의 평균과 실제로 뒤돌아본 횟수를 주 지표로 정했습니다. 기록 당시 설문은 등록한 초안이었고, 이 페이지의 성과는 봇 시뮬레이션에서 나온 값입니다.</p></details>
+<details class="case-aside"><summary>추격 AI와 난이도에서는 어떤 지표를 썼나</summary><p>추격 실패를 진단할 때는 여러 방향에서 둘러싸인 정도와 가까이 붙어 있던 시간을 70:30으로 묶어 포위 압박 지수를 만들었습니다. 가중치를 정한 긴 경로 480판에서 읽은 진단용 수치이며, 목숨 손실은 참고 값으로 따로 남겼습니다.</p><p>난이도는 15개 조건의 목표 승률과 판 수에 따른 오차를 적고, 확인 측정에서 범위를 벗어난 8개만 조정 대상으로 추렸습니다. 기존 60판과 추가 60판을 합친 기록에는 엔진 버전 차이도 함께 표기했습니다.</p></details>
+</section>
+<p class="case-return"><a href="../index.html#design">게임 설계 보기 ↗</a><a href="dsfd.html#process">멀티플레이 명령 화면 설계 ↗</a></p></main><footer><a class="mark" href="../index.html"><img class="brand-icon" src="../assets/kyuah-mark.svg" alt=""> KYUAH LEE</a><span>의도 · 검증 · 동행</span><small>© 2026 Kyuah Lee</small></footer></body></html>
