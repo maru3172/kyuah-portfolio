@@ -49,25 +49,25 @@
 <h2>시점을 바꿀 때마다 추격 상황을 다시 읽어야 했습니다</h2>
 <p class="section-subtitle">한 마네킹의 화면에서는 생존자의 이동과 다른 마네킹의 위치·행동을 한눈에 읽기 어려웠습니다. 명령을 내리려면 화면을 옮기고, 정찰이나 추격에 쓰는 키도 따로 기억해야 했습니다.</p>
 <figure class="problem-example pursuit-scene">
-<figcaption><span>문제 상황 예시</span><strong>4번이 앞에서 접근하면 생존자의 도주로를 좁힐 수 있습니다</strong></figcaption>
+<figcaption><span>추격 상황 설명 도식</span><strong>생존자의 시선에 2번이 멈추면, 시야 밖의 4번이 접근할 수 있습니다</strong></figcaption>
 <div class="pursuit-route" role="img" aria-label="2번은 뒤에서 추격하고 생존자는 출구를 향해 달립니다. 4번은 생존자보다 앞쪽 길목에 있습니다.">
   <span>2번 · 뒤에서 추격</span><b aria-hidden="true">→</b><span>생존자 · 출구 방향</span><b aria-hidden="true">→</b><strong>4번 · 앞쪽 길목</strong>
 </div>
 <ol class="problem-beats pursuit-views" aria-label="명령 한 번을 내리는 동안 시점을 옮기는 순서">
-  <li><strong>① 2번으로 추격</strong>
-    <div class="pursuit-view view-from-two" aria-hidden="true"><i class="pursuit-player">2</i><i class="pursuit-survivor">생존자</i><i class="pursuit-partner out-of-view">4</i></div>
-    <span>모퉁이로 향하는 생존자가 보임</span>
+  <li><strong>① 생존자가 2번을 봄</strong>
+    <div class="pursuit-view view-from-two" aria-hidden="true"><span class="pursuit-gaze"></span><i class="pursuit-player pursuit-frozen">2 Ⅱ</i><i class="pursuit-survivor">생존자</i><i class="pursuit-partner out-of-view">4</i></div>
+    <span>바라보는 동안 2번은 움직이지 못함</span>
   </li>
   <li><strong>② 4번 화면으로 전환</strong>
     <div class="pursuit-view view-from-four" aria-hidden="true"><i class="pursuit-player out-of-view">2</i><i class="pursuit-survivor out-of-view">생존자</i><i class="pursuit-partner">4</i></div>
-    <span><kbd>X</kbd>로 지시 · 생존자가 보이지 않음</span>
+    <span><kbd>X</kbd>로 추격 지시 · 생존자는 화면 밖</span>
   </li>
   <li><strong>③ 다시 2번으로 전환</strong>
     <div class="pursuit-view view-from-two" aria-hidden="true"><i class="pursuit-player">2</i><i class="pursuit-survivor uncertain">?</i><i class="pursuit-partner out-of-view">4</i></div>
-    <span>생존자가 어디로 갔는지 다시 확인</span>
+    <span>생존자 위치를 다시 찾음 · 4번 행동은 화면 밖</span>
   </li>
 </ol>
-<p>밝은 영역은 보는 방향, 점선은 화면 밖이거나 위치를 놓친 대상입니다. 명령 없이 화면을 바꾸면, 직접 움직이던 <strong>2번은 그 자리에서 멈췄습니다.</strong></p>
+<p>파랑은 마네킹의 시야, 노랑은 생존자의 시선, 점선은 화면에서 놓친 대상입니다. 명령을 남기지 않고 다른 마네킹으로 바꿔도, 이전에 직접 움직이던 2번은 멈췄습니다.</p>
 </figure>
 <details class="case-aside"><summary>2번이 계속 쫓게 하려면</summary><p>2번을 직접 움직이는 동안 <kbd>X</kbd>를 눌러 추격을 걸어 두고, 그다음 4번으로 바꿔야 했습니다. 그러면 2번이 스스로 추격을 이어갔습니다. 마네킹 화면을 보기만 할 때는 명령이 바로 적용됐습니다.</p></details>
 </section>
@@ -88,7 +88,7 @@
 </figure>
 <div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/dsfd-mannequin-wheel-play.jpg" target="_blank" rel="noopener"><img src="../assets/dsfd-mannequin-wheel-play.jpg" width="1280" height="716" alt="실제 마네킹 시점에서 4번 마네킹의 명령 휠을 열고 따라오기를 가리킨 화면" loading="lazy"></a><figcaption>마네킹 튜토리얼 00:50 · 4번 마네킹의 명령 휠에서 따라오기를 가리킨 화면입니다.</figcaption></figure>
 <ul class="case-visual-notes">
-<li><strong>조준할 대상이 없으면</strong><span>현재 시점의 마네킹에게 내릴 수 있는 명령이 휠에 표시됩니다.</span></li>
+<li><strong>명령이 보이는 화면</strong><span>명령 휠과 대상 표시는 마네킹 플레이어에게만 보입니다. 조준 대상이 없으면 현재 시점의 마네킹에 대한 휠이 열립니다.</span></li>
 <li><strong>정지도 선택하는 명령으로</strong><span>새 지시 없이 직접 조작을 끝내면 이전에 하던 행동을 이어갑니다. 제자리에 세우고 싶을 때는 휠에서 ‘정지’를 고릅니다.</span></li>
 </ul></div>
 

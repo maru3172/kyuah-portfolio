@@ -1413,3 +1413,17 @@
   .pursuit-route { font-size:.66rem; gap:.14rem; }
   .pursuit-view { height:3.9rem; }
 }
+
+.pursuit-gaze {
+  position:absolute;
+  inset:0;
+  background:#f5bd58c7;
+  clip-path:polygon(45% 26%,34% 95%,2% 77%);
+}
+.pursuit-view .pursuit-frozen {
+  border-color:#f6d88f;
+  background:#fff3d4;
+  color:#694513;
+  box-shadow:0 0 0 2px #f5bd5880;
+  white-space:nowrap;
+}
