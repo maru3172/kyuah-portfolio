@@ -29,14 +29,10 @@
 
 </section>
 <section class="detail-block" id="decision">
-<h2>문제 정의와 원인</h2><p class="section-subtitle">다섯 장까지 예약하는 게임에서는 제한된 행동력으로 어떤 카드를 먼저 준비하고 어느 카드에 보상을 줄지가 핵심입니다. 연계 숫자만 커지던 시안에서는 같은 카드를 다른 순서에 둘 이유가 약했습니다.</p>
+<h2>공격 카드를 뒤에 놓아도 연계 숫자만 커졌습니다</h2><p class="section-subtitle">다섯 장까지 배치할 수 있지만, 연계 단계 표시가 실제 효과 계산에 연결되지 않았습니다.</p>
 <div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/lc-impact-before.png" target="_blank" rel="noopener"><img src="../assets/lc-impact-before.png" width="1920" height="1080" alt="다섯 번째 관통 사격이 안개 늑대에게 14 피해를 주는 기존 화면" loading="lazy"><span class="case-image-mark" style="--x:63%;--y:24%;--w:12%;--h:14%" aria-hidden="true"></span><span class="case-image-mark" style="--x:69%;--y:68%;--w:13%;--h:12%" aria-hidden="true"></span></a><figcaption>정정 전 실제 실행 · 다섯 번째 관통 사격의 피해 14</figcaption></figure>
-<ul class="case-visual-notes">
-<li><strong>플레이어가 본 것</strong><span>아래 큐에서 관통 사격이 다섯 번째에 있고, 전투 화면에는 피해 14가 뜹니다.</span></li>
-<li><strong>보상이 약한 이유</strong><span>예약 위치는 표시됐지만 연계 단계가 효과 계산으로 이어지지 않아, 뒤에 배치했을 때 얻는 보상이 약했습니다.</span></li>
-</ul></div>
-
-<p class="case-context">단계가 화면과 실제 효과에서 다르게 해석되면 전략을 세울 수 없습니다. 그래서 큐의 단계 하나를 미리보기와 실제 피해 계산에서 함께 쓰도록 했습니다.</p>
+<figure class="problem-example"><figcaption><span>문제 상황 예시</span><strong>관통 사격을 다섯 번째에 놓았을 때</strong></figcaption><ol class="problem-beats"><li><span class="problem-mark" aria-hidden="true"><i class="scene-card">5</i></span><strong>카드 배치</strong><span>마지막 자리에 관통 사격</span></li><li><span class="problem-mark" aria-hidden="true"><i class="scene-order">5</i></span><strong>화면의 연계</strong><span>뒤에 놓아 단계는 상승</span></li><li><span class="problem-mark" aria-hidden="true"><i class="scene-number">14</i></span><strong>실제 피해</strong><span>연계로 늘어난 피해는 없음</span></li></ol><p>강화가 계산에 들어가지 않으니, 공격 카드를 어느 자리에 둘지 고민할 이유가 약했습니다.</p></figure></div>
+<p class="case-context">같은 배치에서 플레이어가 미리 본 강화와 실제 피해가 연결돼야 카드 순서를 계획할 수 있었습니다.</p>
 </section>
 <section class="detail-block" id="process">
 <h2>선택한 해결책 · 큐 순서로 실제 효과 강화</h2><p class="section-subtitle">카드 큐의 같은 단계 값을 전투 계산과 화면 연출이 사용하도록 맞췄습니다.</p>

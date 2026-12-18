@@ -1060,29 +1060,10 @@
 .mini-choice-flow li { position: relative; background: #dde6f1; color: #233d5d; padding: .21rem .33rem; border-radius: .22rem; font-size: .71rem; word-break: keep-all; }
 .mini-choice-flow li + li::before { content: "›"; position: absolute; right: calc(100% + .12rem); color: #3b577a; }
 
-.dsfd-controls-diagram { background: #ebf0f6; }
-.dsfd-controls-diagram .dsfd-control-steps {
-  display: grid;
-  list-style: none;
-  gap: .42rem;
-  padding: .66rem;
-  margin: 0;
-}
-.dsfd-control-steps li {
-  display: grid;
-  gap: .12rem;
-  border: 1px solid #c8d3e1;
-  border-radius: .3rem;
-  background: #f8fafd;
-  padding: .39rem .54rem;
-  margin: 0;
-  font-size: .8rem;
-  line-height: 1.48;
-  color: #3e526a;
-}
-.dsfd-control-steps strong { color: #203752; }
-.dsfd-control-steps li:last-child { border-color: #d8b678; background: #fbf4e4; }
-.dsfd-control-steps kbd { color: #243953; font-size: .74rem; font-weight: 700; }
+
+
+
+
 
 .case-outcomes {
   display: grid;
@@ -1363,8 +1344,6 @@
 
 .cover-actions { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; }
 
-.case-visual-grid .dsfd-pursuit-example { background:#fff; }
-.dsfd-pursuit-example > figcaption { font-size:.83rem; color:#253e5e; }
 .pursuit-map {
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:center;
   grid-template-areas:". escape ." "current bend next"; gap:.5rem .28rem;
@@ -1381,4 +1360,44 @@
 .pursuit-current { grid-area:current; }
 .pursuit-next { grid-area:next; border-style:dashed; }
 .pursuit-bend { grid-area:bend; font-weight:750; }
-.detail-block .pursuit-caption { margin:.38rem .6rem .55rem; font-size:.79rem; line-height:1.55; color:#405873; }
+
+/* Concrete play examples appear before each solution. */
+.problem-example {
+  margin:.75rem 0; padding:.65rem .75rem; min-width:0;
+  border:1px solid #bed0e5; border-radius:.5rem; background:#f6faff;
+}
+.case-visual-grid > .problem-example { margin:0; }
+.problem-example figcaption { display:grid; gap:.08rem; margin:0 0 .5rem; word-break:keep-all; }
+.problem-example figcaption span { color:#355f89; font-size:.72rem; font-weight:750; }
+.problem-example figcaption strong { color:#253b58; font-size:.95rem; line-height:1.42; }
+.detail-block .problem-beats {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.38rem;
+  list-style:none; margin:0; padding:0;
+}
+.problem-beats li {
+  display:grid; align-content:start; gap:.15rem; padding:.34rem .32rem; min-width:0;
+  border:1px solid #c6d8ec; border-radius:.33rem; background:#fff; word-break:keep-all;
+}
+.problem-beats li:last-child { border-color:#ddc18e; background:#fff8eb; }
+.problem-beats strong { color:#253f5f; font-size:.76rem; line-height:1.35; }
+.problem-beats li > span:not(.problem-mark) { color:#425a75; font-size:.72rem; line-height:1.42; }
+.problem-mark { display:grid; place-items:center; height:1.65rem; color:#315b85; }
+.problem-mark > i { font-style:normal; }
+.scene-color { width:1.1rem; height:1.1rem; border:1px solid #647fa1; border-radius:50%; }
+.scene-color.yellow { background:#e8cd71; border-color:#a88a3e; }
+.scene-color.blue { background:#83aee1; }
+.scene-card,.scene-order,.scene-player,.scene-number,.scene-hazard {
+  color:#244a73; font-weight:750; font-size:.8rem; min-width:1.4rem; line-height:1.32; text-align:center;
+}
+.scene-card { background:#dcebf9; border:1px solid #8aa8cf; border-radius:.2rem; padding:.13rem .18rem; }
+.scene-card.kept { border-color:#537dae; }
+.scene-player { border:1px solid #8aa8cf; border-radius:50%; background:#dcebf9; padding:.07rem; }
+.scene-hazard { letter-spacing:.11em; font-size:1.15rem; }
+.scene-portal { width:1rem; height:1.4rem; border:.16rem solid #547cab; border-bottom-width:.1rem; border-radius:50% 50% 0 0; background:#dcebf9; }
+.detail-block .problem-example p { margin:.5rem 0 0; color:#354e6b; font-size:.83rem; line-height:1.55; word-break:keep-all; }
+.pursuit-example-layout { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:.65rem; align-items:center; }
+.pursuit-example-layout .pursuit-map { margin:0; }
+.pursuit-example-layout > div > p:first-child { margin-top:0; }
+@media(max-width:590px) {
+  .pursuit-example-layout { grid-template-columns:1fr; gap:.55rem; }
+}

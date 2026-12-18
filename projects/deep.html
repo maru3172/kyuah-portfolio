@@ -31,8 +31,9 @@
 
 </section>
 <section class="detail-block" id="decision">
-<h2>문제 정의와 원인</h2><p class="section-subtitle">플레이어는 먼저 적을 공격하고 탄막을 버팁니다. 그 상태에서 다음 길을 스스로 열게 하려면, 언제 전투 모드를 내려놓고 장치에 다가갈지 판단할 계기가 필요했습니다.</p><p class="case-reason"><strong>원인</strong> 공격과 방어는 당장의 전투를 해결하지만, 둘만으로는 플레이어가 다음 지역을 여는 행동이 없습니다.</p>
-<p class="case-context">그래서 숫자키로 공격·방어·트리거를 나눴습니다. 장치 앞에서 트리거를 선택해야 길이 열리고, 세 번째 스테이지에서는 같은 행동이 보스 등장 조건이 됩니다.</p>
+<h2>탄막을 피한 틈을 앞으로 나아가는 선택으로 만들고 싶었습니다</h2>
+<p class="section-subtitle">공격하고 버티는 행동에서, 플레이어가 직접 다음 구역을 여는 행동으로 이어지도록 설계했습니다.</p>
+<figure class="problem-example"><figcaption><span>문제 상황 예시</span><strong>탄막이 지나가고 앞에 포탈 장치가 있습니다</strong></figcaption><ol class="problem-beats"><li><span class="problem-mark" aria-hidden="true"><i class="scene-hazard">···</i></span><strong>잠깐 생긴 틈</strong><span>탄막이 지나가 장치까지 갈 수 있음</span></li><li><span class="problem-mark" aria-hidden="true"><i class="scene-portal"></i></span><strong>다음 길의 장치</strong><span>포탈 장치 앞에 도착</span></li><li><span class="problem-mark" aria-hidden="true"><i class="scene-number">?</i></span><strong>남은 문제</strong><span>공격과 방어만으로는 포탈을 열 수 없음</span></li></ol><p>이 장면에서 전투를 이어갈지, 빈틈에 장치를 작동시킬지 선택할 수 있어야 했습니다.</p></figure>
 </section>
 <section class="detail-block" id="process">
 <h2>선택한 해결책 · 트리거로 포탈과 보스 연결</h2><p class="section-subtitle">기능 전환에서 장치 작동, 다음 스테이지 진입까지 순서대로 연결했습니다.</p>

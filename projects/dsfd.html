@@ -46,26 +46,26 @@
 </div>
 </section>
 <section class="detail-block" id="decision">
-<h2>문제 정의와 원인 · 추격 중에 시점을 바꿔야 했습니다</h2><p class="section-subtitle">정찰·추격·따라오기 명령은 현재 시점의 마네킹에게 들어갔습니다. 다른 개체에 지시하려면 시점을 옮겨야 했고, 직접 조작 중에 입력한 명령은 조작을 넘긴 뒤에야 실행됐습니다.</p>
-<div class="case-visual-grid"><figure class="compare-shot dsfd-controls-diagram">
-<ol class="dsfd-control-steps" aria-label="기존 직접 조작 상황에서의 명령과 실행 확인">
-<li><strong>지시할 마네킹으로 시점 이동</strong><span>번호를 확인하고 <kbd>0–9</kbd>로 해당 시점에 들어감</span></li>
-<li><strong>명령 단축키 입력</strong><span><kbd>Z</kbd> 정찰 · <kbd>X</kbd> 범위 추격 · <kbd>C</kbd> 따라오기</span></li>
-<li><strong>직접 조작 중이면 AI에 인계</strong><span><kbd>V</kbd>로 직접 조작하던 개체는 다른 번호로 전환해야 AI가 저장된 명령을 수행</span></li>
-<li><strong>실제 행동 확인</strong><span>명령이 입력된 것과 마네킹이 움직이기 시작한 것을 각각 확인</span></li>
-</ol>
-<figcaption>기존 조작 도식 · 시점만 공유하는 마네킹의 명령은 즉시 적용됐습니다.</figcaption>
-</figure>
-<figure class="compare-shot dsfd-pursuit-example">
-<figcaption><strong>추격 상황 예시 · 생존자가 모퉁이를 돌았을 때</strong></figcaption>
-<div class="pursuit-map" role="img" aria-label="2번이 생존자를 뒤쫓고 있습니다. 생존자가 모퉁이를 돌아가면 옆 통로의 4번에 추격을 맡기고 싶습니다.">
+<h2>추격 도중 다른 마네킹에 지시하기 어려웠습니다</h2>
+<p class="section-subtitle">다른 개체에 지시하려면 보고 있던 추격 화면을 떠나야 했습니다. 시점 전환, 직접 조작, 정찰과 추격은 각각 다른 키라 조작 중에 기억할 것도 많았습니다.</p>
+<figure class="problem-example pursuit-scene">
+<figcaption><span>문제 상황 예시</span><strong>2번으로 쫓던 생존자가 모퉁이를 돌았습니다</strong></figcaption>
+<div class="pursuit-example-layout"><div class="pursuit-map" role="img" aria-label="2번이 생존자를 뒤쫓고 있습니다. 생존자가 모퉁이를 돌아가면 옆 통로의 4번에 추격을 맡기고 싶습니다.">
   <span class="pursuit-escape" aria-hidden="true"><b>생존자</b><small>↑ 모퉁이 너머</small></span>
   <span class="pursuit-current" aria-hidden="true"><b>2번</b><small>직접 추격 중</small></span>
   <span class="pursuit-bend" aria-hidden="true">→<small>모퉁이</small></span>
   <span class="pursuit-next" aria-hidden="true"><b>4번</b><small>옆 통로에서 대기</small></span>
 </div>
-<p class="pursuit-caption">옆 통로의 4번에 지시하려면 추격하던 2번 화면을 떠나야 했습니다. 2번에 범위 추격을 남겨 두면 AI가 이어받았고, 명령이 없으면 2번은 그 자리에 멈췄습니다.</p>
-</figure></div>
+<div>
+<ol class="problem-beats" aria-label="4번에게 추격을 맡기는 기존 순서">
+  <li><span class="problem-mark"><kbd>4</kbd></span><strong>4번 화면으로 바꾸기</strong></li>
+  <li><span class="problem-mark"><kbd>X</kbd></span><strong>범위 추격 지시하기</strong></li>
+  <li><span class="problem-mark" aria-hidden="true">✓</span><strong>4번이 추격하는지 보기</strong></li>
+</ol>
+<p>2번을 직접 움직이다가 명령을 남기지 않고 4번으로 바꾸면, <strong>2번은 그 자리에서 멈췄습니다.</strong></p>
+</div></div>
+</figure>
+<details class="case-aside"><summary>2번이 계속 쫓게 하려면</summary><p>2번을 직접 움직이는 동안 <kbd>X</kbd>를 눌러 추격을 걸어 두고, 그다음 4번으로 바꿔야 했습니다. 그러면 2번이 스스로 추격을 이어갔습니다. 마네킹 화면을 보기만 할 때는 명령이 바로 적용됐습니다.</p></details>
 </section>
 <section class="detail-block" id="process">
 <h2>선택한 해결책 · 조준 대상과 명령을 한 화면에</h2><p class="section-subtitle">마네킹을 조준하고 <kbd>우클릭</kbd>하면 휠이 열립니다. 중앙에서 대상 번호와 현재 행동을 확인하고, 둘레에서 내릴 명령을 고릅니다.</p>
@@ -85,7 +85,7 @@
 <div class="case-visual-grid"><figure class="compare-shot"><a href="../assets/dsfd-mannequin-wheel-play.jpg" target="_blank" rel="noopener"><img src="../assets/dsfd-mannequin-wheel-play.jpg" width="1280" height="716" alt="실제 마네킹 시점에서 4번 마네킹의 명령 휠을 열고 따라오기를 가리킨 화면" loading="lazy"></a><figcaption>마네킹 튜토리얼 00:50 · 4번 마네킹의 명령 휠에서 따라오기를 가리킨 화면입니다.</figcaption></figure>
 <ul class="case-visual-notes">
 <li><strong>조준할 대상이 없으면</strong><span>현재 시점의 마네킹에게 내릴 수 있는 명령이 휠에 표시됩니다.</span></li>
-<li><strong>화면에서 확인할 점</strong><span>대상 번호와 선택 중인 명령을 함께 보면, 클릭하기 전에도 누구에게 무엇을 지시할지 알 수 있습니다.</span></li>
+<li><strong>정지도 선택하는 명령으로</strong><span>새 지시 없이 직접 조작을 끝내면 이전에 하던 행동을 이어갑니다. 제자리에 세우고 싶을 때는 휠에서 ‘정지’를 고릅니다.</span></li>
 </ul></div>
 
 
