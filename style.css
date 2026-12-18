@@ -1344,23 +1344,6 @@
 
 .cover-actions { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; }
 
-.pursuit-map {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:center;
-  grid-template-areas:". escape ." "current bend next"; gap:.5rem .28rem;
-  padding:.5rem .6rem .6rem; margin:.15rem .6rem .35rem; border:1px solid #c8d9ec; border-radius:.4rem;
-  background:linear-gradient(#e5eef9,#e5eef9) center top / 34% 100% no-repeat,
-             linear-gradient(#e5eef9,#e5eef9) center bottom / 100% 53% no-repeat, #f8fbff;
-  text-align:center;
-}
-.pursuit-map > span { display:grid; place-content:center; gap:.04rem; min-width:0; line-height:1.3; color:#345373; }
-.pursuit-map b { font-size:.8rem; }
-.pursuit-map small { font-size:.68rem; word-break:keep-all; }
-.pursuit-escape,.pursuit-current,.pursuit-next { padding:.23rem .18rem; border:1px solid #9fb9d8; border-radius:.28rem; background:#f7fbff; }
-.pursuit-escape { grid-area:escape; border-color:#bd9f68; background:#fff6e4; }
-.pursuit-current { grid-area:current; }
-.pursuit-next { grid-area:next; border-style:dashed; }
-.pursuit-bend { grid-area:bend; font-weight:750; }
-
 /* Concrete play examples appear before each solution. */
 .problem-example {
   margin:.75rem 0; padding:.65rem .75rem; min-width:0;
@@ -1395,9 +1378,38 @@
 .scene-hazard { letter-spacing:.11em; font-size:1.15rem; }
 .scene-portal { width:1rem; height:1.4rem; border:.16rem solid #547cab; border-bottom-width:.1rem; border-radius:50% 50% 0 0; background:#dcebf9; }
 .detail-block .problem-example p { margin:.5rem 0 0; color:#354e6b; font-size:.83rem; line-height:1.55; word-break:keep-all; }
-.pursuit-example-layout { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:.65rem; align-items:center; }
-.pursuit-example-layout .pursuit-map { margin:0; }
-.pursuit-example-layout > div > p:first-child { margin-top:0; }
-@media(max-width:590px) {
-  .pursuit-example-layout { grid-template-columns:1fr; gap:.55rem; }
+
+
+.pursuit-route {
+  display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center; gap:.2rem; margin:0 0 .48rem; text-align:center; color:#304a69;
+  font-size:.72rem; line-height:1.35;
+}
+.pursuit-route > span,.pursuit-route > strong { padding:.26rem .24rem; border:1px solid #c6d8ec; border-radius:.28rem; background:#eaf2fc; }
+.pursuit-route > strong { border-color:#cbb17b; background:#fff5e2; }
+.pursuit-views > li { align-content:start; }
+.pursuit-view {
+  position:relative; isolation:isolate; height:4rem; border:1px solid #6e8bab; border-radius:.27rem; overflow:hidden; min-width:0;
+  background-color:#1b304b;
+  background-image:linear-gradient(90deg,#ffffff0d 1px,transparent 1px),linear-gradient(#ffffff0d 1px,transparent 1px);
+  background-size:13px 13px;
+}
+.pursuit-view::before {
+  content:""; position:absolute; inset:0; z-index:-1; background:#9ac2e9a3;
+}
+.view-from-two::before { clip-path:polygon(8% 90%,24% 0,66% 0,50% 51%); }
+.view-from-four::before { clip-path:polygon(92% 15%,99% 83%,67% 96%,50% 78%); }
+.pursuit-view i {
+  position:absolute; display:grid; place-items:center; min-width:1.16rem; padding:.04rem .14rem;
+  text-align:center; border:1px solid #b4cfe9; border-radius:.24rem;
+  background:#ecf6ff; color:#23466a; font-size:.61rem; line-height:1.28; font-style:normal; font-weight:780;
+}
+.pursuit-view .pursuit-player { bottom:14%; left:8%; }
+.pursuit-view .pursuit-survivor { top:14%; left:33%; background:#fff1ce; border-color:#e4c67f; color:#5a421a; }
+.pursuit-view .pursuit-partner { bottom:13%; right:8%; }
+.pursuit-view .out-of-view,.pursuit-view .uncertain { background:#253850; color:#c9d6e5; border:1px dashed #9aadc1; }
+.pursuit-view .uncertain { left:58%; }
+@media(max-width:450px) {
+  .pursuit-route { font-size:.66rem; gap:.14rem; }
+  .pursuit-view { height:3.9rem; }
 }
