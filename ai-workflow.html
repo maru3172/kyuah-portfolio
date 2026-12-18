@@ -1,55 +1,47 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#203449"><title>AI 협업과 프로토타입 검증 | Kyuah Lee Portfolio</title><link rel="icon" href="assets/kyuah-mark.svg"><link rel="stylesheet" href="style.css"><script defer src="contents.js"></script></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><a class="mark" href="index.html"><img class="brand-icon" src="assets/kyuah-mark.svg" alt=""> KYUAH LEE <small>PORTFOLIO</small></a><nav aria-label="바로가기"><a href="index.html#about">자기소개</a><a href="index.html#selected">대표 사례</a><a href="index.html#ai-workflow">AI 활용</a></nav><a class="nav-button" href="index.html#ai-workflow">포트폴리오 ↗</a></header>
 <details class="page-toc" id="page-contents" open><summary aria-controls="contents-links"><span aria-hidden="true">☰</span> 목차</summary>
-<nav id="contents-links" aria-label="이 페이지 목차"><a class="toc-home" href="index.html#ai-workflow">포트폴리오 AI 활용 ↗</a><a href="#top">표지</a><a href="#claude">실패 기준 · 백화점 셔터</a><a href="#examples">동작 검증 · FG 장전</a><a href="#prototype">정정과 재검사 · LC 연계</a><a href="#conclusion">결론</a></nav></details>
+<nav id="contents-links" aria-label="이 페이지 목차"><a class="toc-home" href="index.html#ai-workflow">포트폴리오 AI 활용 ↗</a><a href="#top">표지</a><a href="#examples">HB · 특성 후보 한 장 바꾸기</a><a href="#claude">백화점 화재 사건 · 동료 시야 비교</a><a href="#conclusion">작업 기록</a></nav></details>
 <div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="index.html#ai-workflow">포트폴리오</a></div>
-<h1>AI 협업과 프로토타입 검증</h1><p class="subtitle">통과할 장면을 먼저 정하고, AI와 만든 결과를 실행해 다음 수정을 결정합니다.</p>
+<h1>AI 협업과 프로토타입 검증</h1>
+<p class="subtitle">플레이에서 지킬 기준을 정하고, AI와 만든 결과를 확인해 무엇을 반영할지 결정합니다.</p>
 <dl class="hero-summary" aria-label="세 줄 요약">
-<div><dt>기준</dt><dd>백화점 셔터는 배치가 달라도 출구까지 갈 수 있어야 합니다.</dd></div>
-<div><dt>실행</dt><dd>FG 소총을 실제로 장전해 탄창과 노리쇠의 순서를 확인했습니다.</dd></div>
-<div><dt>재검사</dt><dd>LC에서 잘못 해석된 연계 규칙을 고치고, 같은 입력으로 다시 확인할 기록을 남겼습니다.</dd></div>
+  <div><dt>설계</dt><dd>불편한 장면을 재현하고, 대안 중 무엇을 고칠지 정합니다.</dd></div>
+  <div><dt>협업과 검증</dt><dd>AI와 구현하고 검사 도구를 만들어, 게임 화면과 원본 기록을 기준에 대조합니다.</dd></div>
+  <div><dt>판단과 기록</dt><dd>반영한 이유와 더 확인할 조건을 적어 다음 작업에 남깁니다.</dd></div>
 </dl></div></div>
 <main class="wrap detail-body narrative-body" id="main">
-<section class="detail-block" id="claude">
-<h2>백화점 화재 사건 · 재미의 조건을 테스트 기준으로</h2>
-<p class="section-subtitle">판마다 셔터가 달라져 다른 길을 고르게 하고 싶었습니다. 그래서 셔터가 달라져도 모든 출발점에서 에스컬레이터나 출구까지 갈 수 있어야 한다고 정했습니다.</p>
-<ol class="tool-check-flow" id="routine" aria-label="셔터 배치 검사 순서">
-<li><strong>실패 기준 정하기</strong><span>길이 끊기거나 우회 거리가 기존 거리의 1.5배에 10m를 더한 한도를 넘으면 실패입니다.</span></li>
-<li><strong>배치를 바꿔 실행하기</strong><span>Claude Code와 함께 열 수 있는 셔터와 막힌 셔터를 구분하고, 같은 맵에서 배치마다 경로를 검사했습니다.</span></li>
-<li><strong>실제 맵에서 판정하기</strong><span>세 층에 각각 200개 시드를 적용한 600건에서 경로 단절과 우회 한도 초과가 없었습니다.</span></li>
-</ol>
-<div class="ai-claude-detail" id="impact">
-<figure class="ai-screenshot"><a href="assets/dsfd-shutter-seeds.png" target="_blank" rel="noopener"><img src="assets/dsfd-shutter-seeds.png" width="1280" height="920" alt="같은 백화점 층에서 시드 네 개에 따라 작동 셔터와 고장 셔터가 다르게 배치된 검증 도식" loading="lazy"></a><figcaption><strong>시드별 배치 검사 출력</strong> 같은 층에서 시드를 네 번 바꾼 결과입니다. 초록은 작동하는 셔터이고, 빨강은 닫힌 고장 셔터입니다.</figcaption></figure>
-<div><table class="micro-results"><thead><tr><th scope="col">맵</th><th scope="col">검사 시드</th><th scope="col">서로 다른 배치</th></tr></thead><tbody><tr><th scope="row">3층</th><td>200</td><td>200</td></tr><tr><th scope="row">2층</th><td>200</td><td>200</td></tr><tr><th scope="row">1층</th><td>200</td><td>199</td></tr></tbody></table><p class="chart-note">2026년 11월 22일 Unreal Editor의 <code>ShutterLayoutOnMaps</code> 자동 검사 통과 기록입니다. 1층은 시드 두 개에서 같은 배치가 나왔습니다. 표의 수치는 배치 다양성이며, 경로 통과와 우회 거리는 별도 조건으로 검사했습니다.</p></div>
-</div>
-<p class="case-context">셔터는 배치를 바꾸며 출구가 열려 있는지를 봤습니다. 다음 사례인 소총 장전은 입력을 고정하고, 각 동작이 정해진 순서대로 일어나는지를 확인했습니다.</p>
+<section class="detail-block" id="examples" aria-labelledby="hb-workflow-title">
+  <h2 id="hb-workflow-title">Project HB · 골라 둔 후보는 남기고 한 장만 바꾸기</h2>
+  <p class="section-subtitle">라운드 사이에 특성 후보 세 장을 받습니다. 가운데 카드 하나만 다시 뽑고 싶어도 처음에는 세 장이 모두 바뀌어, 이미 마음에 든 후보까지 잃었습니다.</p>
+  <ol class="tool-check-flow" id="routine" aria-label="Project HB의 검증 과정">
+    <li><strong>기준 · 남겨야 할 두 장</strong><span>선택한 한 장만 같은 등급 안에서 교체하고, 나머지 두 장은 그대로 두기로 했습니다.</span></li>
+    <li><strong>실행 · 버튼과 규칙 연결</strong><span>Codex와 후보별 교체를 구현했습니다. 난수 조건을 고정한 모델로 10라운드를 검사했고, 로컬 1인+봇 대전에서 후보 하나를 새로고침했습니다.</span></li>
+    <li><strong>확인 · 세 장의 전후 상태 비교</strong><span>가운데 후보의 등급과 좌우 후보가 유지되는 것을 확인했습니다. 원하는 한 장만 바꾸는 동작을 반영했습니다.</span></li>
+  </ol>
+  <div class="ai-claude-detail">
+    <figure class="ai-screenshot"><a href="assets/hb-trait-selection.png" target="_blank" rel="noopener"><img src="assets/hb-trait-selection.png" width="1280" height="720" alt="급습, 회복 방해, 틈새 포착 카드 아래에 각각 새로고침 버튼이 있는 Project HB 화면" loading="lazy"></a><figcaption><strong>HB 실제 특성 선택 화면</strong> 각 후보 아래에서 새로고침할 카드를 고릅니다.</figcaption></figure>
+    <div><table class="micro-results"><thead><tr><th scope="col">후보 위치</th><th scope="col">중앙 새로고침 결과</th></tr></thead><tbody><tr><th scope="row">왼쪽·오른쪽</th><td>기존 후보 유지</td></tr><tr><th scope="row">가운데</th><td>같은 등급 안에서 교체</td></tr></tbody></table>
+    <p class="chart-note">2026년 12월 13일 특성 루트 작업 기록.</p></div>
+  </div>
+  <p class="case-context"><a href="projects/hb.html#validation">검사 조건과 로컬 대전 결과 ↗</a></p>
 </section>
-
-<section class="detail-block" id="examples">
-<h2>Project FG · 장전 장면을 실행해 동작 순서 확인</h2>
-<p class="section-subtitle">탄창을 끼운 뒤 노리쇠를 당기는 동작이 빠져 있었습니다. 장전 시간 1.3초를 유지하면서 두 동작이 순서대로 읽히게 하려 했습니다.</p>
-<p class="case-reason"><strong>사격장에서 다시 실행</strong> Codex와 동작을 연결한 뒤, 같은 소총으로 한 발을 쏘고 장전했습니다. 탄창을 끼우기 전에 노리쇠가 움직이거나 장전 뒤 탄약이 채워지지 않으면 실패로 봤습니다.</p>
-<div class="ai-proof-pair" aria-label="소총 장전 단계별 실행 캡처"><figure class="ai-screenshot"><a href="assets/fg-reload-magazine.png" target="_blank" rel="noopener"><img src="assets/fg-reload-magazine.png" width="794" height="582" alt="플레이어의 왼손이 새 탄창을 가져오는 소총 장전 화면" loading="lazy"></a><figcaption><strong>새 탄창 인출</strong> 탄창을 꺼내 끼우기 전의 위치를 확인한 장면입니다.</figcaption></figure><figure class="ai-screenshot"><a href="assets/fg-reload-handle.png" target="_blank" rel="noopener"><img src="assets/fg-reload-handle.png" width="794" height="582" alt="소총을 든 손은 고정되고 왼손이 노리쇠 손잡이를 당기는 화면" loading="lazy"></a><figcaption><strong>탄창 결합 뒤 노리쇠 조작</strong> 왼손이 손잡이에 닿고 노리쇠가 후퇴하는 장면입니다.</figcaption></figure></div>
-<table class="micro-results"><thead><tr><th scope="col">확인 항목</th><th scope="col">실행 결과</th></tr></thead><tbody><tr><th scope="row">장전 시간</th><td>1.3초 유지</td></tr><tr><th scope="row">동작과 탄약 회복</th><td>14/14 통과</td></tr><tr><th scope="row">조준 상태에서 장전</th><td>8/8 통과</td></tr></tbody></table>
-<p class="chart-note">2026년 11월 30일 FG 작업 기록. 장전 동작 검사는 사격장 실행 한 번에서 81개 표본을 읽었습니다.</p>
-<p class="case-context">FG에서는 장전 순서를 실제 동작과 비교했습니다. LC에서도 정해 둔 순서로 실행했는데, 이번에는 구현된 규칙 자체가 의도와 달랐습니다.</p>
+<section class="detail-block" id="claude" aria-labelledby="partner-workflow-title">
+  <h2 id="partner-workflow-title">백화점 화재 사건 · 동료의 시야를 얼마나 넓힐지 판단</h2>
+  <p class="section-subtitle">마네킹은 시선이 닿으면 멈춥니다. 동료가 더 멀리 볼 수 있게 하면 등 뒤 위협을 더 잘 막는지, 그 변화가 탈출에도 도움이 되는지 확인했습니다.</p>
+  <ol class="tool-check-flow" aria-label="백화점 화재 사건의 검증 과정">
+    <li><strong>기준 · 위협을 막는 동작과 탈출 결과</strong><span>등 뒤에 마네킹이 다가왔을 때 동료가 시선으로 막아 준 시간과, 실제로 탈출했는지를 따로 봤습니다.</span></li>
+    <li><strong>실행 · 두 시야 설정을 같은 조건에서</strong><span>Claude Code와 반복 실행 도구를 만들고 한 판씩 CSV로 남겼습니다. 시야 15m와 20m에서 경로와 봇 행동을 맞춰 각각 960판을 돌렸습니다.</span></li>
+    <li><strong>판단 · 적용하고 더 볼 곳을 남김</strong><span>짧은 길에서 위협을 막아 준 시간의 비율이 높아져 20m를 반영했습니다. 긴 길에서 탈출 성공이 줄어든 조건은 추가 측정 대상으로 남겼습니다.</span></li>
+  </ol>
+  <div class="ai-outcomes detailed-impact" id="impact">
+    <article><h3>20m를 반영한 근거</h3><figure class="impact-plot"><figcaption><strong>짧은 길 · 위협을 막아 준 시간의 비율</strong><span>+8.8%p</span></figcaption><dl aria-label="짧은 길 · 위협을 막아 준 시간의 비율 시야 15미터와 20미터 비교"><div><dt>15m</dt><dd><span class="impact-track" aria-hidden="true"><i style="--bar:44.5%"></i></span><b>44.5%</b></dd></div><div><dt>20m</dt><dd><span class="impact-track" aria-hidden="true"><i style="--bar:53.3%"></i></span><b>53.3%</b></dd></div></dl><p>뒤의 발소리에 돌아보는 봇. 시야 설정마다 120판.</p></figure></article>
+    <article><h3>추가로 확인할 조건</h3><figure class="impact-plot"><figcaption><strong>긴 길 · 탈출에 성공한 판의 비율</strong><span>−10.0%p</span></figcaption><dl aria-label="긴 길 · 탈출에 성공한 판의 비율 시야 15미터와 20미터 비교"><div><dt>15m</dt><dd><span class="impact-track" aria-hidden="true"><i style="--bar:80.0%"></i></span><b>80.0%</b></dd></div><div><dt>20m</dt><dd><span class="impact-track" aria-hidden="true"><i style="--bar:70.0%"></i></span><b>70.0%</b></dd></div></dl><p>뒤를 안 보는 봇. 96/120 → 84/120. 측정 오차를 고려하면 감소했다고 단정하기 어렵습니다.</p></figure></article>
+  </div>
+  <p class="case-context"><a href="projects/dsfd-data.html#question">어떤 기준으로 계산하고 판단했는지 보기 ↗</a></p>
 </section>
-
-<section class="detail-block" id="prototype">
-<h2>Project LC · 어긋난 규칙을 고치고 같은 입력으로 재검사</h2>
-<p class="section-subtitle">첫 구현은 ‘시작’ 카드가 중간에 나오면 연계를 초기화했습니다. 시작 카드는 다음 공격을 돕는 역할이어서, 중간에 써도 앞서 쌓은 연계를 이어가도록 규칙을 바로잡았습니다.</p>
-<ol class="tool-check-flow" aria-label="연계 규칙을 다시 확인한 순서">
-<li><strong>같은 카드 순서로 실행</strong><span>앞의 세 장을 성공시킨 뒤 네 번째에 별의 축복, 다섯 번째에 관통 사격을 놓았습니다.</span></li>
-<li><strong>기대값과 실제 결과 비교</strong><span>별의 축복은 4연계, 다음 공격은 5연계로 이어져야 합니다. 규칙 검사 51개와 전투 재생 검사 19개를 통과했습니다.</span></li>
-<li><strong>다음 사람이 다시 실행할 수 있게 기록</strong><span>Unity 검사 진입점과 <code>rules.json</code>·<code>playback.json</code>, 실제 실행 화면을 커밋 <code>aa517f1</code>에 함께 남겼습니다.</span></li>
-</ol>
-<div class="ai-proof-pair" aria-label="연계 규칙 재검사 화면"><figure class="ai-screenshot"><a href="assets/lc-fourth-preview.png" target="_blank" rel="noopener"><img src="assets/lc-fourth-preview.png" alt="네 번째 카드인 별의 축복에 4연계가 표시된 미리보기" loading="lazy"></a><figcaption><strong>네 번째 카드 · 4연계</strong> 별의 축복을 놓아도 앞의 세 장에서 이어집니다.</figcaption></figure><figure class="ai-screenshot"><a href="assets/lc-fifth-execution.png" target="_blank" rel="noopener"><img src="assets/lc-fifth-execution.png" alt="다섯 번째 카드인 관통 사격에 5연계가 표시된 전투 화면" loading="lazy"></a><figcaption><strong>다섯 번째 카드 · 5연계</strong> 관통 사격이 기대한 연계 단계로 발동했습니다.</figcaption></figure></div>
-<p class="case-context"><a href="projects/lc.html#work-log">카드와 재실행 기록 보기 ↗</a></p>
-<p class="chart-note" id="productivity">2026년 12월 2일 LC 작업 기록. 작업 재개(10:41)부터 원격 반영(15:38)까지 4시간 57분이 걸렸고, 구현·검사·기록과 증거를 45개 파일에 남겼습니다. 이 시간은 대화와 구동을 포함합니다.</p>
-</section>
-
 <section class="detail-block case-conclusion" id="conclusion">
-<h2>결론 · 다음 수정에도 판정할 수 있는 근거를 남깁니다</h2>
-<p>제가 정하는 것은 플레이에서 지킬 조건입니다. AI와 만든 구현을 실행해 그 조건을 비교하고, 어긋난 부분을 고친 뒤 같은 검사로 확인합니다. 조건과 결과를 함께 남기면 다음 변경에서 무엇이 달라졌는지도 다시 판단할 수 있습니다.</p>
-<p class="conclusion-next"><strong>다음 검증</strong> 자동 검사로 경로와 동작 순서를 확인했습니다. 셔터 배치가 실제로 다른 길을 고르게 하는지, 장전 연출이 플레이 중 자연스럽게 읽히는지는 직접 플레이하는 장면을 보고 판단할 계획입니다.</p>
+  <h2>다음 작업에서도 같은 조건으로 확인할 수 있게</h2>
+  <p>변경한 이유와 다시 돌릴 조건을 남깁니다. 동작 검사는 입력과 화면을, 데이터 비교는 판 번호와 판정 기준을 함께 기록해 결과가 달라진 지점을 추적할 수 있게 했습니다.</p>
+  <p class="case-context" id="prototype"><a id="productivity" href="projects/lc.html#work-log">작업 기록 예시 · LC의 재현 입력, 검사 결과, 실행 화면 ↗</a></p>
 </section>
 <p class="case-return"><a href="index.html#ai-workflow">포트폴리오로 돌아가기 ↗</a></p></main><footer><a class="mark" href="index.html"><img class="brand-icon" src="assets/kyuah-mark.svg" alt=""> KYUAH LEE</a><span>의도 · 검증 · 동행</span><small>© 2026 Kyuah Lee</small></footer></body></html>
