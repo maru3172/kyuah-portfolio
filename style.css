@@ -1312,18 +1312,6 @@
 .blueprint-glyph.reaction i { height:.65rem; transform:rotate(45deg); margin-left:.15rem; }
 .blueprint-glyph.server { flex-direction:column; align-items:flex-start; justify-content:center; }
 .blueprint-glyph.server i { width:1.35rem; height:.38rem; background:linear-gradient(90deg,#547fa9 0 19%,#d9e8f8 20%); }
-.blueprint-layout { display:grid; grid-template-columns:minmax(8rem,.52fr) minmax(0,1.48fr); align-items:center; gap:.65rem; }
-.blueprint-formation { display:grid; justify-items:center; text-align:center; padding:.35rem; border:1px solid #bed1e7; background:#f8fbff; border-radius:.46rem; }
-.blueprint-formation strong { font-size:.82rem; }
-.blueprint-formation span { color:#405873; font-size:.72rem; line-height:1.4; }
-.formation-map { position:relative; width:7.25rem; height:5.1rem; }
-.formation-map::before { content:""; position:absolute; width:3.1rem; height:3.1rem; top:.85rem; left:2.05rem; transform:scaleY(.7) rotate(45deg); border:1px dashed #7699c1; }
-.formation-map i { position:absolute; top:43%; left:8%; width:1.12rem; height:1.42rem; border-radius:.55rem .55rem .24rem .24rem; border:2px solid #8aa3bd; background:#c4d5e8; }
-.formation-map i::before { content:""; position:absolute; top:-.44rem; left:calc(50% - .25rem); width:.5rem; height:.5rem; border-radius:50%; background:inherit; border:inherit; }
-.formation-map i:nth-child(2) { left:42%; top:19%; }
-.formation-map i:nth-child(3) { left:76%; }
-.formation-map i:nth-child(4) { left:42%; top:67%; }
-.formation-map .ready { border-color:#36669c; background:#b0cff0; box-shadow:0 0 0 3px #91bcea73; }
 .detail-block .blueprint-card-slots { grid-template-columns:repeat(auto-fit,minmax(2.8rem,1fr)); }
 .blueprint-branches + .blueprint-card-slots { margin-top:.55rem; }
 .blueprint-card-slots b::before { content:""; display:block; margin:0 auto .15rem; width:.68rem; height:.87rem; border:1px solid #7d9bbf; border-radius:.13rem; background:linear-gradient(145deg,#a7bfdb 45%,#e2edf9 46%); }
@@ -1332,10 +1320,8 @@
 .blueprint-wheel-wireframe .blueprint-wheel { background:repeating-conic-gradient(from -22.5deg,#879fbd 0deg 1.4deg,transparent 1.4deg 45deg),conic-gradient(from -22.5deg,#f4dfac 0deg 45deg,#d5e5f7 45deg); }
 .blueprint-wheel-wireframe strong { width:2.85rem; height:2.85rem; display:grid; place-items:center; padding:0; border-radius:50%; }
 @media(max-width:560px) {
-  .blueprint-layout { grid-template-columns:1fr; gap:.45rem; }
-  .blueprint-formation { grid-template-columns:auto 1fr; grid-template-rows:1fr 1fr; justify-items:start; column-gap:.45rem; text-align:left; }
-  .formation-map { grid-row:span 2; }
-  .blueprint-formation strong { align-self:end; }
+.blueprint-formation { grid-template-columns:auto 1fr; grid-template-rows:1fr 1fr; justify-items:start; column-gap:.45rem; text-align:left; }
+.blueprint-formation strong { align-self:end; }
   .blueprint-sequence .blueprint-node { padding-inline:.36rem; }
   .detail-block .blueprint-card-slots { gap:.2rem; }
 }
@@ -1497,3 +1483,6 @@
 .pursuit-key-panel p strong { color:#203c5d; }
 .pursuit-number-keys { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:.16rem; max-width:19.5rem; }
 .pursuit-number-keys kbd { display:block; text-align:center; background:#fff; border:1px solid #bccfe5; border-radius:.2rem; color:#20466f; font-size:.74rem; font-weight:750; }
+
+.work-card-lead p { margin:.25rem 0 0; color:#344e6d; font-size:.79rem; line-height:1.53; }
+.work-card-lead p strong { display:inline-block; margin-right:.14rem; padding:0 .26rem; border-radius:.24rem; background:#d9e8f8; color:#224a74; font-size:.72rem; white-space:nowrap; }
