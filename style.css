@@ -1306,10 +1306,14 @@
 .blueprint-sequence kbd { justify-self:start; min-width:1.55rem; text-align:center; background:#e1edfa; border:1px solid #9bb8d7; border-radius:.24rem; }
 .blueprint-glyph { display:flex; align-items:center; gap:.18rem; height:1.35rem; }
 .blueprint-glyph i { display:block; width:.65rem; height:.76rem; border:1px solid #5b83ae; background:#adc9e5; border-radius:.14rem; }
-.blueprint-glyph.signal i:first-child { height:.45rem; }
-.blueprint-glyph.signal i:last-child { height:1.02rem; background:#7f9ec4; }
-.blueprint-glyph.choice i:last-child { background:#fcf4df; border-color:#ab8f5a; transform:rotate(15deg); }
-.blueprint-glyph.reaction i { height:.65rem; transform:rotate(45deg); margin-left:.15rem; }
+.build-sequence { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.build-sequence .blueprint-node { grid-template-rows: subgrid; grid-row: span 3; }
+.build-sequence .build-example { margin-top: .26rem; padding-top: .34rem; border-top: 1px solid var(--blueprint-line); color: #29496d; }
+@media (max-width: 640px) {
+  .build-sequence { grid-template-columns: 1fr; }
+  .build-sequence .blueprint-node { grid-template-rows: auto; grid-row: auto; }
+  .build-sequence > li:not(:last-child)::after { top: auto; bottom: -.53rem; right: calc(50% - .18rem); transform: rotate(135deg); }
+}
 .blueprint-glyph.server { flex-direction:column; align-items:flex-start; justify-content:center; }
 .blueprint-glyph.server i { width:1.35rem; height:.38rem; background:linear-gradient(90deg,#547fa9 0 19%,#d9e8f8 20%); }
 .detail-block .blueprint-card-slots { grid-template-columns:repeat(auto-fit,minmax(2.8rem,1fr)); }

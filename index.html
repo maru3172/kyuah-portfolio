@@ -7,6 +7,7 @@
 <a href="#method">함께 일하는 방식</a>
 <a href="#fun" class="toc-sub">재미를 보는 기준</a>
 <a href="#selected">대표 사례</a>
+<a href="#design" class="toc-sub">게임 설계와 구현 순서</a>
 <a href="#ai-workflow">AI 활용과 검증</a>
 <a href="#analysis">기획·분석</a>
 <a href="#projects">다른 개발 프로젝트</a>
@@ -79,7 +80,7 @@
 <article><h4 class="strength-title"><span class="keyword-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3"/></svg></span><span>검증 · 근거로 문제를 해결하는 검증력</span></h4><p>프로토타입과 같은 조건의 비교로 원인을 좁히고, 데이터를 보고 판단을 고칩니다.</p><a class="strength-example" href="projects/dw.html"><img class="dw-formation" src="assets/dw-after.png" alt="소이를 선택한 뒤 공격 버튼이 활성화된 전투 화면" loading="lazy"><span>첫 턴의 캐릭터 선택을 열어 준 사례 ↗</span></a></article>
 <article><h4 class="strength-title"><span class="keyword-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"><path d="M10 2.5c.9 4.2 3.3 6.6 7.5 7.5-4.2.9-6.6 3.3-7.5 7.5-.9-4.2-3.3-6.6-7.5-7.5 4.2-.9 6.6-3.3 7.5-7.5Z"/></svg></span><span>동행 · 방향을 잇는 리더십</span></h4><p>직무마다 지키려는 기준을 듣고, 함께 실행할 범위와 다음 행동을 정리합니다.</p><a class="strength-example" href="projects/dsfd.html"><img class="dsfd-wheel" src="assets/dsfd-command-wheel.png" alt="마네킹의 명령 선택 휠" loading="lazy"><span>플레이테스트 문제를 팀의 UI 설계로 옮긴 사례 ↗</span></a></article>
 </div></div><section class="work-with-me" id="work-with-me" aria-labelledby="work-with-me-heading">
-<header class="designer-manual"><div class="manual-introduction"><img src="assets/kyuah-mark.svg" alt="" width="48" height="48"><div><h3 id="work-with-me-heading">프로젝트에서 맡는 역할</h3><p>막연한 플레이 문제를 팀이 함께 고칠 수 있는 일로 바꿉니다.</p></div></div><dl><div><dt>잘 맞는 일</dt><dd>시스템 규칙과 조작 흐름을 설계하고, 팀이 무엇을 먼저 바꿀지 정하는 일.</dd></div><div><dt>작업에서 남기는 것</dt><dd>합의한 흐름도, 바로 재현할 수 있는 테스트, 다음 사람이 이어갈 작업 기록.</dd></div></dl></header>
+<header class="designer-manual"><div class="manual-introduction"><img src="assets/kyuah-mark.svg" alt="" width="48" height="48"><div><h3 id="work-with-me-heading">프로젝트에서 맡는 역할</h3><p>막연한 플레이 문제를 팀이 함께 고칠 수 있는 일로 바꿉니다.</p></div></div><dl><div><dt>잘 맞는 일</dt><dd>게임의 전체 구조를 그리고, <a href="#design">먼저 구현할 핵심 흐름</a>을 정하는 일.</dd></div><div><dt>작업에서 남기는 것</dt><dd>합의한 흐름도, 바로 재현할 수 있는 테스트, 다음 사람이 이어갈 작업 기록.</dd></div></dl></header>
 <section class="personality-block" aria-labelledby="personality-heading">
 <h4 id="personality-heading">제 성향과 보완하는 습관</h4>
 <ul class="personality-summary" aria-label="성향 세 줄 요약">
@@ -138,10 +139,27 @@
 </div></section>
 <section class="section" id="selected"><div class="wrap"><div class="section-head"><div><h2>대표 사례</h2><p class="section-subtitle">전투 선택, 카드 연계, 마네킹 조작을 위해 어떤 규칙과 화면을 설계했는지, 실제 플레이에서 어떻게 확인했는지 담았습니다.</p></div></div>
 <figure class="design-blueprint" id="design">
-<figcaption><span>게임 설계</span><strong>무엇을 보여 주고, 어떤 선택을 만들지 그립니다</strong></figcaption>
-<p class="blueprint-lead">전투가 매번 비슷하게 흘렀을 때, 플레이어가 순서를 직접 바꿀 수 있는지부터 살폈습니다. DW에서는 아직 행동하지 않은 첫 캐릭터가 자동으로 선택됐습니다. 적의 상태를 보고 누구를 쓸지 결정하도록 조작 순서를 다시 그렸습니다.</p>
-<ol class="blueprint-sequence"><li class="blueprint-node"><span class="blueprint-glyph signal" aria-hidden="true"><i></i><i></i><i></i></span><strong>보이는 정보</strong><span>적에게 쌓인 색과 행동 가능한 캐릭터</span></li><li class="blueprint-node"><span class="blueprint-glyph choice" aria-hidden="true"><i></i><i></i></span><strong>플레이어의 선택</strong><span>같은 색을 더 쌓거나 다른 색 섞기</span></li><li class="blueprint-node"><span class="blueprint-glyph reaction" aria-hidden="true"><i></i></span><strong>게임 상태의 변화</strong><span>선택에 따라 색 반응과 다음 공격이 달라짐</span></li></ol>
-<p class="blueprint-note">캐릭터를 직접 고른 뒤에만 공격과 스킬을 쓸 수 있게 바꿨습니다. 다음 행동에도 캐릭터를 다시 고르니, 바뀐 적의 상태에 맞춰 공격 순서를 정할 수 있습니다. <a href="projects/dw.html#blueprint">전투 도면 예시 ↗</a> · <a href="projects/dsfd-data.html">기준과 데이터로 파트너 AI 검증 ↗</a></p>
+  <figcaption><span>게임 설계와 구현 순서</span><strong>전체 흐름을 그리고, 핵심이 돌아가는 뼈대부터 만듭니다</strong></figcaption>
+  <p class="blueprint-lead">어떤 재미를 만들지 정하고, 플레이가 시작해서 끝날 때까지 무엇을 보고 선택하는지 그립니다. 그 흐름을 뼈대로 먼저 실행해 보고, 그 위에 세부 규칙과 화면을 하나씩 붙입니다.</p>
+  <ol class="blueprint-sequence build-sequence" aria-label="개발을 쌓아가는 네 단계와 Project DW 예시">
+    <li class="blueprint-node">
+      <strong>큰 그림 · 전체 구조</strong><span>경험의 목표와 주요 시스템의 역할을 정합니다.</span>
+      <span class="build-example">DW · 적의 상태를 보고 공격 순서와 색 조합을 고르는 전투</span>
+    </li>
+    <li class="blueprint-node">
+      <strong>도면 · 화면과 규칙</strong><span>입력, 화면에 보일 정보, 상태 변화를 도식으로 연결합니다.</span>
+      <span class="build-example">적에게 쌓인 색 확인 → 캐릭터 선택 → 공격·스킬 → 전투 상태 변화</span>
+    </li>
+    <li class="blueprint-node blueprint-origin">
+      <strong>뼈대 · 핵심 흐름 구현</strong><span>핵심 규칙을 연결해 처음부터 다음 행동까지 돌아가게 만듭니다.</span>
+      <span class="build-example">캐릭터를 선택해야 행동 가능. 행동을 마치면 다시 선택 대기</span>
+    </li>
+    <li class="blueprint-node">
+      <strong>세부 · 기능과 화면 확장</strong><span>직접 플레이하며 규칙과 조작 피드백을 한 가지씩 붙여 확인합니다.</span>
+      <span class="build-example">선택 표시, 타격 타이밍, 색을 섞었을 때의 반응</span>
+    </li>
+  </ol>
+  <p class="blueprint-note"><a href="projects/dw.html#blueprint">DW 전투의 행동 선택 설계도 ↗</a> · <a href="projects/dsfd-data.html">백화점 화재 사건의 데이터 검증 ↗</a></p>
 </figure>
 <div class="feature-grid"><a class="feature" target="_blank" rel="noopener" href="projects/dw.html"><div class="cover"><img src="assets/project-dw.png" alt="Project DW 실제 개발 화면" loading="lazy"></div><div class="content case-summary"><span class="tag">1인 개발 · AI 활용 · Unity 턴제 RPG</span><h3>Project DW</h3><p class="case-game">4명의 캐릭터가 색을 쌓고 타이밍에 맞춰 공격·방어하는 전술 RPG.</p><div class="mini-evidence"><div><b>첫 행동부터 전술 선택</b></div><ol class="mini-choice-flow" aria-label="첫 턴의 선택 흐름"><li>적 상태 확인</li><li>캐릭터 선택</li><li>색 조합·공격 순서 결정</li></ol></div><dl class="case-beats feature-beats"><div><dt>문제</dt><dd>아직 행동하지 않은 첫 캐릭터가 자동 선택돼, 그대로 공격하면 순서가 반복됐습니다.</dd></div><div><dt>판단</dt><dd>첫 턴부터 캐릭터를 직접 고른 뒤에만 공격과 스킬을 쓸 수 있게 했습니다.</dd></div><div><dt>결과</dt><dd>전투 중 다음 행동을 직접 고르며, 적에게 어떤 색을 더할지와 어떤 반응을 노릴지 달라집니다.</dd></div></dl><div class="link">설계도와 검증 보기 <span>↗</span></div></div></a><a class="feature" target="_blank" rel="noopener" href="projects/lc.html"><div class="cover"><img src="assets/project-lc.png" alt="연계의 패 · Project LC 실제 개발 화면" loading="lazy"></div><div class="content case-summary"><span class="tag">1인 개발 · AI 활용 · Unity 카드 전투</span><h3>연계의 패 · Project LC</h3><p class="case-game">3명의 캐릭터를 편성하고 카드 5장까지 예약해 순서와 역할의 시너지를 만드는 전투.</p><div class="mini-evidence"><div><b>동일 큐 총 피해</b><small>동일 시나리오 비교</small></div><span><small>이전</small><i><em style="--pct:54%"></em></i><b>20</b></span><span><small>이후</small><i><em class="after" style="--pct:100%"></em></i><b>37</b></span></div><dl class="case-beats feature-beats"><div><dt>문제</dt><dd>연계 단계가 올라가도 실제 효과량은 그대로여서 카드 순서의 보상이 약했습니다.</dd></div><div><dt>판단</dt><dd>큐 순서가 전투 계산과 UI에 같은 단계값을 주도록 설계하고, 카드 역할은 따로 유지했습니다.</dd></div><div><dt>결과</dt><dd>같은 카드 순서로 실행했을 때 후반 카드의 효과가 실제 피해로 이어졌습니다.</dd></div></dl><div class="link">설계도와 검증 보기 <span>↗</span></div></div></a><a class="feature" target="_blank" rel="noopener" href="projects/dsfd.html"><div class="cover"><img src="assets/dsfd-command-wheel.png" alt="Project DSFD 명령 휠 실제 UI 검증 화면" loading="lazy"><span class="flag">팀 프로젝트</span></div><div class="content case-summary"><span class="tag">Unreal 비대칭 공포 · 조작 개선</span><h3>백화점 화재 사건</h3><p class="case-game">생존자는 시선으로 마네킹을 멈추며 탈출하고, 마네킹 플레이어는 사각과 여러 개체를 활용해 포획합니다.</p><div class="mini-dsfd"><div><small>이전</small><b>단축키 기억·개체 선택</b></div><span>→</span><div><small>이후</small><b>대상 조준·8종 명령 휠</b></div></div><dl class="case-beats feature-beats"><div><dt>문제</dt><dd>플레이테스트에서 단축키를 눌러도 어느 마네킹에 어떤 명령을 내리는지 파악하기 어려웠습니다.</dd></div><div><dt>판단</dt><dd>명령 휠에 대상 번호와 가능한 행동을 함께 보여 주도록 정했습니다.</dd></div><div><dt>결과</dt><dd>실행 화면에서 8종 명령을 표시하고, 조준 대상에 대한 선택·취소를 확인했습니다.</dd></div></dl><div class="link">설계도와 검증 보기 <span>↗</span></div></div></a></div></div></section>
 <section class="section" id="ai-workflow"><div class="wrap">
