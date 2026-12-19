@@ -1387,6 +1387,7 @@
 .sheet-revision li:nth-child(2) { border-color: #d6bd8e; background: #fff3de; }
 .sheet-play {
   display: grid;
+  align-self: start;
   align-content: start;
   gap: .34rem;
   min-width: 0;
@@ -1403,24 +1404,12 @@
 .sheet-captures { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .35rem; }
 .sheet-captures figure { margin: 0; min-width: 0; }
 .sheet-captures a { position: relative; display: block; }
-.sheet-captures a::after {
-  content: "";
-  position: absolute;
-  left: 56%;
-  top: 71%;
-  width: 19%;
-  height: 16%;
-  outline: 1px solid #fff2c1;
-  outline-offset: 1px;
-  pointer-events: none;
-}
 .sheet-captures img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 1;
-  object-fit: cover;
-  object-position: 50% 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
   border-radius: .24rem;
 }
 .design-blueprint .sheet-captures figcaption { margin: .22rem 0 0; font-size: .74rem; line-height: 1.35; }
