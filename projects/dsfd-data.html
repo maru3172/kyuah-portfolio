@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#203449"><title>동료가 등 뒤를 더 잘 지켜 줬는지 확인했습니다 | Kyuah Lee Portfolio</title><link rel="icon" href="../assets/kyuah-mark.svg"><link rel="stylesheet" href="../style.css"><script defer src="../contents.js"></script></head><body><a class="skip" href="#main">본문으로 이동</a><header class="topbar"><a class="mark" href="../index.html"><img class="brand-icon" src="../assets/kyuah-mark.svg" alt=""> KYUAH LEE <small>PORTFOLIO</small></a><nav aria-label="바로가기"><a href="../index.html#about">자기소개</a><a href="../index.html#selected">대표 사례</a><a href="../index.html#ai-workflow">AI 활용</a></nav><a class="nav-button" href="../index.html#selected">핵심 작업 ↗</a></header>
 
-<details class="page-toc" id="page-contents" open><summary aria-controls="contents-links"><span aria-hidden="true">☰</span> 목차</summary><nav id="contents-links" aria-label="이 페이지 목차"><a class="toc-home" href="../ai-workflow.html#claude">AI 활용과 검증 ↗</a><a href="#top">표지</a><a href="#question">평가할 행동과 계산식</a><a href="#measurement">실험 조건과 데이터</a><a href="#decision">결과와 판단</a></nav></details>
+<details class="page-toc" id="page-contents" open><summary aria-controls="contents-links"><span aria-hidden="true">☰</span> 목차</summary><nav id="contents-links" aria-label="이 페이지 목차"><a class="toc-home" href="../ai-workflow.html#claude">AI 활용과 검증 ↗</a><a href="#top">표지</a><a href="#measurement">수집 환경과 조건</a><a href="#question">평가 항목과 계산식</a><a href="#decision">결과와 판단</a></nav></details>
 <div class="detail-hero" id="top"><div class="wrap"><div class="crumb"><a href="dsfd.html">백화점 화재 사건</a></div>
 <h1>동료가 등 뒤를 더 잘 지켜 줬는지 확인했습니다</h1>
 <p class="subtitle">같은 경로에서 동료의 시야만 바꾸고, 위협을 막아 준 시간과 탈출 결과를 비교했습니다.</p>
@@ -10,6 +10,20 @@
   <div><dt>판단</dt><dd>짧은 길에서 보완율이 올라 20m를 반영했고, 긴 길의 탈출 결과는 다시 보기로 했습니다.</dd></div>
 </dl></div></div>
 <main class="wrap detail-body narrative-body" id="main">
+<section class="detail-block" id="measurement">
+  <h2>데이터를 뽑기 전에 비교 조건을 맞췄습니다</h2>
+  <p class="section-subtitle">먼저 수집 환경과 조건을 고정하고, 평가 항목과 계산식을 정합니다. 이 실험은 다른 조건이 같은 판끼리 묶어 동료의 시야 15m와 20m를 비교했습니다.</p>
+  <table class="decision-table">
+    <thead><tr><th scope="col">맞춘 조건</th><th scope="col">실험에서 적용한 값</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">환경</th><td>같은 백화점 실험 맵과 같은 마네킹 추격 AI</td></tr>
+      <tr><th scope="row">경로와 봇</th><td>같은 판 번호에 출발점·경로·출구를 맞춤. 짧은 길과 긴 길, 뒤돌아보는 봇과 뒤를 안 보는 봇을 각각 비교</td></tr>
+      <tr><th scope="row">시간</th><td>모든 판을 같은 4배속으로 실행하고 게임 시간 600초 제한 적용</td></tr>
+      <tr><th scope="row">판 수</th><td>경로 2종 × 봇 2종 × 파트너 행동 2종 × 120판. 시야 설정마다 960판</td></tr>
+      <tr><th scope="row">비교할 값</th><td>같은 조건에서 동료의 시야 거리만 15m와 20m로 바꿔 비교</td></tr>
+    </tbody>
+  </table>
+</section>
 <section class="detail-block" id="question">
   <h2>동료가 뒤를 얼마나 지켜 주는지부터 정의했습니다</h2>
   <p class="section-subtitle">플레이어가 보지 않는 쪽에서 마네킹이 다가오면, 동료가 그쪽을 바라봐 마네킹을 멈출 수 있습니다. 동료가 그 위협을 얼마나 오래 막았는지 기록했습니다.</p>
@@ -23,16 +37,11 @@
     </ol>
     <p><strong>탈출 성공률</strong>은 탈출한 판 수 ÷ 시작한 판 수 × 100으로 따로 계산했습니다.</p>
   </figure>
-</section>
-<section class="detail-block" id="measurement">
-  <h2>같은 조건에서 시야만 바꾸고, 한 판씩 기록했습니다</h2>
-  <p class="section-subtitle">조건을 먼저 고정하고, 평가 항목과 계산식을 정한 뒤 원본을 모아 비교합니다. 이 실험에서는 시야만 15m와 20m로 바꾸고, 같은 판 번호가 같은 출발점과 경로를 쓰게 했습니다.</p>
-  <ol class="tool-check-flow" aria-label="측정에서 결과 비교까지">
-    <li><strong>환경과 조건 고정</strong><span>같은 맵과 추격 AI를 사용했습니다. 짧은 길과 긴 길, 발소리에 돌아보는 봇과 돌아보지 않는 봇을 따로 나눴습니다.</span></li>
-    <li><strong>판별 원본 기록</strong><span>Claude Code와 만든 도구로 판 번호, 위협 시간, 보완 시간, 포획과 탈출 결과를 CSV 한 줄에 저장했습니다.</span></li>
-    <li><strong>계산하고 짝지어 비교</strong><span>같은 조건의 판끼리 비교했습니다. 제한 시간까지 탈출하지 못한 판도 전체 판 수에 넣고 실패로 집계했습니다.</span></li>
+  <ol class="tool-check-flow" aria-label="원본에서 비교 결과를 만드는 과정">
+    <li><strong>한 판씩 기록</strong><span>판 번호와 경로, 봇, 시야 거리, 위협·보완 시간과 탈출 결과를 CSV에 남겼습니다.</span></li>
+    <li><strong>기준대로 계산</strong><span>위협을 막아 준 시간의 비율을 계산하고, 600초 안에 탈출하지 못한 판은 실패로 셌습니다.</span></li>
+    <li><strong>조건별 비교</strong><span>같은 경로와 봇의 조건으로 묶었습니다. 시야별로 보완율과 탈출 성공률이 어떻게 달라졌는지 비교했습니다.</span></li>
   </ol>
-  <details class="case-aside"><summary>실험 판 수와 제한 시간</summary><p>경로 2종 × 봇 2종 × 동료 행동 2종 × 120판으로, 시야 설정마다 960판입니다. 동료 행동은 단순 동행과 위협을 바라보는 반응형을 비교했습니다. 한 판의 제한 시간은 게임 내 600초입니다. 아래 그래프는 그중 반응형 동료에서 시야만 바꾼 두 조건을 보여 줍니다.</p></details>
 </section>
 <section class="detail-block" id="decision">
   <h2>짧은 길에서는 개선이 보여 20m를 반영했습니다</h2>

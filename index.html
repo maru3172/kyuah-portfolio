@@ -138,63 +138,62 @@
 </div>
 </div></section>
 <section class="section" id="selected"><div class="wrap"><div class="section-head"><div><h2>대표 사례</h2><p class="section-subtitle">전투 선택, 카드 연계, 마네킹 조작을 위해 어떤 규칙과 화면을 설계했는지, 실제 플레이에서 어떻게 확인했는지 담았습니다.</p></div></div>
-<figure class="design-blueprint" id="design">
-  <figcaption><span>게임 설계 방식</span><strong>행동 하나에서 출발해, 한 판을 검증하고 전체 플레이를 그립니다</strong></figcaption>
-  <p class="blueprint-lead">제가 설계도를 그릴 때 주로 쓰는 방식입니다. 아래 그림은 각 단계를 DW의 전투에 대입한 예입니다.</p>
-  <ol class="blueprint-sequence build-sequence" aria-label="행동 정의, 뼈대 평가와 보완, 구현과 한 판 구성, 테스트와 진단">
-    <li class="blueprint-node">
-      <strong>큰 단락 · 행동 정의</strong>
-      <div class="dw-study study-sketch" role="img" aria-label="아군과 적의 상태를 보고 누가 먼저 어떤 행동을 할지 고르는 큰 구상">
-        <div class="study-status">전투 상황</div>
-        <div class="study-field"><div>아군 상태</div><div>적의 상태</div></div>
-        <div class="study-controls"><div>누가 움직일까?</div><div>무엇을 할까?</div></div>
-      </div>
-      <span class="build-example">어떤 상황에서 무엇을 보고 어떻게 행동하길 원하는지 정합니다.</span>
-      <span class="build-dw-note">DW · 적의 상태를 읽고 다음 공격자를 고릅니다.</span>
+<figure class="design-blueprint design-process" id="design">
+  <figcaption><span>게임 설계 방식</span><strong>행동을 정하고, 뼈대를 점검한 뒤 한 판으로 엮습니다</strong></figcaption>
+  <p class="blueprint-lead">DW의 전투에서 “누가 먼저 공격할지 직접 고르는 행동”을 예로, 설계 단계마다 무엇을 그리는지 보여 줍니다.</p>
+  <ol class="design-sheets">
+    <li class="design-sheet">
+      <h3>큰 단락 · 어떤 행동을 만들까</h3>
+      <p>플레이어가 어떤 상황에서 무엇을 보고 어떤 결정을 내릴지 정합니다.</p>
+      <ol class="sheet-chain" aria-label="DW에서 의도한 플레이어 행동">
+        <li><b>상황</b><span><i class="sheet-color yellow" aria-hidden="true"></i>적에게 노랑이 쌓임</span></li>
+        <li><b>고민</b><span><i class="sheet-color yellow" aria-hidden="true"></i><i class="sheet-color blue" aria-hidden="true"></i>노랑을 더할까, 파랑을 섞을까?</span></li>
+        <li><b>행동</b><span>다음 공격자를 직접 고름</span></li>
+      </ol>
     </li>
-    <li class="blueprint-node">
-      <strong>보완 · 뼈대 평가</strong>
-      <div class="dw-study study-plan" role="img" aria-label="기존 뼈대의 예시. 행동하지 않은 첫 캐릭터가 자동으로 선택되고 공격 버튼이 열려 있습니다.">
-        <div class="study-status">1턴 <span>행동력 3/3</span></div>
-        <div class="study-field">
-          <div class="study-allies"><i class="study-auto"></i><i></i><i></i><i></i></div>
-          <div class="study-enemies"><i></i><i></i><small>적의 색</small></div>
-        </div>
-        <div class="study-controls">
-          <div class="study-cards"><b class="study-auto">루비</b><b>노아</b><b>미루</b><b>소이</b></div>
-          <div class="study-actions"><b class="study-ready">공격</b><b>스킬 0/50</b><small>첫 캐릭터 자동 선택</small></div>
-        </div>
-      </div>
-      <span class="build-example">받아 본 핵심 뼈대를 평가하고, 의도한 행동에 빠진 조건을 보완합니다.</span>
-      <span class="build-dw-note">DW · 그대로 공격하면 순서가 반복돼, 캐릭터를 직접 고르게 바꿨습니다.</span>
+    <li class="design-sheet">
+      <h3>보완 · 받은 뼈대에서 빠진 선택 찾기</h3>
+      <p>핵심 뼈대를 받아 돌려 보고, 어디에서 의도한 행동을 건너뛰는지 확인합니다.</p>
+      <ol class="sheet-chain sheet-revision" aria-label="DW의 기존 동작, 문제, 보완점">
+        <li><b>뼈대</b><span>행동하지 않은 첫 캐릭터 자동 지정</span></li>
+        <li><b>문제</b><span>공격만 누르면 같은 순서가 반복됨</span></li>
+        <li><b>보완</b><span>직접 고른 뒤 공격·스킬 사용</span></li>
+      </ol>
     </li>
-    <li class="blueprint-node blueprint-origin">
-      <strong>세부 · 구현과 한 판 구성</strong>
-      <div class="dw-study study-core" role="img" aria-label="소이를 직접 선택하면 공격할 수 있는 구현 도면. 공격 결과를 보고 다음 캐릭터를 선택합니다.">
-        <div class="study-status">1턴 <span>행동력 3/3</span></div>
-        <div class="study-field">
-          <div class="study-allies"><i></i><i></i><i></i><i class="study-focus"></i></div>
-          <div class="study-enemies"><i></i><i></i><small>적의 색</small></div>
-        </div>
-        <div class="study-controls">
-          <div class="study-cards"><b>루비</b><b>노아</b><b>미루</b><b class="study-focus">소이</b></div>
-          <div class="study-actions"><b class="study-ready">공격</b><b>스킬 0/50</b><small>소이 선택</small></div>
-        </div>
+    <li class="design-sheet">
+      <h3>세부 · 입력과 규칙을 한 판으로 연결하기</h3>
+      <p>어떤 입력이 어떤 결과를 내는지 연결하고, 한 행동의 결과를 다음 선택에 넘깁니다.</p>
+      <div class="sheet-play">
+        <div class="sheet-match"><span>전투 시작</span><span aria-hidden="true">→</span><b>아군·적 턴 반복</b><span aria-hidden="true">→</span><span>승리 · 패배</span></div>
+        <ol class="sheet-chain" aria-label="한 판에서 반복되는 아군 턴의 행동">
+          <li><b>입력</b><span>캐릭터 선택 후 공격·스킬 입력</span></li>
+          <li><b>규칙</b><span>선택 여부 확인 · 스킬은 충전 필요</span></li>
+          <li><b>한 행동의 결과</b><span>색이 쌓이거나 섞여 적 상태가 바뀜</span></li>
+        </ol>
+        <p class="sheet-loop"><span aria-hidden="true">↻</span> 적의 상태를 다시 보고 다음 행동을 선택</p>
       </div>
-      <span class="build-example">입력에 적용할 규칙과 화면 반응을 구현합니다. 한 행동의 결과를 다음 선택으로 이어, 판의 시작부터 승패까지 엮습니다.</span>
-      <span class="build-dw-note">DW · 캐릭터 선택 → 공격 → 색 변화 → 다음 선택</span>
     </li>
-    <li class="blueprint-node">
-      <strong>검증 · 테스트와 진단</strong>
-      <a class="dw-study study-capture" href="assets/dw-after.png" target="_blank" rel="noopener" aria-label="Project DW 실제 화면 원본 열기">
-        <img src="assets/dw-after.png" width="1280" height="720" alt="도면과 같이 소이가 선택되고 공격 버튼이 켜진 실제 전투 화면" loading="lazy">
-      </a>
-      <span class="build-example">한 판을 직접 테스트해 의도와 어긋난 지점을 진단하고, 그 결과로 전체 플레이 도면을 다듬습니다.</span>
-      <span class="build-dw-note">DW · 캐릭터를 직접 골라야 공격 버튼이 켜지는지 확인했습니다.</span>
+    <li class="design-sheet">
+      <h3>검증 · 실제로 돌려 보고 도면 보완하기</h3>
+      <p>한 판을 직접 플레이해 어긋난 지점을 찾고, 원인을 진단해 전체 플레이 도면에 반영합니다.</p>
+      <figure class="sheet-evidence">
+        <figcaption>DW에서 확인한 조건 · 공격 입력은 캐릭터 선택 뒤에만 열림</figcaption>
+        <div class="sheet-captures">
+          <figure>
+            <a href="assets/dw-before.png" target="_blank" rel="noopener" aria-label="DW 선택 전 전체 화면 열기"><img src="assets/dw-before.png" width="1280" height="720" alt="캐릭터 선택 전 회색 공격 버튼" loading="lazy"></a>
+            <figcaption>선택 전 · 공격 잠김</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/dw-after.png" target="_blank" rel="noopener" aria-label="DW 선택 후 전체 화면 열기"><img src="assets/dw-after.png" width="1280" height="720" alt="소이를 고른 뒤 밝아진 공격 버튼" loading="lazy"></a>
+            <figcaption>소이 선택 뒤 · 공격 열림</figcaption>
+          </figure>
+        </div>
+        <p class="sheet-loop">다음 검증 · 적의 상태에 따라 공격 순서를 실제로 바꾸는지 관찰</p>
+      </figure>
     </li>
   </ol>
-  <p class="blueprint-source">DW 그림 세 장은 설계 방식을 설명하기 위해 재구성했습니다. 마지막 그림은 실제 실행 화면입니다.</p>
-  <p class="blueprint-note"><a href="projects/dw.html#blueprint">DW 전투의 행동 선택 설계도 ↗</a></p>
+  <p class="blueprint-source">도식은 DW 사례를 바탕으로 재구성했습니다. 테스트 그림은 실제 실행 화면의 하단이며, 누르면 전체 화면을 볼 수 있습니다.</p>
+  <p class="blueprint-note"><a href="projects/dw.html#decision">DW에서 바꾼 규칙과 검증 결과 ↗</a></p>
 </figure>
 <div class="feature-grid"><a class="feature" target="_blank" rel="noopener" href="projects/dw.html"><div class="cover"><img src="assets/project-dw.png" alt="Project DW 실제 개발 화면" loading="lazy"></div><div class="content case-summary"><span class="tag">1인 개발 · AI 활용 · Unity 턴제 RPG</span><h3>Project DW</h3><p class="case-game">4명의 캐릭터가 색을 쌓고 타이밍에 맞춰 공격·방어하는 전술 RPG.</p><div class="mini-evidence"><div><b>첫 행동부터 전술 선택</b></div><ol class="mini-choice-flow" aria-label="첫 턴의 선택 흐름"><li>적 상태 확인</li><li>캐릭터 선택</li><li>색 조합·공격 순서 결정</li></ol></div><dl class="case-beats feature-beats"><div><dt>문제</dt><dd>아직 행동하지 않은 첫 캐릭터가 자동 선택돼, 그대로 공격하면 순서가 반복됐습니다.</dd></div><div><dt>판단</dt><dd>첫 턴부터 캐릭터를 직접 고른 뒤에만 공격과 스킬을 쓸 수 있게 했습니다.</dd></div><div><dt>결과</dt><dd>전투 중 다음 행동을 직접 고르며, 적에게 어떤 색을 더할지와 어떤 반응을 노릴지 달라집니다.</dd></div></dl><div class="link">설계도와 검증 보기 <span>↗</span></div></div></a><a class="feature" target="_blank" rel="noopener" href="projects/lc.html"><div class="cover"><img src="assets/project-lc.png" alt="연계의 패 · Project LC 실제 개발 화면" loading="lazy"></div><div class="content case-summary"><span class="tag">1인 개발 · AI 활용 · Unity 카드 전투</span><h3>연계의 패 · Project LC</h3><p class="case-game">3명의 캐릭터를 편성하고 카드 5장까지 예약해 순서와 역할의 시너지를 만드는 전투.</p><div class="mini-evidence"><div><b>동일 큐 총 피해</b><small>동일 시나리오 비교</small></div><span><small>이전</small><i><em style="--pct:54%"></em></i><b>20</b></span><span><small>이후</small><i><em class="after" style="--pct:100%"></em></i><b>37</b></span></div><dl class="case-beats feature-beats"><div><dt>문제</dt><dd>연계 단계가 올라가도 실제 효과량은 그대로여서 카드 순서의 보상이 약했습니다.</dd></div><div><dt>판단</dt><dd>큐 순서가 전투 계산과 UI에 같은 단계값을 주도록 설계하고, 카드 역할은 따로 유지했습니다.</dd></div><div><dt>결과</dt><dd>같은 카드 순서로 실행했을 때 후반 카드의 효과가 실제 피해로 이어졌습니다.</dd></div></dl><div class="link">설계도와 검증 보기 <span>↗</span></div></div></a><a class="feature" target="_blank" rel="noopener" href="projects/dsfd.html"><div class="cover"><img src="assets/dsfd-command-wheel.png" alt="Project DSFD 명령 휠 실제 UI 검증 화면" loading="lazy"><span class="flag">팀 프로젝트</span></div><div class="content case-summary"><span class="tag">Unreal 비대칭 공포 · 조작 개선</span><h3>백화점 화재 사건</h3><p class="case-game">생존자는 시선으로 마네킹을 멈추며 탈출하고, 마네킹 플레이어는 사각과 여러 개체를 활용해 포획합니다.</p><div class="mini-dsfd"><div><small>이전</small><b>단축키 기억·개체 선택</b></div><span>→</span><div><small>이후</small><b>대상 조준·8종 명령 휠</b></div></div><dl class="case-beats feature-beats"><div><dt>문제</dt><dd>플레이테스트에서 단축키를 눌러도 어느 마네킹에 어떤 명령을 내리는지 파악하기 어려웠습니다.</dd></div><div><dt>판단</dt><dd>명령 휠에 대상 번호와 가능한 행동을 함께 보여 주도록 정했습니다.</dd></div><div><dt>결과</dt><dd>실행 화면에서 8종 명령을 표시하고, 조준 대상에 대한 선택·취소를 확인했습니다.</dd></div></dl><div class="link">설계도와 검증 보기 <span>↗</span></div></div></a></div></div></section>
 <section class="section" id="ai-workflow"><div class="wrap">
@@ -204,7 +203,7 @@
   <figure class="ai-screenshot"><a href="assets/hb-trait-selection.png" target="_blank" rel="noopener"><img src="assets/hb-trait-selection.png" width="1280" height="720" alt="급습, 회복 방해, 틈새 포착 카드 아래에 각각 새로고침 버튼이 있는 Project HB 화면" loading="lazy"></a><figcaption><strong>HB 실제 특성 선택 화면</strong> 각 후보 아래에서 새로고침할 카드를 고릅니다.</figcaption></figure>
 </article>
 <article class="micro-case ai-claude-brief">
-  <div><span class="case-kicker">Claude Code / 백화점 화재 사건</span><h3>동료의 시야를 넓히고, 길마다 효과를 비교했습니다</h3><p>짧은 길에서 등 뒤 위협을 막아 준 시간의 비율이 높아졌습니다. 긴 길에서 탈출 성공이 줄어든 조건은 다시 보기로 했습니다.</p><a href="ai-workflow.html#claude">시야 설정을 비교한 기준과 판단 ↗</a></div>
+  <div><span class="case-kicker">Claude Code / 백화점 화재 사건</span><h3>동료의 시야를 넓히고, 길마다 효과를 비교했습니다</h3><p>짧은 길에서 등 뒤 위협을 막아 준 시간의 비율이 높아졌습니다. 긴 길에서 탈출 성공이 줄어든 조건은 다시 보기로 했습니다.</p><a href="projects/dsfd-data.html#measurement">데이터 수집 조건과 계산식 보기 ↗</a></div>
   <figure class="impact-plot"><figcaption><strong>짧은 길 · 위협을 막아 준 시간의 비율</strong><span>+8.8%p</span></figcaption><dl aria-label="짧은 길 · 위협을 막아 준 시간의 비율 시야 15미터와 20미터 비교"><div><dt>15m</dt><dd><span class="impact-track" aria-hidden="true"><i style="--bar:44.5%"></i></span><b>44.5%</b></dd></div><div><dt>20m</dt><dd><span class="impact-track" aria-hidden="true"><i style="--bar:53.3%"></i></span><b>53.3%</b></dd></div></dl><p>뒤의 발소리에 돌아보는 봇. 시야 설정마다 120판.</p></figure>
 </article>
 </div></section>
