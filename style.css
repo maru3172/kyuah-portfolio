@@ -1307,8 +1307,9 @@
 .blueprint-glyph { display:flex; align-items:center; gap:.18rem; height:1.35rem; }
 .blueprint-glyph i { display:block; width:.65rem; height:.76rem; border:1px solid #5b83ae; background:#adc9e5; border-radius:.14rem; }
 .build-sequence { grid-template-columns: repeat(4,minmax(0,1fr)); }
-.build-sequence .blueprint-node { grid-template-rows: subgrid; grid-row: span 3; padding: .5rem; }
+.build-sequence .blueprint-node { grid-template-rows: subgrid; grid-row: span 4; padding: .5rem; }
 .build-sequence .build-example { padding: .2rem 0 0; color: #29496d; }
+.build-sequence .build-dw-note { margin-top: .24rem; padding-top: .32rem; border-top: 1px solid var(--blueprint-line); }
 .design-blueprint .blueprint-source { margin: .45rem 0 0; color: #405873; font-size: .75rem; line-height: 1.5; }
 .dw-study {
   display: grid; grid-template-rows: auto minmax(0,1fr) auto;
@@ -1336,7 +1337,8 @@
 .study-actions b { background: #dce5ef; color: #4b637c; }
 .study-actions small { grid-column: 1 / -1; text-align: center; }
 .study-core .study-focus { border-color: #974963; background: #ffedf3; color: #6c2d46; }
-.study-core .study-ready { border-color: #917142; background: #fff5d9; color: #604821; }
+.study-plan .study-auto { border-color: #8b6735; background: #f6dfb6; color: #604821; }
+.study-actions .study-ready { border-color: #917142; background: #fff5d9; color: #604821; }
 .study-capture { display: block; padding: 0; }
 .study-capture img { display: block; width: 100%; height: auto; }
 @media (max-width: 1060px) {
